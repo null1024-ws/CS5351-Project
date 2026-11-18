@@ -1,20 +1,102 @@
 # Agent activity log
 
-Shared record for the CS5351 group. Each entry is one prompt and the work done for it. Times are Asia/Shanghai (CST, UTC+8).
+Shared record for the CS5351 group. One entry is one prompt and the work done for it.
+
+This file shows human–agent collaboration: who directed the work, which agent ran, what was asked, and what was actually done. It supports traceability and agent governance. It does not replace the course AI-use log at `docs/ai-use-log.yaml`, which the blocking gates will require once code or prompts change.
+
+Times are Asia/Shanghai (CST, UTC+8).
+
+## How to add an entry
+
+Append a new entry at the bottom. Do this in the same session as the work, not at the end of the project. Leave earlier entries as they were, unless you are filling a field that was unknown and is now known from the repository history.
+
+1. Take the time in Shanghai:
+
+   ```bash
+   TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M %Z'
+   ```
+
+2. Copy the heading and the fields below. The heading carries the time. The fields are Who, Agent, Prompt, and Work. Keep those names so later entries stay comparable.
+
+3. Write the prompt as a faithful summary. Keep the constraints and the requirements in the request. Do not shorten them away.
+
+4. Under **Work**, list what was done, the files created or renamed, and anything left unfinished. If the result differs from the prompt, say so.
+
+5. If the session changes product code or prompts, also update `docs/ai-use-log.yaml` once that file exists. A pull request that changes code or prompts without the course AI-use log is a blocking-gate failure.
+
+```markdown
+## YYYY-MM-DD HH:MM CST
+
+- **Who:** Name of the person who gave the prompt.
+- **Agent:** Which agent ran (product and kind of session).
+- **Prompt:** Faithful summary of the request.
+- **Work:**
+  - What was done.
+```
 
 ## 2026-11-17 19:57 CST
 
-**Prompt:** Before development, set up a place for reference files the group will upload by hand (requirements PDF, the original TradingAgents GitHub project and its published papers, and similar material). Also keep a file that records every prompt received and the work carried out, with the exact time, because agent control is part of the assessment and several people share this repository. The code base to extend is https://github.com/tauricresearch/tradingagents.
-
-**Work:**
-
-- Created `reference/` for those uploads, with `reference/README.md` describing what belongs there.
-- Created this log, `AGENT_LOG.md`.
+- **Who:** Shen Wang.
+- **Agent:** Cursor Agent. The reference-folder commit is authored by Cursor Agent (`cursoragent@cursor.com`).
+- **Prompt:** Before development, set up a place for reference files the group will upload by hand (requirements PDF, the original TradingAgents GitHub project and its published papers, and similar material). Also keep a file that records every prompt received and the work carried out, with the exact time, because agent control is part of the assessment and several people share this repository. The code base to extend is https://github.com/tauricresearch/tradingagents.
+- **Work:**
+  - Created `reference/` for those uploads, with `reference/README.md` describing what belongs there.
+  - Created this log, `AGENT_LOG.md`.
 
 ## 2026-11-17 19:59 CST
 
-**Prompt:** Put these uploaded files into the reference folder: `2412.20138v7.pdf`, `CS5351-2026-2027-project.pdf`, `project-intro.pdf`.
+- **Who:** Shen Wang.
+- **Agent:** Cursor Agent. The PDF-copy commit is authored by Cursor Agent (`cursoragent@cursor.com`).
+- **Prompt:** Put these uploaded files into the reference folder: `2412.20138v7.pdf`, `CS5351-2026-2027-project.pdf`, `project-intro.pdf`.
+- **Work:**
+  - Copied the three PDFs into `reference/` under those names.
 
-**Work:**
+## 2026-11-18 12:43 CST
 
-- Copied the three PDFs into `reference/` under those names.
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang. This session reviewed and revised documents. It did not implement product code and it did not commit or push.
+- **Prompt:** After pulling teammates' latest code, fully understand the teammate's development document. Cross-check the requirement PDFs in `reference/`. Verify that a group of five has five added functional or non-functional requirements. Rename document names that are Chinese or that use KF as a stand-in for the Chinese word for development. Review, revise, and translate the development documentation into English. Extend this agent log so it records who used which agent, when, the prompt, and the work, and explain to other developers how to append entries. Keep human–agent collaboration, software-engineering thinking, code traceability, and agent governance in view: original software-engineering thinking, traceability, and agent governance. The process should show human–agent interaction, complexity management, and bug fixing as part of a full lifecycle, not handing the whole project to an agent. Maintain the agent log. Do not commit or push. Do not invent a requirement the documents do not support.
+- **Work:**
+  - Read `kf.md`, `docs/req/requirements.yaml`, `reference/CS5351-2026-2027-project.pdf`, `reference/project-intro.pdf`, `reference/2412.20138v7.pdf`, this log, and `README.md`. Checked the cited baseline paths against submodule commit `9fa1196fffbcfd9de5146d2dd2869df84ab99838`.
+  - The five-requirement rule is not met. Four proposed additions are in the draft registry (FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001). A fifth added requirement is missing. FR-007 is baseline reporting plus proposed metrics for the same efficiency theme, so it was not counted as that fifth item. The gap is stated in the English plan. No fifth requirement was invented.
+  - Renamed `kf.md` to `development-plan.md` and rewrote it in English, keeping the staged plan and adding the course obligations the Chinese draft omitted (OpenCode with no hand-editing of generated code, the ADR layered-context and token-budget contents, human-only `.opencode/rules.md`, the full regression gate, five transcript paths, and the demo rule that a new business requirement is not by itself an original software-engineering idea).
+  - Left `docs/req/requirements.yaml` in Chinese. It is the draft registry, not the development-steps document. Translating it here would risk changing requirement wording.
+  - Pointed `README.md` at `development-plan.md` and at this log's fields.
+  - Rewrote this log with the two existing entries, the fields above, and this section on how to append an entry.
+
+## 2026-11-18 12:50 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** Asked whether `requirements.yaml` was updated to English and whether five added requirements were met, and asked to print the requirements that were added. Translate `/workspace/docs/req/requirements.yaml` into English. Keep IDs, statuses, and meaning. Do not add a fifth functional or non-functional requirement and do not change the four proposals into confirmed requirements. Append an agent-log entry. Do not commit.
+- **Work:**
+  - Translated `/workspace/docs/req/requirements.yaml` into English. IDs, priorities, types, source references, and statuses are unchanged. `language` is now `en` because the text is English. The PRD status remains `draft`.
+  - Five added requirements are still not met. Only four proposals exist, and no fifth was added. They remain proposals, not confirmed requirements: FR-004 (`proposed_from_course_examples`), NFR-QUAL-001 (`proposed`), NFR-PERF-001 (`proposed_threshold`), and NFR-COST-001 (`proposed_threshold`).
+  - Updated the basis line in `/workspace/development-plan.md` so it no longer says the registry is still in Chinese. Did not commit.
+
+## 2026-11-18 12:55 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** "That is fine, just add them yourself. As long as you have five functional and non-functional requirements, that will do." Shen Wang explicitly asked the agent to choose and add the fifth functional or non-functional requirement. The existing four proposals stay as they are (FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001). Do not reclassify baseline items or course rules (INV, GOV, SEC) as the fifth. Mark the new item as proposed by the agent at Shen Wang's request on 2026-11-18, not as a confirmed team decision and not as an instructor-mandated number. Update the requirements registry and the development plan, including gate G0. Do not commit.
+- **Work:**
+  - Added FR-009, "Per-analysis invocation budget," type `functional_behavior`, status `proposed_by_agent`, to `/workspace/docs/req/requirements.yaml`. Each analysis stops further LLM and tool calls when a configured budget is reached, records the exhaustion, and returns a deterministic degraded result. The four existing proposals and their statuses were left unchanged. No baseline ID and no INV, GOV, or SEC entry was reclassified as the fifth.
+  - Updated `/workspace/development-plan.md` so the count section and gate G0 name five added requirements, including FR-009. The count gap is closed. Team confirmation of the five remains open, so unconfirmed items still do not enter coding.
+  - Did not commit.
+
+## 2026-11-18 12:59 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** Cross-check and review all changes so far so the plan, requirements, modified files, and edit log comply with programme standards and stay strictly relevant to the project requirements. Read the two course PDFs, the TradingAgents paper, the development plan, the requirements registry, this log, and the README. Fix concrete mismatches: wrong counts, course rules mislabeled as added requirements, invented instructor numbers presented as facts, leftover Chinese or KF names, log entries that drop who, agent, time, prompt, or work, or plan text that contradicts the registry. Do not add a sixth requirement. Do not drop FR-009. Do not commit.
+- **Work:**
+  - Re-read the course PDFs, the paper, `/workspace/development-plan.md`, `/workspace/docs/req/requirements.yaml`, `/workspace/AGENT_LOG.md`, and `/workspace/README.md`. The five added requirements remain FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. No sixth requirement was added. FR-009 was kept as `proposed_by_agent`.
+  - Corrected plan and registry wording that overstated the course text: N is the rule in the introduction, and five is this team's size; ADD is not expanded by the PDFs; the paper's call counts are observations, not a required cap; the D2 prose, not the tree figure, marks three architecture files optional; SEC-001 is a security rule, not an invariant and not an added requirement; FR-009's degraded result must stay distinguishable from INV-002. The registry header and AQ-01 now match FR-009. The log template now names time, who, agent, prompt, and work. Historical mentions of the old `kf.md` filename were left in place because they record the rename.
+  - Did not commit.
+
+## 2026-11-18 13:01 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** Confirmed that N is 5 in this project, and that this is correct.
+- **Work:** Recorded the confirmation. No document change. The plan and registry already treat five as this team's N, with added requirements FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009.
