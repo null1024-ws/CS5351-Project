@@ -1,8 +1,8 @@
 # CS5351 TradingAgents development plan
 
-> **Status:** Execution-plan draft. This file says how the team and the AI coding agent will work in stages. It does not mean the course team has approved every candidate enhancement. Before any product code is written, the team must confirm scope, architecture, permissions, and the test plan for that round.
+> **Status:** Execution plan. The five added requirements are confirmed for implementation, and their code is on this branch. The 20%, 25%, 90%, and 4.0/5 figures are not live measurements. A later round still needs a human approval before new product code. The repository layout follows project-introduction page 5; see ADR 002.
 >
-> **Basis:** Draft PRD `CS5351-TA-PRD` version `0.1-draft` in `docs/req/requirements.yaml` (English translation of the same draft; this plan does not replace it or confirm its proposals). TradingAgents submodule baseline `9fa1196fffbcfd9de5146d2dd2869df84ab99838`. Course Project Requirement Sheet (`reference/CS5351-2026-2027-project.pdf`) and project introduction (`reference/project-intro.pdf`). The original system is described in `reference/2412.20138v7.pdf`.
+> **Basis:** Draft PRD `CS5351-TA-PRD` version `0.1-draft` in `docs/req/requirements.yaml` (English translation of the same draft; this plan does not replace it). Vendored TradingAgents pin `9fa1196fffbcfd9de5146d2dd2869df84ab99838` under `src/TradingAgents/` (ADR 001 and ADR 002). Course Project Requirement Sheet (`reference/CS5351-2026-2027-project.pdf`) and project introduction (`reference/project-intro.pdf`). The original system is described in `reference/2412.20138v7.pdf`.
 
 ## Requirement count for a team of five
 
@@ -38,9 +38,9 @@ Build traceable course enhancements on one fixed version of TradingAgents. Keep 
 
 1. Turn the free-text bull/bear exchange into a fixed sequence that cites analysis evidence already collected in that run.
 2. Write runtime, model-call counts, obtainable token usage, and stage timings into the report, and use those measurements to judge efficiency under matched conditions.
-3. Enforce FR-009, a configured per-run budget of LLM calls and tool calls. When either budget is hit, stop further calls and return a visible degraded result. This item was proposed by the Cursor agent at Shen Wang's request on 2026-11-18. It is not yet a team decision, and the budget integers are not instructor-mandated.
+3. Enforce FR-009, a configured per-run budget of LLM calls and tool calls. When either budget is hit, stop further calls and return a visible degraded result. Shen Wang confirmed this item for implementation on 2026-11-18. It was first proposed by the Cursor agent at Shen Wang's request the same day. The budget integers are not instructor-mandated.
 
-The first two candidates come from the current PRD and the course examples. The third comes from the paper's call-volume limit and from Shen Wang's request to fill the fifth slot. All three become implementation scope only after Step 0 confirms them. “Cut end-to-end p95 by at least 20%” and “cut mean tokens by at least 25%” are proposals, not measured promises. Measure the baseline first. The team then accepts or changes the thresholds.
+The first two candidates come from the current PRD and the course examples. The third comes from the paper's call-volume limit and from Shen Wang's request to fill the fifth slot. Step 0 confirmed all three for implementation on 2026-11-18. “Cut end-to-end p95 by at least 20%” and “cut mean tokens by at least 25%” are proposals, not measured promises. The baseline paired runs are still unmeasured. The team can still change the thresholds.
 
 Working rules:
 
@@ -48,9 +48,9 @@ Working rules:
 - **The course coding agent is OpenCode.** The introduction requires agent-generated code and forbids non-agentic edits to that code. People direct the agent, interrupt it, approve or reject its output, and record why. They do not quietly rewrite generated product code by hand. Governance files under `.opencode/` and `.agent/` are how that control is specified.
 - **A human gate on every round.** Scope, architecture, safety-related changes, the test plan, and merge approval are reviewed by a team member, with a reason left in the record.
 - **Tests before implementation.** The verification cases for a code or prompt change are reviewed and approved before that round starts.
-- **Extend a fixed baseline.** Do not replace the TradingAgents baseline or move the submodule pointer. An upgrade or a structural move needs an ADR and human approval.
+- **Extend a fixed baseline.** Do not replace the TradingAgents pin. An upgrade or a further structural move needs an ADR and human approval. ADR 001 vendors the pin. ADR 002 places it at `src/TradingAgents/`.
 - **Measure in steps.** Do not skip evidence collection, the opposing argument, or risk review in order to save time or tokens.
-- **Keep the trail from the first round.** `AGENT_LOG.md` records prompts and work. `docs/ai-use-log.yaml` is the course AI-use log once the team opens it. Neither is backfilled at the end.
+- **Keep the trail from the first round.** `AGENT_LOG.md` records prompts and work. `docs/ai-use-log.yaml` is the course AI-use log. Update it in the same change as code or prompts. Do not backfill either file at the end.
 - **No live trading.** Output is for research and simulation. No code path may connect to a broker or submit a live order. The paper’s trader role “places orders”; this course overrides that with INV-001.
 
 The lifecycle the course grades is human–agent interaction, complexity control, and defect repair: requirements, architecture candidates, an approved plan, a build, verification, and an architecture change backed by test evidence. Handing the whole project to an agent is out of scope.
@@ -63,7 +63,7 @@ The paper (section 4) already separates two communication styles. Analyst report
 
 | PRD item | What the pinned baseline already has | Development plan |
 |---|---|---|
-| FR-001 Input, ticker, and date | `TradingAgents/tradingagents/graph/trading_graph.py` checks the trade-date format and rejects a future date. Ticker identity is split across context, dataflow, and the CLI. | Acceptance cases for both the CLI and the programmatic entry. Close gaps for an invalid ticker, bad configuration, and error text. Historical runs stay inside the as-of boundary. |
+| FR-001 Input, ticker, and date | `src/TradingAgents/tradingagents/graph/trading_graph.py` checks the trade-date format and rejects a future date. Ticker identity is split across context, dataflow, and the CLI. | Acceptance cases for both the CLI and the programmatic entry. Close gaps for an invalid ticker, bad configuration, and error text. Historical runs stay inside the as-of boundary. |
 | FR-002 Multi-source analysis | `tradingagents/graph/setup.py` and `graph/analyst_execution.py` assemble the selected analysts and run them in parallel. Analysts live under `agents/analysts/`. | Enabled coverage, data sources, the analysis date, and missing-data status must be visible in the report. Partial coverage must not look like a full analysis. |
 | FR-003 Bull and bear discussion | `agents/researchers/`, `graph/conditional_logic.py`, and `graph/setup.py` already run a bull/bear discussion with a round cap. | Keep the round cap, the opening behavior, and the routing. Limit this project’s structural change to the interface an ADR approves. |
 | FR-004 Structured, evidenced discussion | `agents/structured.py` and `agents/schemas.py` already exist. The research manager, trader, portfolio manager, and part of the analyst output already use structured responses. The bull/bear exchange is still mostly natural-language history. | Reuse the Pydantic / structured-output pattern. Add fields, checks, and report rendering only for discussion stages the team has approved. A fallback path must be detectable and included in evaluation. |
@@ -75,7 +75,7 @@ The paper (section 4) already separates two communication styles. Analyst report
 | NFR-PERF-001 / NFR-COST-001 | The CLI already has timing and usage callbacks. Token support differs by provider. | Freeze the case, model, data snapshot, machine, and cache. At least 10 paired runs. If the provider returns no token count, record `unavailable`. Do not record that as an exact zero. |
 | INV-001 / INV-002 / INV-003, SEC-001 | `agents/rating.py`, environment-based API credentials, redaction, and data-boundary tests are reusable. | Put INV-001, INV-002, and INV-003 on the invariant list. Keep SEC-001 with the security checks. Give each negative tests, a CI check, and a runtime fallback. None of these course rules is one of the five added requirements. Real secrets never appear in reports, logs, or commits. |
 
-On the first baseline pass, read these tests and then decide which cases to add: `test_structured_agents.py`, `test_debate_opening.py`, `test_rating_integrity.py`, `test_date_boundaries.py`, `test_tool_date_enforcement.py`, `test_news_lookahead.py`, `test_social_lookahead.py`, `test_fundamentals_lookahead.py`, `test_memory_pointintime.py`, `test_backtest.py`, `test_reporting.py`, `test_api_key_env.py`, `test_get_scrubbed.py`, and `test_prompt_integrity.py`. All of those files are present under `TradingAgents/tests/`.
+On the first baseline pass, read these tests and then decide which cases to add: `test_structured_agents.py`, `test_debate_opening.py`, `test_rating_integrity.py`, `test_date_boundaries.py`, `test_tool_date_enforcement.py`, `test_news_lookahead.py`, `test_social_lookahead.py`, `test_fundamentals_lookahead.py`, `test_memory_pointintime.py`, `test_backtest.py`, `test_reporting.py`, `test_api_key_env.py`, `test_get_scrubbed.py`, and `test_prompt_integrity.py`. All of those files are present under `src/TradingAgents/tests/`.
 
 ## 3. Staged plan
 
@@ -103,19 +103,19 @@ The introduction says to apply multiple rounds of ADD and does not expand the ac
 
 **Purpose:** Every person and every coding agent works from the same code, configuration, data, and verification picture.
 
-1. Record the course repository `main` commit and the `TradingAgents` submodule pointer. The submodule must be `9fa1196fffbcfd9de5146d2dd2869df84ab99838`.
+1. Record the course repository `main` commit and the TradingAgents pin. The pin is `9fa1196fffbcfd9de5146d2dd2869df84ab99838`, vendored as ordinary files. It is not a submodule pointer.
 2. List the module boundaries: CLI, graph workflow, analysts, research debate, trader, risk analysts, portfolio manager, data vendors, memory, reporting, and backtest.
 3. For each Must requirement, write one row: existing implementation, gap, code location, existing test, and new evidence still required. Keep pure baseline requirements separate from proposed additions.
-4. Decide how source layout will meet D8. The course tree requires a full `src/` tree and `test/offline` plus `test/live`. This repository currently points at upstream through a Git submodule. An ADR must say how upstream origin is preserved while the submitted repository still contains the full source and tests the course asks for. Do not copy, delete, or rewrite the submodule before that decision.
+4. Decide how source layout will meet D8. The course tree requires full source under `src/` and both `test/offline` and `test/live`. ADR 001 vendors the pin. ADR 002 places that tree at `src/TradingAgents/` so the pin's tests keep their sibling layout. Course checks that are not part of the pin stay in `test/`.
 5. Choose a fixed offline test environment, a dependency lock, and at least one repeatable ticker and date set. Live checks that need APIs stay in an isolated directory. They are not a precondition for offline tests.
 6. For the efficiency baseline, freeze the model, analysts, debate rounds, prompt version, data snapshot, cache state, machine, and concurrency. Run the same inputs at least 10 times as paired runs.
 7. Record baseline p50 and p95 total time, stage time, LLM calls, tool calls, input and output tokens, success rate, structural compliance, and a human quality score. Where a field cannot be measured, write why.
 
 **Outputs:** A baseline inventory, a description of the fixed evaluation set, D8 source-delivery options, and a baseline result someone else has reproduced.
 
-**Gate G1:** Another member can reproduce the offline checks and the baseline record from the notes. An ADR has decided the code-origin and submodule policy.
+**Gate G1:** Another member can reproduce the offline checks and the baseline record from the notes. An ADR has decided the code-origin policy. ADR 001 and ADR 002 are that decision. The live baseline record is still missing, so the gate is not passed.
 
-A draft inventory is in `docs/baseline/inventory.md`. The evaluation case is in `docs/baseline/evaluation-protocol.md`. ADR 001 vendors the pinned tree into this repository. Gate G1 is not passed: no live baseline timing has been reproduced.
+A draft inventory is in `docs/baseline/inventory.md`. The evaluation case is in `docs/baseline/evaluation-protocol.md`. ADR 001 vendors the pinned tree. ADR 002 moves that tree to `src/TradingAgents/`. Gate G1 is not passed: no live baseline timing has been reproduced.
 
 ### Step 2. Finish D1 requirements and machine-readable checks
 
@@ -135,7 +135,7 @@ The requirement sheet’s prose mentions both a PRD and a registry, in YAML. The
 
 **Gate G2:** CI can validate the registry. Every fit criterion has at least one test or a planned evidence row. Every open assumption is traceable.
 
-A draft checker exists: `docs/req/req-schema.json`, `docs/req/validate_registry.py`, and `docs/req/change-rule.md`. The registry status is still `draft`. The checker does not treat `proposed_by_agent` as approval. CI does not run it yet, and the requirements owner has not frozen the registry. Gate G2 is not passed.
+A draft checker exists: `docs/req/req-schema.json`, `docs/req/validate_registry.py`, and `docs/req/change-rule.md`. The registry status is still `draft`. The checker does not treat `proposed_by_agent` as approval. Root `.github/workflows/ci.yml` runs the checker. The requirements owner has not frozen the registry. Gate G2 is not passed.
 
 ### Step 3. ADD round 1: structured research discussion
 
@@ -172,6 +172,8 @@ A draft checker exists: `docs/req/req-schema.json`, `docs/req/validate_registry.
 
 **Gate G4:** Invariants, components, permissions, and verification paths agree. Each new function has one owning module.
 
+The files named in this step are in the tree, with one blueprint at the repository root. Gate G4 is not passed until a person reviews them. The three files D2 marks optional (evaluation logbook, risk list, option ledger) are kept because the required tree lists them.
+
 ### Step 5. D3 coding-agent governance and the D9 startup prompt
 
 **Purpose:** Supervised agent development is a set of files, allowed paths, and stop points.
@@ -187,6 +189,8 @@ A draft checker exists: `docs/req/req-schema.json`, `docs/req/validate_registry.
 **Outputs:** D3 governance files, static `Prompt.md`, and the versioning rule for runtime prompts.
 
 **Gate G5:** Human review has passed. An OpenCode session that has read `AGENTS.md` plans first and stops for approval before generating code.
+
+`AGENTS.md`, `Prompt.md`, `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml`, `.opencode/`, and `.agent/rules.md` exist. `.opencode/rules.md` is human-only after this initial copy. Gate G5 is not passed: no second member has signed the permissions, and these sessions were Cursor sessions, not OpenCode sessions.
 
 ### Step 6. D4 verification rules and approval of this round’s tests
 
@@ -206,6 +210,8 @@ A draft checker exists: `docs/req/req-schema.json`, `docs/req/validate_registry.
 **Outputs:** Acceptance cases, a fixed semantic evaluation set, the three-layer rules, an approved test plan for this round, and the quality-record templates.
 
 **Gate G6:** This round’s tests and acceptance bars were approved before code started. No test approval means that round does not start.
+
+`docs/code-governance/verification-constraints.md`, `docs/review-memo.md`, `docs/debt-register.md`, and `docs/bug-diary.md` exist. The review memo is pending. It is not an approval, so gate G6 is not passed.
 
 ### Step 7. Implement a structured, evidenced discussion (FR-004)
 
@@ -293,6 +299,8 @@ The introduction’s higher-grade notes also mention token use while the coding 
 
 **Gate G11:** Deliberately good and deliberately bad pull requests show that CI blocks a schema error, a test failure, a missing AI-use log update, and an unreviewed safety change.
 
+Root `.github/workflows/ci.yml` runs the registry check, the AI-use-log and ADR diff checks, the pin unit suite, ruff, and `test/offline`. It does not fail an unmeasured 90% or 4.0/5. It does not enable branch protection. Gate G11 is not passed until a bad pull request has been shown to fail and the repository owner has required the checks.
+
 ### Step 12. Course process evidence, report, demo, and the submission bundle
 
 **Purpose:** Deliver the product and the supervision record together, covering D5, D6, D7, D8, and D9.
@@ -329,8 +337,8 @@ When a pull request closes, the trace matrix can walk from a requirement ID to t
 
 ## 5. Final acceptance checklist
 
-- [ ] Five added requirements are recorded for five members: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. The team has then approved, changed, or deferred each one, including thresholds. Until that confirmation, all five remain proposals. FR-009 is the agent proposal of 2026-11-18, not an instructor-mandated number.
-- [ ] The upstream pin is explicit, and an ADR records origin, submodule, and full-source delivery.
+- [x] Five added requirements are recorded: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. Shen Wang confirmed them for implementation on 2026-11-18. The thresholds are still proposals, not live results. FR-009 is not an instructor-mandated number.
+- [x] The upstream pin is explicit. ADR 001 records the vendor decision. ADR 002 records full source under `src/TradingAgents/`.
 - [ ] D1 through D9, the five transcripts, the process logs, and the directory tree have been checked.
 - [ ] Every requirement has a fit criterion, a component, verification evidence, and a runtime-monitor mapping.
 - [ ] Structured discussion meets the approved structure and quality bars on the fixed set, and missing evidence stays labeled.
@@ -351,12 +359,12 @@ When a pull request closes, the trace matrix can walk from a requirement ID to t
 
 - `reference/2412.20138v7.pdf` — Analyst team (fundamentals, sentiment, news, technical), bull and bear researchers, trader, risk team (risk-seeking, neutral, and risk-conservative in the paper; aggressive, neutral, and conservative in the pinned code), and fund manager. Natural-language debate is limited to the researcher team and the risk team. Analyst reports and the facilitator record are structured. Experiments forbid look-ahead. The paper’s own cost note is about 11 LLM calls and more than 20 tool calls per prediction. Live order placement in the paper is out of scope for this course.
 - Project PRD: `docs/req/requirements.yaml`.
-- Upstream baseline: `TradingAgents` submodule at `9fa1196fffbcfd9de5146d2dd2869df84ab99838`.
-- Workflow: `TradingAgents/tradingagents/graph/setup.py`, `graph/trading_graph.py`, `graph/conditional_logic.py`, `graph/analyst_execution.py`, `agents/state.py`.
-- Structured agents: `TradingAgents/tradingagents/agents/structured.py`, `agents/schemas.py`, `agents/researchers/`, `agents/managers/`, `agents/trader/`, `agents/risk_mgmt/`, `agents/rating.py`.
-- Metrics and reports: `TradingAgents/cli/stats_handler.py`, `cli/display.py`, `tradingagents/reporting.py`, `tradingagents/report_html.py`.
-- Memory and backtest: `TradingAgents/tradingagents/memory/`, `tradingagents/backtest.py`.
-- Reusable tests: `TradingAgents/tests/test_structured_agents.py`, `test_debate_opening.py`, `test_reporting.py`, `test_rating_integrity.py`, and the date, look-ahead, memory, backtest, provider, and credential tests named in Section 2.
+- Upstream baseline: vendored pin `9fa1196fffbcfd9de5146d2dd2869df84ab99838` at `src/TradingAgents/`. Not a submodule pointer.
+- Workflow: `src/TradingAgents/tradingagents/graph/setup.py`, `graph/trading_graph.py`, `graph/conditional_logic.py`, `graph/analyst_execution.py`, `agents/state.py`.
+- Structured agents: `src/TradingAgents/tradingagents/agents/structured.py`, `agents/schemas.py`, `agents/researchers/`, `agents/managers/`, `agents/trader/`, `agents/risk_mgmt/`, `agents/rating.py`.
+- Metrics and reports: `src/TradingAgents/cli/stats_handler.py`, `cli/display.py`, `tradingagents/reporting.py`, `tradingagents/report_html.py`.
+- Memory and backtest: `src/TradingAgents/tradingagents/memory/`, `tradingagents/backtest.py`.
+- Reusable tests: `src/TradingAgents/tests/test_structured_agents.py`, `test_debate_opening.py`, `test_reporting.py`, `test_rating_integrity.py`, and the date, look-ahead, memory, backtest, provider, and credential tests named in Section 2.
 
 ### Group process log
 

@@ -2,7 +2,7 @@
 
 Run from the repository root:
 
-    PYTHONPATH=TradingAgents python3 -m pytest test/offline -q
+    PYTHONPATH=src/TradingAgents python3 -m pytest test/offline -q
 """
 
 from __future__ import annotations
@@ -10,7 +10,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "TradingAgents"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src" / "TradingAgents"))
 
 from tradingagents.agents.schemas import (
     DebateTurn,

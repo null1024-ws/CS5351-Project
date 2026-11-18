@@ -1,0 +1,20 @@
+id: prompt_v1.0
+status: baseline
+requirement_ids: [FR-003]
+component: agents/researchers
+model_note: >
+  The pin's default deep model is gpt-6-sol and the quick model is gpt-6-luna.
+  The 2024 paper used o1-preview, gpt-4o, and gpt-4o-mini. This record does not
+  rename one set into the other.
+behavior: >
+  Bull and bear researchers speak in free text. The speech starts with the
+  speaker label so the graph can route on a Bull or Bear prefix. An empty
+  opponent turn is replaced with an opening marker that says the other side
+  has not spoken yet. Collected reports are included. A report that was not
+  produced is marked not available rather than left as a blank finding.
+  The configured output language is applied. This version does not require
+  stance, evidence, counterargument, and uncertainty as separate fields.
+evaluation:
+  - tests/test_debate_opening.py
+  - tests/test_prompt_integrity.py
+superseded_by: prompt_v1.1

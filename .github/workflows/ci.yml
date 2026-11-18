@@ -1,0 +1,68 @@
+name: course-ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - cursor/**
+
+# The workflow under src/TradingAgents/.github/ is the upstream pin.
+# GitHub runs only this root workflow for the course repository.
+# Branch protection is a repository setting. This file does not enable it.
+
+jobs:
+  gates:
+    name: registry and course gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install registry dependencies
+        run: python -m pip install pyyaml jsonschema
+      - name: Fetch base and run gate checks
+        run: |
+          git fetch origin main
+          python .github/check_course_gates.py origin/main
+
+  pin-tests:
+    name: pin unit suite and ruff
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/TradingAgents
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pin with dev extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Unit suite
+        run: python -m pytest -q
+      - name: Ruff
+        run: python -m ruff check .
+
+  course-offline:
+    name: course offline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the pin
+        working-directory: src/TradingAgents
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Offline checks
+        run: python -m pytest test/offline -q
+      - name: Live checks stay skipped
+        run: python -m pytest test/live -q

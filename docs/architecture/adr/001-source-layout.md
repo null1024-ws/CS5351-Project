@@ -19,3 +19,7 @@ Do not push those changes to `TauricResearch/TradingAgents`. Do not move the cou
 ## Consequences
 
 A clone of this course repository contains the source without a submodule checkout. Reviewers can diff the feature commit against the vendor commit. The upstream pin is still the origin of the unmodified tree. Future upstream merges have to be applied as patches onto this vendored tree, and each one needs its own note of the new pin.
+
+## Update
+
+The project introduction, page 5 ("Project Directory Organization"), and requirement-sheet section 5 put the full source under `src/`. ADR 002 moves this vendored tree from `TradingAgents/` to `src/TradingAgents/`. The pin and the package layout inside the tree stay as this ADR recorded them. The sentence above that said not to move the tree was the decision for the vendor commit. ADR 002 reopens only the path.

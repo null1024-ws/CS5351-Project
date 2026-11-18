@@ -123,3 +123,17 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - ADR 001 vendors upstream `9fa1196fffbcfd9de5146d2dd2869df84ab99838` into `TradingAgents/` as ordinary files, then the feature commit sits on top. The shared `/workspace` checkout was not modified.
   - Implemented structured bull/bear turns, a per-run LLM and tool ceiling that returns `BUDGET_EXHAUSTED` rather than `REVIEW`, run metrics that mark missing tokens as unavailable, and a prompt change that drops a history copy which only repeats the latest opposing argument. Provisional ceilings are 96 LLM calls and 160 tool calls, above the paper's observed counts. The TradingAgents unit suite passed (1426 passed, 1 skipped).
   - Committed on `cursor/step1-baseline-and-schema-810e` and pushed that branch only. `main` was not updated.
+
+## 2026-11-18 14:13 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang. The course introduction names OpenCode as the coding agent. This session was Cursor. It is not recorded as an OpenCode session.
+- **Prompt:** Read the project introduction PDF in `reference/`. One page describes the project directory organization. Align this repository with that page. Update the README. Follow the standards in the reference folder.
+- **Work:**
+  - Read `reference/project-intro.pdf` page 5, "Project Directory Organization," and the same tree in `reference/CS5351-2026-2027-project.pdf` section 5, plus the README and blocking-gate rules in that sheet.
+  - Moved the vendored pin from `TradingAgents/` to `src/TradingAgents/` so the full source sits under `src/` and the pin's tests stay beside the package. ADR 002 records that choice. ADR 001 now points at it.
+  - Added the tree the introduction lists: `README.md`, `AGENTS.md`, `architecture-blueprint.md` (one blueprint, at the root), `Prompt.md`, `Report.md`, `docs/architecture/` (invariants, trace matrix, memory, permissions, runtime policy, evaluation table, and the three optional logs), `docs/code-governance/`, `docs/ai-use-log.yaml`, `docs/review-memo.md`, `docs/debt-register.md`, `docs/bug-diary.md`, `.opencode/permissions.jsonc`, `.opencode/rules.md`, `.agent/rules.md`, root `.github/workflows/ci.yml`, `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml`, `test/live/`, and `transcripts/README.md`.
+  - `Report.md` is a draft. It does not invent student names, student numbers, reflections, or contribution weights. `transcripts/` has no fake transcript files. The review memo is pending human review, not an approval. CI does not fail an unmeasured 90% or 4.0/5, and it does not enable branch protection.
+  - README now states the purpose, the architecture, the layout, the GitHub URL, how to run offline, live, and full tests, and what each blocking gate is for.
+  - After the move, from `src/TradingAgents`: 1426 passed, 1 skipped, 1 deselected, and `ruff check .` passed. From the repository root, `test/offline` passed 3 and `test/live` skipped 1. `docs/req/validate_registry.py` printed PASSED.
+  - Left unfilled: the five named transcripts, the graded 15-page report, the ten paired live runs, and repository branch protection. Gates G1, G7, and G9 are not passed.

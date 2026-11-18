@@ -1,0 +1,59 @@
+schema_version: 1
+note: >
+  Course AI-use log. A pull request that changes src/, prompts/, or test/
+  must change this file in the same diff. Verdict pending_human_review
+  means the coding agent did not approve its own work.
+entries:
+  - id: AI-2026-11-18-implementation
+    date: "2026-11-18"
+    agent: Cursor agent
+    human: Shen Wang
+    task: >
+      Implement the five confirmed requirements on the vendored TradingAgents
+      pin: structured debate turns, compliance check, invocation budget,
+      and run metrics.
+    requirement_ids:
+      - FR-004
+      - NFR-QUAL-001
+      - NFR-PERF-001
+      - NFR-COST-001
+      - FR-009
+      - FR-007
+    paths:
+      - src/TradingAgents/tradingagents/agents/schemas.py
+      - src/TradingAgents/tradingagents/agents/researchers/debate_turn.py
+      - src/TradingAgents/tradingagents/graph/invocation_budget.py
+      - src/TradingAgents/tradingagents/graph/run_metrics.py
+      - src/TradingAgents/tradingagents/graph/trading_graph.py
+      - prompts/prompt_v1.1.yaml
+    reviewer: pending
+    verdict: pending_human_review
+    verification: >
+      Before the move to src/, the pin unit suite reported 1426 passed,
+      1 skipped, and the integration test deselected. No live 20%, 25%,
+      90%, or 4.0/5 result was produced.
+  - id: AI-2026-11-18-directory
+    date: "2026-11-18"
+    agent: Cursor agent
+    human: Shen Wang
+    task: >
+      Align the repository with project-introduction page 5 and
+      requirement-sheet section 5. Move the vendored tree under src/
+      and add the governance files the tree lists.
+    requirement_ids:
+      - GOV-001
+    paths:
+      - src/TradingAgents/
+      - README.md
+      - AGENTS.md
+      - architecture-blueprint.md
+      - Prompt.md
+      - Report.md
+      - docs/ai-use-log.yaml
+      - .github/workflows/ci.yml
+    reviewer: pending
+    verdict: pending_human_review
+    verification: >
+      Registry validator, pin unit suite, ruff, and test/offline after
+      the move. Results are in AGENT_LOG.md for this session. Transcripts
+      and the graded report remain unfilled.
