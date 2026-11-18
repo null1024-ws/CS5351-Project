@@ -363,6 +363,94 @@ class SentimentReport(BaseModel):
     )
 
 
+# ---------------------------------------------------------------------------
+# Bull / bear discussion turn (FR-004)
+# ---------------------------------------------------------------------------
+
+EvidenceSource = Literal["market", "sentiment", "news", "fundamentals", "none"]
+
+
+class EvidenceItem(BaseModel):
+    """One citation in a debate turn. ``none`` means the claim has no collected source."""
+
+    source_id: EvidenceSource = Field(
+        description=(
+            "Which collected report this point cites: market, sentiment, news, "
+            "or fundamentals. Use none when the run has no such report or the "
+            "point cannot be supported. Do not invent a source id."
+        ),
+    )
+    note: str = Field(
+        description="The specific point taken from that report, or why evidence is missing.",
+    )
+
+
+class DebateTurn(BaseModel):
+    """One bull or bear speech: stance, evidence, counterargument, and uncertainty.
+
+    The research manager's plan is the synthesis. This object does not repeat it.
+    """
+
+    stance: str = Field(description="The speaker's position in one or two sentences.")
+    evidence: list[EvidenceItem] = Field(
+        min_length=1,
+        description="Citations of reports already collected in this run. Use source_id none when a report is missing.",
+    )
+    counterargument: str = Field(
+        description="Response to the other side. If they have not spoken, say so and do not invent their view.",
+    )
+    uncertainty: str = Field(description="What this speech cannot establish from the reports provided.")
+
+
+DEGRADED_TURN_MARKER = "Structured output: degraded"
+DEBATE_HEADINGS = ("**Stance**:", "**Evidence**:", "**Counterargument**:", "**Uncertainty**:")
+
+
+def render_debate_turn(speaker: str, turn: DebateTurn) -> str:
+    """Markdown that still starts with the speaker label the graph router expects."""
+    lines = [f"- {item.source_id}: {item.note}" for item in turn.evidence] or ["- none: no evidence"]
+    body = "\n".join([
+        f"**Stance**: {turn.stance}",
+        "",
+        "**Evidence**:",
+        *lines,
+        "",
+        f"**Counterargument**: {turn.counterargument}",
+        "",
+        f"**Uncertainty**: {turn.uncertainty}",
+    ])
+    return f"{speaker}: {body}"
+
+
+def turn_is_structured(text: str) -> bool:
+    """True when a speech has the four turn fields and was not a free-text fallback."""
+    if not text or DEGRADED_TURN_MARKER in text:
+        return False
+    return all(heading in text for heading in DEBATE_HEADINGS)
+
+
+def plan_has_synthesis(text: str) -> bool:
+    """The research manager's recommendation and rationale are the synthesis."""
+    return bool(text) and "**Recommendation**:" in text and "**Rationale**:" in text
+
+
+def discussion_record_compliant(bull_history: str, bear_history: str, investment_plan: str) -> bool:
+    """FR-004 record: both speeches are structured and the plan synthesizes them."""
+    return (
+        turn_is_structured(bull_history)
+        and turn_is_structured(bear_history)
+        and plan_has_synthesis(investment_plan)
+    )
+
+
+def compliance_rate(records: list[tuple[str, str, str]]) -> float:
+    """Share of discussion records that meet FR-004. Empty input is 0.0."""
+    if not records:
+        return 0.0
+    passed = sum(1 for bull, bear, plan in records if discussion_record_compliant(bull, bear, plan))
+    return passed / len(records)
+
+
 def render_sentiment_report(report: SentimentReport) -> str:
     """Render a SentimentReport to the markdown shape the rest of the system expects.
 

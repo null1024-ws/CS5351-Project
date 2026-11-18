@@ -1,16 +1,16 @@
 # Baseline inventory
 
-Step 1 of `development-plan.md`, items that can be recorded without a team decision. Gate G0 is still open. This file does not approve FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, or FR-009, and it does not choose the D8 layout.
+Step 1 of `development-plan.md`. Shen Wang confirmed the five added requirements for implementation on 2026-11-18. The D8 choice is ADR 001: the pinned tree is vendored into this repository. This file still has no live baseline timing.
 
 ## Pin
 
 | Item | Value |
 |---|---|
 | Course repository commit recorded for this inventory | `6065bd38bb774fdad9534470af958d668f79c51a` on `main` |
-| `TradingAgents` submodule | `9fa1196fffbcfd9de5146d2dd2869df84ab99838` |
+| `TradingAgents` upstream pin | `9fa1196fffbcfd9de5146d2dd2869df84ab99838` |
 | Upstream | `https://github.com/TauricResearch/TradingAgents` |
 
-The submodule pointer matches the pin required by the development plan. It was not moved.
+The vendored tree started from that pin. ADR 001 records why it is ordinary files in this repository rather than a submodule pointer. The pin was not changed.
 
 ## Module boundaries
 
@@ -50,20 +50,14 @@ Proposed additions are listed only so they stay separate. They are not implement
 | GOV-001 | `course_process_requirement` | `AGENT_LOG.md` exists. `docs/ai-use-log.yaml` does not. | None | Course process rule, not an added product requirement. |
 | SEC-001 | `course_security_requirement` | LLM clients read credentials from the environment | `test_api_key_env.py` | Course security rule, not an added product requirement. |
 
-Separate proposed additions, unchanged and not implemented: FR-004 (`proposed_from_course_examples`), NFR-QUAL-001 (`proposed`), NFR-PERF-001 (`proposed_threshold`), NFR-COST-001 (`proposed_threshold`), FR-009 (`proposed_by_agent`).
+The five added requirements are approved for implementation: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. Their code is on this branch. The percentage and human-score thresholds are not live measurements.
 
 ## D8 source layout
 
-Not decided. The submodule was not copied, deleted, or rewritten.
-
-Options for a later ADR:
-
-1. Keep the submodule as the only source tree and explain the course `src/` and `test/` paths in the ADR.
-2. Vendor the pinned upstream tree into `src/` and `test/` while recording the upstream commit, without moving the submodule until the ADR says so.
-3. Make `src/` a thin wrapper that imports the submodule, and keep tests split into `test/offline` and `test/live`.
+Decided in `docs/architecture/adr/001-source-layout.md`. The pinned upstream tree is vendored under `TradingAgents/`. Course offline checks that call the same library are under `test/offline/`. The package paths stay the pin's paths so the existing suite still imports them.
 
 ## What was not measured
 
-No fixed evaluation ticker or date was chosen. No model, analyst set, debate-round count, prompt version, data snapshot, cache state, or machine was frozen. The ten paired baseline runs were not executed. Live model calls need provider credentials and a team-chosen configuration. p50, p95, token totals, success rate, structural compliance, and a human quality score are therefore not available. Missing token totals must not be written as zero later.
+The evaluation case is frozen in `docs/baseline/evaluation-protocol.md`: the paper's 1 January 2024–29 March 2024 universe, and ten paired course runs of AAPL on 2024-03-28 with this pin's default models on both sides. Those live runs were not executed. p50, p95, token totals, success rate, a 90% structural rate on that set, and a human quality score are therefore not available. Missing token totals must not be written as zero later.
 
-Gate G1 is not passed. Another member cannot reproduce a baseline number from this note, because no baseline number was produced. The D8 decision is still open.
+Gate G1 is not passed. Another member cannot reproduce a live baseline number from this note, because no live baseline number was produced. The D8 decision is ADR 001.

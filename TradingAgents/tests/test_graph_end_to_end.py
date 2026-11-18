@@ -41,6 +41,12 @@ STRUCTURED = {
         investment_thesis="Street consensus rating: Buy (28 of 35 analysts)."),
     schemas.SentimentReport: schemas.SentimentReport(
         overall_band=schemas.SentimentBand.NEUTRAL, overall_score=5.0, confidence="low", narrative="n"),
+    schemas.DebateTurn: schemas.DebateTurn(
+        stance="The reports support a constructive view.",
+        evidence=[schemas.EvidenceItem(source_id="market", note="price data in the run")],
+        counterargument="The other side is answered from the reports, or has not spoken.",
+        uncertainty="One scripted pass cannot settle every risk.",
+    ),
 }
 
 ARGS = {"symbol": "NVDA", "ticker": "NVDA", "curr_date": TRADE_DATE, "start_date": "2026-01-02",
@@ -145,6 +151,21 @@ def test_a_full_run_reaches_a_logged_decision(tmp_path, monkeypatch, offline, st
                     "get_insider_transactions", "ohlcv"}
     assert offline == tool_methods
     assert [e["rating"] for e in graph.memory_log.load_entries()] == ["Overweight"]
+    assert state["run_metrics"]["tokens"]["status"] == "unavailable"
+    assert state["run_metrics"]["llm_calls"] > 0
+
+
+@pytest.mark.unit
+def test_a_one_call_budget_stops_the_run_without_a_position(tmp_path, monkeypatch, offline):
+    graph = _graph(tmp_path, monkeypatch, ScriptedModel(), max_llm_calls=1)
+
+    state, signal = graph.propagate("NVDA", TRADE_DATE)
+
+    assert signal == "BUDGET_EXHAUSTED"
+    assert "Budget exhausted: llm" in state["final_trade_decision"]
+    assert state["final_rating"] != "REVIEW"
+    assert graph.memory_log.load_entries() == []
+    assert state["run_metrics"]["budget_exhausted"] == "llm"
 
 
 @pytest.mark.unit

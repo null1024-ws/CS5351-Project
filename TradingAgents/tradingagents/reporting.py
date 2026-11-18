@@ -6,6 +6,7 @@ CLI and ``TradingAgentsGraph.save_reports`` both call this, so a headless / API
 run produces the same on-disk report tree a CLI run does.
 """
 
+import json
 from datetime import datetime
 from pathlib import Path
 
@@ -43,6 +44,20 @@ def _header(ticker: str, final_state: dict, settings: dict | None) -> str:
             lines.append("- Data vendors: " + ", ".join(f"{k} {v}" for k, v in vendors.items()))
     if final_state.get("memory_note"):
         lines.append(f"- Memory log: {final_state['memory_note']}")
+    metrics = final_state.get("run_metrics") or {}
+    if metrics:
+        lines.append(f"- Elapsed seconds: {metrics.get('elapsed_seconds')}")
+        lines.append(f"- LLM calls: {metrics.get('llm_calls')}; tool calls: {metrics.get('tool_calls')}")
+        tokens = metrics.get("tokens") or {}
+        if tokens.get("status") == "measured":
+            lines.append(
+                f"- Tokens: input {tokens.get('input')}, output {tokens.get('output')}, "
+                f"total {tokens.get('total')}"
+            )
+        elif tokens.get("status") == "unavailable":
+            lines.append("- Tokens: unavailable")
+        if metrics.get("budget_exhausted"):
+            lines.append(f"- Budget exhausted: {metrics['budget_exhausted']}")
     return "\n".join(lines) + "\n\n"
 
 
@@ -113,6 +128,11 @@ def write_report_tree(final_state: dict, ticker: str, save_path, settings: dict 
     (save_path / "complete_report.md").write_text(
         _header(ticker, final_state, settings) + "\n\n".join(sections), encoding="utf-8"
     )
+    if final_state.get("run_metrics") is not None:
+        (save_path / "run_metrics.json").write_text(
+            json.dumps(final_state["run_metrics"], indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
     if html:
         from tradingagents.report_html import render_report
 

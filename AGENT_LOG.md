@@ -111,3 +111,15 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - On branch `cursor/step1-baseline-and-schema-810e`, in a separate worktree so the shared `main` checkout was not committed: added `docs/baseline/inventory.md` (pin, module map, Must-requirement rows, undecided D8 options), `docs/req/req-schema.json`, `docs/req/validate_registry.py`, and `docs/req/change-rule.md`. The local checker passed. The registry stays `draft`. `proposed_by_agent` is not treated as approval. Gates G1 and G2 are not passed.
   - Left the evaluation set, the ten paired baseline runs, the D8 layout decision, role assignments, and any feature implementation. Those need the questions below.
   - Did not commit or push `main`.
+
+## 2026-11-18 13:50 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** The five added requirements are a project-team requirement and must be implemented in the existing TradingAgents repository. Decide roles, the evaluation set, and the D8 source layout using software-engineering practice and the original system. For the evaluation set, follow the original paper so the experimental data is solid. Do not commit or push `main`.
+- **Work:**
+  - Confirmed the five for implementation in the registry: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. Thresholds stay the registry proposals. No live 20%, 25%, 90%, or 4.0/5 result is claimed. Other members' names and roles stay unassigned. Shen Wang is the directing human; this Cursor agent is the coding agent.
+  - Wrote `docs/baseline/evaluation-protocol.md` from the paper: 1 January 2024 through 29 March 2024; Apple, Nvidia, Microsoft, Meta, Google, plus Amazon from Table 1; paired course runs are AAPL on 2024-03-28 (the last US session in the window). Paper models stay the published reference. This pin's `gpt-6-sol` and `gpt-6-luna` are the paired-run defaults and are not renamed into the 2024 models. The ten live pairs were not run.
+  - ADR 001 vendors upstream `9fa1196fffbcfd9de5146d2dd2869df84ab99838` into `TradingAgents/` as ordinary files, then the feature commit sits on top. The shared `/workspace` checkout was not modified.
+  - Implemented structured bull/bear turns, a per-run LLM and tool ceiling that returns `BUDGET_EXHAUSTED` rather than `REVIEW`, run metrics that mark missing tokens as unavailable, and a prompt change that drops a history copy which only repeats the latest opposing argument. Provisional ceilings are 96 LLM calls and 160 tool calls, above the paper's observed counts. The TradingAgents unit suite passed (1426 passed, 1 skipped).
+  - Committed on `cursor/step1-baseline-and-schema-810e` and pushed that branch only. `main` was not updated.

@@ -20,6 +20,10 @@ _ENV_OVERRIDES = {
     "TRADINGAGENTS_MAX_DEBATE_ROUNDS":    "max_debate_rounds",
     "TRADINGAGENTS_MAX_RISK_ROUNDS":      "max_risk_discuss_rounds",
     "TRADINGAGENTS_MAX_TOOL_ROUNDS":      "max_tool_rounds",
+    # 0 leaves that side uncapped. The defaults below are a provisional ceiling
+    # above the paper's observed ~11 LLM calls and 20+ tool calls, not those counts.
+    "TRADINGAGENTS_MAX_LLM_CALLS":        "max_llm_calls",
+    "TRADINGAGENTS_MAX_TOOL_CALLS":       "max_tool_calls",
     "TRADINGAGENTS_CHECKPOINT_ENABLED":   "checkpoint_enabled",
     "TRADINGAGENTS_BENCHMARK_TICKER":     "benchmark_ticker",
     "TRADINGAGENTS_TEMPERATURE":          "temperature",
@@ -80,7 +84,7 @@ def build_default_config() -> dict:
     Read when the package is imported, as DEFAULT_CONFIG; call it again to see
     the environment as it is now.
     """
-    return _apply_env_overrides({
+    config = _apply_env_overrides({
         "results_dir": os.getenv("TRADINGAGENTS_RESULTS_DIR") or os.path.join(_TRADINGAGENTS_HOME, "logs"),
         "data_cache_dir": os.getenv("TRADINGAGENTS_CACHE_DIR") or os.path.join(_TRADINGAGENTS_HOME, "cache"),
         "memory_log_path": os.getenv("TRADINGAGENTS_MEMORY_LOG_PATH") or os.path.join(_TRADINGAGENTS_HOME, "memory", "trading_memory.md"),
@@ -135,6 +139,11 @@ def build_default_config() -> dict:
         "max_recur_limit": 100,
         # Rounds of tool calls an analyst may make before it is asked for its report.
         "max_tool_rounds": 20,
+        # Hard stop for one analysis (FR-009). These ceilings are provisional and
+        # sit above the paper's observed call counts so a normal run is not cut
+        # off. They are not a measured optimum. 0, via the env vars, means uncapped.
+        "max_llm_calls": 96,
+        "max_tool_calls": 160,
         # News / data fetching parameters
         # Increase for longer lookback strategies or to broaden macro coverage;
         # decrease to reduce token usage in agent prompts.
@@ -204,6 +213,11 @@ def build_default_config() -> dict:
         },
 
     })
+    for key in ("max_llm_calls", "max_tool_calls"):
+        value = config.get(key)
+        if value is not None and int(value) <= 0:
+            config[key] = None
+    return config
 
 
 DEFAULT_CONFIG = build_default_config()

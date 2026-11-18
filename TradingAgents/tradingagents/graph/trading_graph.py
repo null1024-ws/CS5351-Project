@@ -2,6 +2,7 @@ import hashlib
 import json
 import logging
 import os
+import time
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -21,7 +22,15 @@ from tradingagents.reporting import write_report_tree
 
 from .checkpointer import checkpoint_step, clear_checkpoint, get_checkpointer, thread_id
 from .conditional_logic import ConditionalLogic
+from .invocation_budget import (
+    RATING_BUDGET_EXHAUSTED,
+    BudgetedLLM,
+    InvocationBudget,
+    InvocationBudgetExhausted,
+    budget_exhausted_decision,
+)
 from .propagation import Propagator
+from .run_metrics import UsageCallback, build_run_metrics
 from .setup import GraphSetup
 
 logger = logging.getLogger(__name__)
@@ -68,16 +77,29 @@ class TradingAgentsGraph:
         """
         self.debug = debug
         self.config = config or DEFAULT_CONFIG
-        self.callbacks = callbacks or []
+        self.callbacks = list(callbacks or [])
+        self.budget = InvocationBudget(
+            self.config.get("max_llm_calls"),
+            self.config.get("max_tool_calls"),
+        )
+        self.usage = UsageCallback(self.budget)
+        self.callbacks.append(self.usage)
+        self._run_started = None
 
         set_config(self.config)
 
         os.makedirs(self.config["data_cache_dir"], exist_ok=True)
         os.makedirs(self.config["results_dir"], exist_ok=True)
 
-        extra = {"callbacks": self.callbacks} if self.callbacks else {}
-        self.deep_thinking_llm = create_tier_client(self.config, "deep", **extra).get_llm()
-        self.quick_thinking_llm = create_tier_client(self.config, "quick", **extra).get_llm()
+        extra = {"callbacks": self.callbacks}
+        self.deep_thinking_llm = BudgetedLLM(
+            create_tier_client(self.config, "deep", **extra).get_llm(),
+            self.budget,
+        )
+        self.quick_thinking_llm = BudgetedLLM(
+            create_tier_client(self.config, "quick", **extra).get_llm(),
+            self.budget,
+        )
 
         self.memory_log = TradingMemoryLog(self.config)
 
@@ -272,6 +294,8 @@ class TradingAgentsGraph:
             "output_language": cfg.get("output_language"),
             "data_vendors": dict(cfg.get("data_vendors") or {}),
             "tool_vendors": dict(cfg.get("tool_vendors") or {}),
+            "max_llm_calls": cfg.get("max_llm_calls"),
+            "max_tool_calls": cfg.get("max_tool_calls"),
         }
 
     def save_reports(self, final_state, ticker, save_path=None, html=True) -> Path:
@@ -356,10 +380,48 @@ class TradingAgentsGraph:
         with run_config(self.config):
             return settlement.settle_all_pending(self.memory_log, self.reflector, self.config, wait=wait)
 
+    def begin_measured_run(self) -> None:
+        """Start a fresh call count and clock for one analysis."""
+        self.budget.reset()
+        self.usage.reset()
+        self._run_started = time.perf_counter()
+
+    def attach_run_metrics(self, state, budget_kind: str | None = None) -> dict:
+        """Add this run's clock, call counts, and token record to a state copy."""
+        elapsed = 0.0 if self._run_started is None else time.perf_counter() - self._run_started
+        recorded = dict(state)
+        recorded["run_metrics"] = build_run_metrics(
+            elapsed_seconds=elapsed,
+            callback=self.usage,
+            llm_calls=self.budget.llm_calls,
+            tool_calls=self.budget.tool_calls,
+            budget_kind=budget_kind,
+        )
+        return recorded
+
+    def budget_exhausted_state(self, base, exc: InvocationBudgetExhausted) -> dict:
+        """Keep whatever the run already wrote, and replace the decision with a stop."""
+        state = dict(base)
+        state["final_trade_decision"] = budget_exhausted_decision(
+            exc.kind, self.budget.llm_calls, self.budget.tool_calls, exc.limit,
+        )
+        state["final_rating"] = RATING_BUDGET_EXHAUSTED
+        state["budget_status"] = {
+            "kind": exc.kind,
+            "limit": exc.limit,
+            "llm_calls": self.budget.llm_calls,
+            "tool_calls": self.budget.tool_calls,
+        }
+        state.setdefault("investment_plan", "")
+        state.setdefault("trader_investment_plan", "")
+        return state
+
     def record_decision(self, company_name, trade_date, final_state):
         """Record a finished run: its state log, and its decision in the memory log
         for reflection on the next same-ticker run. propagate() and the CLI both end here."""
         self._log_state(trade_date, final_state)
+        if final_state.get("final_rating") == RATING_BUDGET_EXHAUSTED:
+            return
         decision = final_state.get("final_trade_decision")
         if not decision:
             logger.warning("No final decision for %s on %s; nothing added to the memory log",
@@ -373,8 +435,13 @@ class TradingAgentsGraph:
     def _run_graph(self, company_name, trade_date, asset_type: str = "stock",
                    checkpoint_thread_id: str | None = None, portfolio=None):
         """Execute the graph and write the resulting state to disk and memory log."""
+        # A test double built with MagicMock or object.__new__ has no real budget.
+        # Only a constructed graph measures and caps the run.
+        measured = isinstance(getattr(self, "budget", None), InvocationBudget)
+        if measured:
+            self.begin_measured_run()
         init_agent_state = self.create_run_state(company_name, trade_date, asset_type, portfolio)
-        args = self.propagator.get_graph_args()
+        args = self.propagator.get_graph_args(callbacks=self.callbacks if measured else None)
 
         # Inject the checkpoint thread_id (from checkpoint_scope) so the same
         # ticker+date+graph-shape resumes; a different one starts fresh (#1089).
@@ -383,19 +450,26 @@ class TradingAgentsGraph:
 
         # None resumes an existing checkpoint; init_agent_state starts fresh (#1249).
         graph_input = self.checkpoint_input(init_agent_state)
-        if self.debug:
-            # A state repeats the messages before it, so each prints once (#1027).
-            final_state, printed = {}, set()
-            for messages, state in self.stream_run(graph_input, **args):
-                for msg in messages:
-                    key = getattr(msg, "id", None) or (type(msg).__name__, getattr(msg, "content", None))
-                    if key not in printed:
-                        printed.add(key)
-                        msg.pretty_print()
-                if state is not None:
-                    final_state.update(state)
-        else:
-            final_state = self.graph.invoke(graph_input, **args)
+        budget_kind = None
+        try:
+            if self.debug:
+                # A state repeats the messages before it, so each prints once (#1027).
+                final_state, printed = {}, set()
+                for messages, state in self.stream_run(graph_input, **args):
+                    for msg in messages:
+                        key = getattr(msg, "id", None) or (type(msg).__name__, getattr(msg, "content", None))
+                        if key not in printed:
+                            printed.add(key)
+                            msg.pretty_print()
+                    if state is not None:
+                        final_state.update(state)
+            else:
+                final_state = self.graph.invoke(graph_input, **args)
+        except InvocationBudgetExhausted as exc:
+            budget_kind = exc.kind
+            final_state = self.budget_exhausted_state(init_agent_state, exc)
+        if measured:
+            final_state = self.attach_run_metrics(final_state, budget_kind)
 
         self.record_decision(company_name, trade_date, final_state)
 
@@ -460,9 +534,11 @@ class TradingAgentsGraph:
                 "history": final_state["risk_debate_state"]["history"],
             },
             "investment_plan": final_state["investment_plan"],
-            "final_trade_decision": final_state["final_trade_decision"],
+            "final_trade_decision": final_state.get("final_trade_decision", ""),
             "final_rating": run_rating(final_state),
             "run_settings": self.run_settings(),
+            "run_metrics": final_state.get("run_metrics"),
+            "budget_status": final_state.get("budget_status"),
         }
 
         # A ticker that would escape the results directory is rejected.

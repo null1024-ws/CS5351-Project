@@ -30,6 +30,11 @@ from tradingagents.default_config import DEFAULT_CONFIG
 from tradingagents.graph.analyst_execution import (
     build_analyst_execution_plan,
 )
+from tradingagents.graph.invocation_budget import (
+    RATING_BUDGET_EXHAUSTED,
+    InvocationBudget,
+    InvocationBudgetExhausted,
+)
 from tradingagents.graph.trading_graph import TradingAgentsGraph
 
 
@@ -220,8 +225,12 @@ def run_analysis(checkpoint: bool | None = None, portfolio=None, flags=None):
             selections["ticker"], selections["analysis_date"], selections["asset_type"], portfolio
         )
         # Pass callbacks to graph config for tool execution tracking
-        # (LLM tracking is handled separately via LLM constructor)
-        args = graph.propagator.get_graph_args(callbacks=[stats_handler])
+        # (LLM tracking is handled separately via LLM constructor). The usage
+        # callback is already on the graph and also enforces the tool-call ceiling.
+        if hasattr(graph, "begin_measured_run") and isinstance(getattr(graph, "budget", None), InvocationBudget):
+            graph.begin_measured_run()
+        tool_callbacks = graph.callbacks if isinstance(getattr(graph, "budget", None), InvocationBudget) else [stats_handler]
+        args = graph.propagator.get_graph_args(callbacks=tool_callbacks)
 
         # Recompile with a checkpointer and inject the thread_id so --checkpoint
         # actually saves and resumes on the CLI path (#1249); a no-op when
@@ -238,6 +247,7 @@ def run_analysis(checkpoint: bool | None = None, portfolio=None, flags=None):
         # try/finally tears the checkpointer down even if the stream raises.
         trace = []
         try:
+          try:
             for messages, chunk in graph.stream_run(graph.checkpoint_input(init_agent_state), **args):
                 for message in messages:
                     msg_id = getattr(message, "id", None)
@@ -346,14 +356,23 @@ def run_analysis(checkpoint: bool | None = None, portfolio=None, flags=None):
             final_state = {}
             for chunk in trace:
                 final_state.update(chunk)
+            budget_kind = None
+          except InvocationBudgetExhausted as exc:
+            partial = dict(init_agent_state)
+            for chunk in trace:
+                if chunk:
+                    partial.update(chunk)
+            final_state = graph.budget_exhausted_state(partial, exc)
+            budget_kind = exc.kind
+          if isinstance(getattr(graph, "budget", None), InvocationBudget):
+              final_state = graph.attach_run_metrics(final_state, budget_kind)
 
-            # Clean run: log the decision, then drop this run's checkpoint so a
-            # later run starts fresh. A mid-stream failure skips both, keeping
-            # the checkpoint for resume.
-            graph.record_decision(selections["ticker"], selections["analysis_date"], final_state)
-            graph.clear_checkpoint_on_success(
-                selections["ticker"], selections["analysis_date"], selections["asset_type"], portfolio
-            )
+          # A finished run, including a budget stop, is logged and its checkpoint
+          # dropped. Any other failure skips both and keeps the checkpoint.
+          graph.record_decision(selections["ticker"], selections["analysis_date"], final_state)
+          graph.clear_checkpoint_on_success(
+              selections["ticker"], selections["analysis_date"], selections["asset_type"], portfolio
+          )
         finally:
             # Always restore the plain uncheckpointed graph, even on failure.
             graph.end_checkpoint()
@@ -377,7 +396,13 @@ def run_analysis(checkpoint: bool | None = None, portfolio=None, flags=None):
 
     # A decision nobody can read is not a position. Say so here rather than
     # leaving the run to look like a normal result.
-    if is_review(run_rating(final_state)):
+    if run_rating(final_state) == RATING_BUDGET_EXHAUSTED:
+        console.print(
+            "[yellow]This run stopped because a configured call budget was exhausted. "
+            "The outcome is BUDGET_EXHAUSTED. It is not a Buy, Hold, Sell, or a "
+            "REVIEW for an unreadable rating.[/yellow]\n"
+        )
+    elif is_review(run_rating(final_state)):
         console.print(
             "[yellow]No rating could be read from the final decision, so this run "
             "is recorded for review rather than as a position. Re-run, or read the "

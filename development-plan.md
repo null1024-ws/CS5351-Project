@@ -13,24 +13,24 @@ An added requirement is new product behavior or a new quality target beyond the 
 - Baseline behavior the pinned system already provides (FR-001, FR-002, FR-003, FR-005, FR-006, FR-008, and the as-of rule NFR-REL-001).
 - Course process, governance, and safety constraints (GOV-001, SEC-001, INV-001, INV-002, INV-003). Those are mandatory, and they are not the N enhancements.
 
-**Five added requirements are now recorded.** None of them is a confirmed team decision. The first four are unchanged. The fifth was proposed by the Cursor agent at Shen Wang's request on 2026-11-18. It is not an instructor-mandated number.
+**Five added requirements are now recorded.** On 2026-11-18 Shen Wang confirmed that these five are a team requirement and are to be implemented. The fifth was first proposed by the Cursor agent at Shen Wang's request the same day. It is not an instructor-mandated number.
 
 | # | ID | Kind | What it adds | Status in the draft PRD |
 |---|---|---|---|---|
-| 1 | FR-004 | Functional | Structured discussion with stance, evidence, counterargument, uncertainty, and synthesis | `proposed_from_course_examples` |
-| 2 | NFR-QUAL-001 | Non-functional | At least 90% structural compliance and a mean human score of at least 4.0/5 on a fixed set | `proposed` |
-| 3 | NFR-PERF-001 | Non-functional | End-to-end p95 latency at least 20% below a fixed baseline | `proposed_threshold` |
-| 4 | NFR-COST-001 | Non-functional | Mean token use at least 25% below a fixed baseline | `proposed_threshold` |
-| 5 | FR-009 | Functional | Per-analysis invocation budget: stop LLM and tool calls at a configured ceiling and return a visible degraded result | `proposed_by_agent` |
+| 1 | FR-004 | Functional | Structured discussion with stance, evidence, counterargument, uncertainty, and synthesis | `approved` |
+| 2 | NFR-QUAL-001 | Non-functional | At least 90% structural compliance and a mean human score of at least 4.0/5 on a fixed set | `approved` |
+| 3 | NFR-PERF-001 | Non-functional | End-to-end p95 latency at least 20% below a fixed baseline | `approved` |
+| 4 | NFR-COST-001 | Non-functional | Mean token use at least 25% below a fixed baseline | `approved` |
+| 5 | FR-009 | Functional | Per-analysis invocation budget: stop LLM and tool calls at a configured ceiling and return a visible degraded result | `approved` |
 
 FR-009 is the invocation budget, not a restatement of the four above. FR-004 and NFR-QUAL-001 concern discussion structure and quality. NFR-PERF-001 is wall-clock time. NFR-COST-001 is token totals. FR-009 bounds how many LLM calls and tool calls one run may make. The TradingAgents paper reports about 11 LLM calls and more than 20 tool calls for one prediction, and it says that cost limited the backtest length. Those are observed counts, not a cap the paper or the instructor set. FR-007 still does not count: it records metrics, and it does not stop the run. Baseline IDs and INV, GOV, and SEC entries still do not count.
 
 Two limits remain:
 
-- AQ-01 and AQ-04: the team has not confirmed the added scope. FR-009 is an agent proposal, not a team sign-off.
-- The figures 20%, 25%, 90%, and 4.0/5, and any future call-budget integers, are proposals. The course PDFs do not set those numbers.
+- The figures 20%, 25%, 90%, and 4.0/5, and the provisional call ceilings of 96 LLM calls and 160 tool calls, are registry proposals. The course PDFs do not set those numbers. The ten paired runs in `docs/baseline/evaluation-protocol.md` have not been executed, so those percentages are not measured results.
+- Other members' names, student IDs, and role assignments are not recorded here.
 
-The count portion of gate G0 is closed because these five IDs are in the registry. Confirmation stays open, so no candidate enters implementation until the team accepts, changes, or defers it.
+Gate G0's count and the implementation decision are closed. Shen Wang confirmed the five for implementation on 2026-11-18. The evaluation protocol follows the paper's 1 January 2024–29 March 2024 window (Apple, Nvidia, Microsoft, Meta, Google, plus Amazon from Table 1). The paired course runs use AAPL on 2024-03-28. See `docs/baseline/evaluation-protocol.md`.
 
 ## 1. Goals and working rules
 
@@ -97,7 +97,7 @@ The introduction says to apply multiple rounds of ADD and does not expand the ac
 
 **Outputs:** A reviewed scope decision, a responsibility table, an open-issue list, and a first method for recording contribution.
 
-**Gate G0:** The count is closed. Five added requirements are recorded: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009 (per-analysis invocation budget). FR-009 was proposed by the Cursor agent at Shen Wang's request on 2026-11-18. It is not a confirmed team decision, and its budget figures are not instructor-mandated numbers. Team confirmation of these five, including thresholds, stays open. The team lead records each one as approved, changed, or deferred. A direction that is not confirmed does not enter coding.
+**Gate G0:** The count is closed. Five added requirements are recorded and confirmed for implementation: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009 (per-analysis invocation budget). Shen Wang confirmed that set for the team on 2026-11-18. FR-009 was first proposed by the Cursor agent at Shen Wang's request the same day. Its budget figures are not instructor-mandated numbers. The 20%, 25%, 90%, and 4.0/5 thresholds stay proposals until the paper-based paired runs are measured.
 
 ### Step 1. Pin the code baseline and inventory the current system
 
@@ -115,7 +115,7 @@ The introduction says to apply multiple rounds of ADD and does not expand the ac
 
 **Gate G1:** Another member can reproduce the offline checks and the baseline record from the notes. An ADR has decided the code-origin and submodule policy.
 
-A draft inventory is in `docs/baseline/inventory.md`. It records the pin, the module map, and the Must-requirement rows. It does not choose a ticker, a model, or a D8 layout, and it does not report baseline timings. Gate G1 is not passed.
+A draft inventory is in `docs/baseline/inventory.md`. The evaluation case is in `docs/baseline/evaluation-protocol.md`. ADR 001 vendors the pinned tree into this repository. Gate G1 is not passed: no live baseline timing has been reproduced.
 
 ### Step 2. Finish D1 requirements and machine-readable checks
 
