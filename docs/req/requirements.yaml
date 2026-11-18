@@ -1,0 +1,273 @@
+schema_version: "1.0"
+
+prd:
+  id: "CS5351-TA-PRD"
+  version: "0.1-draft"
+  status: "draft"
+  language: "zh-CN"
+  product_name: "TradingAgents 多智能体股票研究与决策系统（课程增强版）"
+  baseline:
+    repository: "https://github.com/null1024-ws/CS5351-Project"
+    base_project: "https://github.com/TauricResearch/TradingAgents"
+    pinned_base_commit: "9fa1196fffbcfd9de5146d2dd2869df84ab99838"
+    repository_observation: >-
+      课程仓库目前包含项目说明、活动日志、参考资料和 TradingAgents 子模块；尚未记录团队最终选定的新增功能范围。
+      因此，本 PRD 将基线能力与根据课程材料提出的增强方向分开，并将性能目标标记为待团队确认的提案。
+
+  project_goal: >-
+    在 TradingAgents 多智能体股票分析框架上完成课程级增强：整合公司基本面、市场技术指标、新闻与社交情绪，
+    通过有边界、基于证据的多角色讨论生成可解释的交易研究结论；同时控制单次分析的耗时和模型 Token 消耗。
+    应用定位为可复核的研究与教学工具，开发过程由 AI 编码代理在可审计的人类监督下完成。
+
+  core_functionality:
+    baseline_capabilities:
+      - id: "CORE-01"
+        name: "多源市场分析"
+        description: >-
+          按所选分析师并行收集并总结基本面、价格与技术指标、公司/宏观新闻、社交情绪等信息；
+          分析日期和数据来源随结果保留。
+      - id: "CORE-02"
+        name: "多角色研究讨论"
+        description: "看多与看空研究员围绕分析报告开展有限轮次的讨论，由研究经理形成投资计划。"
+      - id: "CORE-03"
+        name: "交易提案与风险审查"
+        description: >-
+          交易员提出 Buy/Hold/Sell 方向、理由及可选的入场价、止损位和仓位建议；
+          激进、保守和中性风险分析员评估提案，组合经理给出最终五档评级与结论。
+      - id: "CORE-04"
+        name: "报告、记忆与回测"
+        description: >-
+          保存单次分析报告与配置，记录历史决策并在后续分析中引用已结算经验；
+          支持按标的和日期网格回测并计算相对基准的表现。
+      - id: "CORE-05"
+        name: "可配置的模型与数据源"
+        description: "允许配置分析师、讨论轮次、模型提供商和分析模型，并使用受配置约束的数据供应商。"
+    proposed_enhancements:
+      - id: "CORE-06"
+        name: "结构化、有证据的讨论流程"
+        description: >-
+          将自由文本讨论约束为观点、依据、反方回应、不确定性和综合结论等环节，
+          保留看多与看空双方的主要论点，减少重复发言和无证据结论。该方向来自课程材料中的改进示例，仍需团队确认。
+      - id: "CORE-07"
+        name: "效率与成本可观测"
+        description: >-
+          对每次分析记录运行时间、模型调用数和可获得的输入/输出 Token 用量，
+          在不丢失关键证据和风险审查的前提下，对照基线评估效率改进。
+
+  intended_users:
+    - "CS5351 课程项目团队成员：配置分析、检查报告并评估系统改进。"
+    - "软件工程与金融研究学习者：查看多角色分析过程、证据及回测结果。"
+
+  scope:
+    in_scope:
+      - "延伸仓库固定提交版本的 TradingAgents 代码基线。"
+      - "以股票研究为课程项目的主要使用场景；复用基线已有的分析、讨论、报告和回测能力。"
+      - "设计并评估结构化讨论、耗时和 Token 用量方面的工程改进。"
+      - "以机器可读需求、可追踪验证证据和人工监督记录支持课程交付。"
+    out_of_scope:
+      - "连接真实券商、提交真实订单或代用户管理真实资金。"
+      - "承诺收益、准确率或把模型输出表述为个性化投资建议。"
+      - "把课程参考实现 VHIS 当作本项目代码基线。"
+
+  assumptions_and_open_questions:
+    - id: "AQ-01"
+      item: "团队尚未在仓库中指定新增业务功能；本稿中的结构化讨论与效率改进是从课程材料推导的候选方向。"
+      resolution: "实现前由团队确认或替换候选方向，并更新需求、架构及验证记录。"
+    - id: "AQ-02"
+      item: "耗时与 Token 改进目标是初始提案，尚无同配置基线测量结果。"
+      resolution: "先固定分析用例、模型、数据快照和缓存条件测量基线，再由团队确认阈值。"
+    - id: "AQ-03"
+      item: "不同模型供应商对 Token 用量的暴露程度不同。"
+      resolution: "效率评估优先采用能提供用量统计的模型；无法获得 Token 的运行单独标记，不推算为精确值。"
+
+  sources:
+    - id: "SRC-01"
+      title: "CS5351-Project README"
+      url: "https://github.com/null1024-ws/CS5351-Project/blob/main/README.md"
+      supports: "项目为 CS5351 Group 9 项目，并说明以 TradingAgents 为二次开发基线。"
+    - id: "SRC-02"
+      title: "CS5351 项目介绍材料"
+      url: "https://github.com/null1024-ws/CS5351-Project/blob/main/reference/project-intro.pdf"
+      supports: "要求增强 TradingAgents；举例指出单股分析耗时/Token 消耗偏高，以及多智能体讨论可通过需求工程方法改进。"
+    - id: "SRC-03"
+      title: "CS5351 Agentic Software Engineering Project Requirement Sheet"
+      url: "https://github.com/null1024-ws/CS5351-Project/blob/main/reference/CS5351-2026-2027-project.pdf"
+      supports: "要求 AI 应用、机器可读需求、可验证适配准则、MoSCoW 优先级、确定性安全边界和可审计的人类监督。"
+    - id: "SRC-04"
+      title: "TradingAgents upstream source at pinned submodule commit"
+      url: "https://github.com/TauricResearch/TradingAgents/tree/9fa1196fffbcfd9de5146d2dd2869df84ab99838"
+      supports: "基线代码、分析师与经理角色、LangGraph 流程、配置、报告、记忆和回测能力。"
+    - id: "SRC-05"
+      title: "TradingAgents research paper, arXiv:2412.20138"
+      url: "https://arxiv.org/abs/2412.20138"
+      supports: "原始多智能体框架的角色分工、研究辩论和风险管理设计。"
+    - id: "SRC-06"
+      title: "CS5351-Project AGENT_LOG"
+      url: "https://github.com/null1024-ws/CS5351-Project/blob/main/AGENT_LOG.md"
+      supports: "项目建立了活动记录，并记录 TradingAgents 为待扩展代码库。"
+
+  requirements:
+    - id: "FR-001"
+      type: "functional_behavior"
+      statement: "用户或调用方可以提交股票代码、分析日期、所选分析师、模型配置及可选持仓信息来启动分析。"
+      fit_criterion: "对格式有效且非未来的日期启动分析；对无效代码、日期或配置返回明确错误，不启动模型工作流。"
+      priority: "Must"
+      tradeoff: "严格验证可能拒绝非标准市场代码；保留交易所后缀和代码解析规则，避免错误标的进入分析。"
+      status: "baseline_requirement"
+      source_refs: ["SRC-04"]
+
+    - id: "FR-002"
+      type: "functional_behavior"
+      statement: "系统按所选分析师收集并整理市场技术指标、基本面、公司/宏观新闻和社交情绪信息。"
+      fit_criterion: "一次成功分析至少返回已启用分析师的报告；每份报告标明所用标的、分析日期、数据来源或缺失状态。"
+      priority: "Must"
+      tradeoff: "允许用户关闭部分分析师以减少延迟和费用，但报告必须显示覆盖范围，避免将部分分析误认为完整分析。"
+      status: "baseline_requirement"
+      source_refs: ["SRC-04", "SRC-05"]
+
+    - id: "FR-003"
+      type: "functional_behavior"
+      statement: "看多与看空研究员使用分析报告形成正反论点，研究经理将讨论结果汇总为投资计划。"
+      fit_criterion: "每次完整分析均包含看多论据、看空论据、研究经理结论及其引用的分析证据；讨论轮次不得超过配置上限。"
+      priority: "Must"
+      tradeoff: "限制轮次可减少成本和等待时间，但团队需确认是否足以覆盖重要反方论点。"
+      status: "baseline_requirement"
+      source_refs: ["SRC-04", "SRC-05"]
+
+    - id: "FR-004"
+      type: "functional_behavior"
+      statement: "增强版讨论流程应将观点、依据、反方回应、不确定性和综合结论分别呈现。"
+      fit_criterion: "固定评估集中的每份讨论记录都包含上述五类内容；至少 90% 的事实性论点引用一份已收集分析报告或数据来源。"
+      priority: "Should"
+      tradeoff: "结构化格式提升可读性和可评估性，但可能降低自由讨论的灵活度；保留简短自然语言解释字段。"
+      status: "proposed_from_course_examples"
+      source_refs: ["SRC-02", "SRC-04"]
+
+    - id: "FR-005"
+      type: "functional_behavior"
+      statement: "交易员依据研究计划提出 Buy、Hold 或 Sell 交易方向及理由，并可提供入场价、止损位和仓位建议。"
+      fit_criterion: "提案动作必须属于 Buy/Hold/Sell；数值价格为正数且使用标的报价币种；未能可靠提取时留空而不是猜测。"
+      priority: "Must"
+      tradeoff: "不强制输出价格和仓位可避免伪精确；用户可能因此需要自行补充执行细节。"
+      status: "baseline_requirement"
+      source_refs: ["SRC-04"]
+
+    - id: "FR-006"
+      type: "functional_behavior"
+      statement: "风险分析员从激进、保守和中性视角评估交易提案，组合经理输出最终五档评级与可解释结论。"
+      fit_criterion: "有效最终评级必须是 Buy、Overweight、Hold、Underweight、Sell 之一；报告包含风险论点、摘要、投资论点和未决风险。"
+      priority: "Must"
+      tradeoff: "额外风险审查会增加模型调用；缩短风险轮次时仍须保留三种风险视角。"
+      status: "baseline_requirement"
+      source_refs: ["SRC-04", "SRC-05"]
+
+    - id: "FR-007"
+      type: "functional_behavior"
+      statement: "系统保存分析报告、运行配置、模型用量（供应商可提供时）及各阶段耗时，支持对照评估。"
+      fit_criterion: "每个已完成运行均可生成包含标的、日期、数据覆盖、模型配置、最终决策、运行耗时和可用 Token 统计的报告；不写入 API 密钥。"
+      priority: "Must"
+      tradeoff: "增加运行元数据有利于复核但会产生存储；只保存分析所需且不含凭证的字段。"
+      status: "baseline_plus_proposed_metrics"
+      source_refs: ["SRC-04"]
+
+    - id: "FR-008"
+      type: "functional_behavior"
+      statement: "系统支持历史回测及已结算决策经验记录，评估决策相对基准的结果。"
+      fit_criterion: "回测结果记录标的、日期区间、持有期、基准、每项决策的结果和汇总指标；历史运行不得读取分析日期之后发布的数据。"
+      priority: "Should"
+      tradeoff: "回测与经验记录提升评估能力但需要更多数据调用和运行时间；可按需启用，不阻塞单次研究分析。"
+      status: "baseline_requirement"
+      source_refs: ["SRC-04"]
+
+    - id: "NFR-PERF-001"
+      type: "performance"
+      statement: "增强版在保持相同分析覆盖和决策质量时，应缩短单标的分析耗时。"
+      metric: "固定股票/日期评估集上的端到端运行时间 p95（秒）。"
+      threshold: "相对固定基线降低至少 20%；阈值为提案，需先测量基线并由团队确认。"
+      verification: "使用相同模型、分析师集合、数据快照、机器和缓存状态；至少执行 10 次配对运行，记录阶段耗时并比较 p95。"
+      fit_criterion: "评估集中的端到端运行时间 p95 不高于基线的 80%，且报告覆盖与安全边界未下降。"
+      priority: "Should"
+      tradeoff: "并行与缓存可能提高资源或数据新鲜度成本；测量时明确缓存条件，关键风险审查不得被省略。"
+      status: "proposed_threshold"
+      source_refs: ["SRC-02", "SRC-04"]
+
+    - id: "NFR-COST-001"
+      type: "cost"
+      statement: "增强版应降低同等分析任务的模型 Token 消耗。"
+      metric: "固定评估集每次分析的输入与输出 Token 总量。"
+      threshold: "相对固定基线降低至少 25%；阈值为提案，需先测量基线并由团队确认。"
+      verification: "固定模型、提示词版本、标的/日期和分析师集合；采集供应商返回的实际用量；不支持用量统计的运行单独标注。"
+      fit_criterion: "可统计用量的评估集平均 Token 总量不高于基线的 75%，且讨论质量达成 NFR-QUAL-001。"
+      priority: "Should"
+      tradeoff: "减少上下文或讨论轮次可能损失证据覆盖；任何成本优化必须同时通过讨论质量和回测验证。"
+      status: "proposed_threshold"
+      source_refs: ["SRC-02", "SRC-04"]
+
+    - id: "NFR-QUAL-001"
+      type: "quality_attribute"
+      statement: "多智能体讨论应保持结构完整、证据可追溯且包含真实的反方评估。"
+      metric: "固定评估集上结构合规记录比例，以及人工盲评质量分（1-5 分）。"
+      threshold: "至少 90% 讨论记录具备观点、证据、反方回应、不确定性和结论；平均质量分不低于 4.0/5。"
+      verification: "对固定用例执行离线回放；按预先定义的评分表由至少两名团队成员独立评分，记录分歧和仲裁结果。"
+      fit_criterion: "结构合规率不少于 90%，且平均人工评分达到 4.0/5。"
+      priority: "Should"
+      tradeoff: "人工评估需要时间；采用小规模固定样本和统一评分标准，优先保证可复核性。"
+      status: "proposed"
+      source_refs: ["SRC-02", "SRC-04", "SRC-05"]
+
+    - id: "NFR-REL-001"
+      type: "quality_attribute"
+      statement: "历史分析必须按分析日期限制数据可见范围，降低前视偏差。"
+      metric: "历史数据时间边界违规数。"
+      threshold: "0 次。"
+      verification: "运行历史数据边界回归集，检查新闻、财报、价格及记忆上下文的可用时间不晚于规定截止时间。"
+      fit_criterion: "历史数据边界回归集中的违规数为 0。"
+      priority: "Must"
+      tradeoff: "对无法确认发布时间的数据采取隐藏或明确标为不可用，可能减少覆盖但避免使用未来信息。"
+      status: "baseline_invariant"
+      source_refs: ["SRC-04"]
+
+    - id: "INV-001"
+      type: "invariant"
+      statement: "模型生成内容只构成研究分析和模拟提案；系统不得连接真实券商或提交真实订单。"
+      fit_criterion: "生产代码中真实下单调用数量为 0；交易提案不得触发资金、账户或券商写操作。"
+      priority: "Must"
+      tradeoff: "不支持真实下单限制了自动化执行范围，但避免未授权资金操作并确保课程演示可控。"
+      status: "zero_tolerance"
+      source_refs: ["SRC-03", "SRC-04"]
+
+    - id: "INV-002"
+      type: "invariant"
+      statement: "AI 输出必须通过确定性结构与数值校验；无效或无法解析的最终评级转为 REVIEW，不得伪造为有效评级。"
+      fit_criterion: "对缺失、越界、错误类型及无效评级的固定输入，系统均拒绝或转为 REVIEW；绕过校验的决策数为 0。"
+      priority: "Must"
+      tradeoff: "失败时停止给出方向性评级会减少可用结果，但保留结构完整性和人工复核边界。"
+      status: "zero_tolerance"
+      source_refs: ["SRC-03", "SRC-04"]
+
+    - id: "INV-003"
+      type: "invariant"
+      statement: "报告不得暴露 API 密钥、访问令牌或其他认证凭证。"
+      fit_criterion: "使用合成凭证执行日志与报告扫描，凭证原文泄漏数量为 0。"
+      priority: "Must"
+      tradeoff: "报告不保留凭证级请求细节；排错信息只记录供应商、错误类别和脱敏标识。"
+      status: "zero_tolerance"
+      source_refs: ["SRC-03", "SRC-04"]
+
+    - id: "GOV-001"
+      type: "governance"
+      statement: "项目开发须由 AI 编码代理执行并接受团队成员监督，需求变更与代理介入应可追踪。"
+      fit_criterion: "每次需求或代码变更均可关联需求 ID、审查证据及对应 AI 使用记录；课程要求的完整会话记录在最终提交中齐备。"
+      priority: "Must"
+      tradeoff: "审计记录增加维护工作，但能证明人类审查、纠偏和验证过程。"
+      status: "course_process_requirement"
+      source_refs: ["SRC-02", "SRC-03", "SRC-06"]
+
+    - id: "SEC-001"
+      type: "security"
+      statement: "模型与数据供应商凭证只能通过受控配置注入，不得硬编码到代码、提示词、测试样例或提交记录中。"
+      fit_criterion: "仓库代码、配置样例、测试输出和报告扫描中真实凭证数为 0；本地运行凭证由环境变量或受控登录流程提供。"
+      priority: "Must"
+      tradeoff: "本地配置步骤略多，但减少凭证泄漏和误提交风险。"
+      status: "course_security_requirement"
+      source_refs: ["SRC-03", "SRC-04"]
