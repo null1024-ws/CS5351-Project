@@ -100,3 +100,14 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
 - **Agent:** Cursor agent, used by Shen Wang.
 - **Prompt:** Confirmed that N is 5 in this project, and that this is correct.
 - **Work:** Recorded the confirmation. No document change. The plan and registry already treat five as this team's N, with added requirements FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009.
+
+## 2026-11-18 13:32 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** "You can start implementing this based on the implementation plan. If you're unsure about anything, you can ask me, or refer to the files in the reference directory. Also, remember not to push directly to the main branch; make sure to create a new one."
+- **Work:**
+  - Read `development-plan.md` and `docs/req/requirements.yaml`. Gate G0 still says an unconfirmed direction does not enter coding, and the five additions are not marked approved. No product code was written for FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, or FR-009.
+  - On branch `cursor/step1-baseline-and-schema-810e`, in a separate worktree so the shared `main` checkout was not committed: added `docs/baseline/inventory.md` (pin, module map, Must-requirement rows, undecided D8 options), `docs/req/req-schema.json`, `docs/req/validate_registry.py`, and `docs/req/change-rule.md`. The local checker passed. The registry stays `draft`. `proposed_by_agent` is not treated as approval. Gates G1 and G2 are not passed.
+  - Left the evaluation set, the ten paired baseline runs, the D8 layout decision, role assignments, and any feature implementation. Those need the questions below.
+  - Did not commit or push `main`.

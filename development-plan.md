@@ -115,6 +115,8 @@ The introduction says to apply multiple rounds of ADD and does not expand the ac
 
 **Gate G1:** Another member can reproduce the offline checks and the baseline record from the notes. An ADR has decided the code-origin and submodule policy.
 
+A draft inventory is in `docs/baseline/inventory.md`. It records the pin, the module map, and the Must-requirement rows. It does not choose a ticker, a model, or a D8 layout, and it does not report baseline timings. Gate G1 is not passed.
+
 ### Step 2. Finish D1 requirements and machine-readable checks
 
 **Purpose:** Requirements, implementation, tests, and run evidence can be traced in both directions.
@@ -132,6 +134,8 @@ The requirement sheet’s prose mentions both a PRD and a registry, in YAML. The
 **Outputs:** A frozen `requirements.yaml`, `req-schema.json`, a requirement-diff note, and the change rule.
 
 **Gate G2:** CI can validate the registry. Every fit criterion has at least one test or a planned evidence row. Every open assumption is traceable.
+
+A draft checker exists: `docs/req/req-schema.json`, `docs/req/validate_registry.py`, and `docs/req/change-rule.md`. The registry status is still `draft`. The checker does not treat `proposed_by_agent` as approval. CI does not run it yet, and the requirements owner has not frozen the registry. Gate G2 is not passed.
 
 ### Step 3. ADD round 1: structured research discussion
 
