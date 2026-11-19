@@ -57,3 +57,35 @@ entries:
       Registry validator, pin unit suite, ruff, and test/offline after
       the move. Results are in AGENT_LOG.md for this session. Transcripts
       and the graded report remain unfilled.
+  - id: AI-2026-11-19-metrics-validation
+    date: "2026-11-19"
+    agent: Codex
+    human: "Current chat user; identity not independently confirmed"
+    task: >
+      Apply the user's approved low-risk fixes on one branch,
+      cursor/metrics-validation-fixes, without changing the architecture
+      or trading workflow. Correct partial token reporting and nearest-rank
+      percentiles, validate paired metric inputs, and reject empty rendered
+      discussion sections in structural compliance checks.
+    requirement_ids:
+      - FR-004
+      - FR-007
+      - NFR-QUAL-001
+      - NFR-PERF-001
+      - NFR-COST-001
+    paths:
+      - src/TradingAgents/tradingagents/graph/run_metrics.py
+      - src/TradingAgents/tradingagents/reporting.py
+      - src/TradingAgents/tradingagents/agents/schemas.py
+      - docs/ai-use-log.yaml
+      - AGENT_LOG.md
+    reviewer: pending
+    verdict: pending_human_review
+    verification: >
+      Browser-only edit and diff review. Existing test_added_requirements.py
+      assertions were inspected for compatibility. No repository clone,
+      local test execution, or live provider calls. GitHub Actions results
+      are recorded by the workflow on this branch; do not infer a pass
+      from this entry. Partial token totals retain existing numeric keys
+      but are explicitly labelled partial in saved Markdown reports.
+      No live efficiency or quality threshold is claimed.

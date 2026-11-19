@@ -422,16 +422,37 @@ def render_debate_turn(speaker: str, turn: DebateTurn) -> str:
     return f"{speaker}: {body}"
 
 
+def _has_nonempty_sections(text: str, headings: tuple[str, ...]) -> bool:
+    """FR-004: check rendered section content without changing model schemas.
+
+    Check every occurrence so an earlier populated turn cannot hide a later
+    empty field. This is a structural check, not a factual evidence score.
+    """
+    if not text:
+        return False
+    boundaries = (*headings, "**Strategic Actions**:", "\nBull Analyst:", "\nBear Analyst:")
+    for heading in headings:
+        sections = text.split(heading)
+        if len(sections) == 1:
+            return False
+        for content in sections[1:]:
+            for boundary in boundaries:
+                content = content.split(boundary, 1)[0]
+            if not content.strip():
+                return False
+    return True
+
+
 def turn_is_structured(text: str) -> bool:
-    """True when a speech has the four turn fields and was not a free-text fallback."""
+    """Require four non-empty turn fields and reject a free-text fallback."""
     if not text or DEGRADED_TURN_MARKER in text:
         return False
-    return all(heading in text for heading in DEBATE_HEADINGS)
+    return _has_nonempty_sections(text, DEBATE_HEADINGS)
 
 
 def plan_has_synthesis(text: str) -> bool:
-    """The research manager's recommendation and rationale are the synthesis."""
-    return bool(text) and "**Recommendation**:" in text and "**Rationale**:" in text
+    """Require a non-empty recommendation and rationale for the synthesis."""
+    return _has_nonempty_sections(text, ("**Recommendation**:", "**Rationale**:"))
 
 
 def discussion_record_compliant(bull_history: str, bear_history: str, investment_plan: str) -> bool:

@@ -54,6 +54,14 @@ def _header(ticker: str, final_state: dict, settings: dict | None) -> str:
                 f"- Tokens: input {tokens.get('input')}, output {tokens.get('output')}, "
                 f"total {tokens.get('total')}"
             )
+        elif tokens.get("status") == "partial":
+            lines.append(
+                f"- Tokens: partial usage; known input {tokens.get('input')}, "
+                f"output {tokens.get('output')}, subtotal {tokens.get('total')}; "
+                f"usage observations {tokens.get('usage_observations')} for "
+                f"{tokens.get('expected_llm_calls')} LLM calls. "
+                "Incomplete coverage; not a complete run total."
+            )
         elif tokens.get("status") == "unavailable":
             lines.append("- Tokens: unavailable")
         if metrics.get("budget_exhausted"):

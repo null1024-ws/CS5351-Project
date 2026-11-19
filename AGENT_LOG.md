@@ -149,3 +149,16 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - The diff does not add a sixth requirement. `docs/req/requirements.yaml` is unchanged, so the five added requirements stay FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. FR-007 is the existing baseline reporting requirement, not a new one. Edits stay under `src/TradingAgents/tradingagents/` plus `docs/ai-use-log.yaml` and this log. No live-order path, and the rating parser, the `BUDGET_EXHAUSTED` stop, and the pin identity are untouched. The same diff updates the course AI-use log. No live 20%, 25%, 90%, or 4.0/5 result is claimed.
   - The pull request's own log entry uses Shanghai time, Who, and Agent. The request text and the work sit under Authorization and Changes rather than the template names Prompt and Work. That label drift does not drop the record and is not a failing check.
   - Appended this entry on `cursor/pr2-merge-review-log-dffb`. This commit changes only `AGENT_LOG.md`.
+## 2026-11-19 12:19 CST
+
+- **Who:** Current chat user; identity not independently confirmed.
+- **Agent:** Codex, operating the user's browser.
+- **Authorization:** "把明确能修改 且不会导致修改后运行不了的部分进行优化修改 不要修改整体大方向"; then "修改都放在一个分支里面 你修改完后把分支的链接给我".
+- **Branch:** `cursor/metrics-validation-fixes`.
+- **Scope and plan:** Maintain FR-004, FR-007, NFR-QUAL-001, NFR-PERF-001 and NFR-COST-001 through local measurement and structural-validation fixes. Preserve public function signatures, numeric token keys, model schemas, prompts, graph routing and dependency direction. Inspect existing `test_added_requirements.py` assertions and browser diffs for compatibility; rely on the repository's existing CI for its recorded results.
+- **Changes:**
+  - `run_metrics.py`: snapshot usage under the existing lock; label an observation/call-count mismatch `partial`; retain known subtotals; use `ceil` for nearest-rank percentiles; reject empty, unmatched or non-finite/negative metric samples. Time and token sample counts may still differ from each other.
+  - `reporting.py`: explicitly display partial token subtotals and observation coverage instead of presenting them as a complete cost.
+  - `schemas.py`: require content in each rendered discussion section and the recommendation/rationale; preserve inline bold content, existing schema definitions and valid render output. This remains a structural check, not factual-source verification.
+- **Verification limits:** Browser-only changes and diff review; no clone, local test run, new tests or live provider calls. Check GitHub Actions for this branch's actual CI outcome. No live quality or efficiency improvement is claimed. Tool-budget enforcement and broad exception fallback remain separate work requiring execution-path verification.
+- **Review:** Pending human review. No merge to `main`.
