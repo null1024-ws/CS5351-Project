@@ -175,3 +175,14 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Left the architecture section and the blocking-gate table in place. Added one lead-in sentence to the existing test section. Offline tests still call no provider. The live file still skips unless `TRADINGAGENTS_LIVE=1`, and it still does not call a provider.
   - This session changes `README.md` and `AGENT_LOG.md` only. `src/`, `prompts/`, and `test/` are unchanged, so `docs/ai-use-log.yaml` is unchanged.
   - Opened https://github.com/null1024-ws/CS5351-Project/pull/4 from `cursor/readme-run-guide-77d5` into `main`.
+
+## 2026-11-19 20:30 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent.
+- **Prompt:** Read the transcripts folder instructions; create a file named with student ID 60216681 and name Shen Wang; open a PR to upload the personal agent-interaction transcript. Follow `transcripts/README.md` on main: `transcripts/<student-id>-<student-name>.md`. Do not push to main. Paste the supplied transcript into that file with no polishing, optimisation, refinement, or wording change. Time from `TZ=Asia/Shanghai date`. Who: Shen Wang. Agent: Cursor agent.
+- **Work:**
+  - Read `transcripts/README.md` on main. The filename rule is `transcripts/<student-id>-<student-name>.md`.
+  - Created `transcripts/60216681-Shen-Wang.md`. The file is the supplied seventeen turns, with the wording left as it was given.
+  - Did not push `main`. This entry is on `cursor/shen-wang-transcript-4f5f`.
+  - Opened https://github.com/null1024-ws/CS5351-Project/pull/5 from `cursor/shen-wang-transcript-4f5f` into `main`.
