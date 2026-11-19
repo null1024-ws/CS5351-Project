@@ -197,3 +197,4 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Appended four entries for defects that were in the 2026-11-18 implementation and fixed on 2026-11-19: partial token usage labeled measured, nearest-rank p95 using `round`, `paired_comparison` accepting unmatched samples, and empty debate sections counting as structured. Reproductions were checked against the pre-fix function bodies. None of INV-001, INV-002, or INV-003 failed in these four. No live 20%, 25%, 90%, or 4.0/5 result is claimed. No new test was added. Product code, prompts, and `docs/ai-use-log.yaml` are unchanged.
   - `Report.md` still says the build has one defect. That file was not in the requested edit, so it was left unchanged.
   - Did not push `main`. This entry is on `cursor/bug-diary-entries-4a84`.
+  - Opened https://github.com/null1024-ws/CS5351-Project/pull/7 from `cursor/bug-diary-entries-4a84` into `main`.
