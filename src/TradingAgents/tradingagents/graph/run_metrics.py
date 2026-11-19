@@ -1,12 +1,14 @@
 """Wall-clock and token record for one run.
 
 A missing provider usage field is ``unavailable``, not a numeric zero.
-``percentile`` is the comparison helper for the paired-run protocol. It does
-not invent a live measurement.
+Partial usage is labelled separately (FR-007, NFR-COST-001).
+The comparison helpers validate supplied samples (NFR-PERF-001).
+They do not invent a live measurement.
 """
 
 from __future__ import annotations
 
+import math
 import threading
 from typing import Any
 
@@ -58,19 +60,30 @@ class UsageCallback(BaseCallbackHandler):
 
 
 def token_report(callback: UsageCallback, llm_calls: int) -> dict[str, Any]:
-    """Exact totals only when at least one response carried usage metadata.
+    """Keep known subtotals, but do not label incomplete usage as measured.
 
-    A run that called a model and received no usage is ``unavailable``. It is
-    not recorded as zero tokens.
+    Existing numeric fields are retained for report consumers. A partial
+    subtotal must not be used as a complete per-run cost measurement.
     """
-    if llm_calls > 0 and callback.usage_observations == 0:
+    with callback._lock:
+        observations = callback.usage_observations
+        tokens_in = callback.tokens_in
+        tokens_out = callback.tokens_out
+    if llm_calls > 0 and observations == 0:
         return {"status": "unavailable"}
-    return {
-        "status": "measured" if callback.usage_observations else "none",
-        "input": callback.tokens_in,
-        "output": callback.tokens_out,
-        "total": callback.tokens_in + callback.tokens_out,
+    status = "none"
+    if observations:
+        status = "measured" if observations == llm_calls else "partial"
+    result = {
+        "status": status,
+        "input": tokens_in,
+        "output": tokens_out,
+        "total": tokens_in + tokens_out,
     }
+    if status == "partial":
+        result["usage_observations"] = observations
+        result["expected_llm_calls"] = llm_calls
+    return result
 
 
 def build_run_metrics(
@@ -91,11 +104,15 @@ def build_run_metrics(
 
 
 def percentile(values: list[float], pct: float) -> float:
-    """Nearest-rank percentile. ``pct`` is 0–100."""
+    """Nearest-rank percentile; 0 returns the minimum and 100 the maximum."""
     if not values:
         raise ValueError("percentile requires at least one value")
+    if not math.isfinite(pct) or not 0 <= pct <= 100:
+        raise ValueError("percentile must be between 0 and 100")
+    if any(not math.isfinite(value) for value in values):
+        raise ValueError("percentile values must be finite")
     ordered = sorted(values)
-    rank = max(1, round(pct / 100 * len(ordered)))
+    rank = max(1, math.ceil(pct / 100 * len(ordered)))
     return ordered[rank - 1]
 
 
@@ -105,7 +122,22 @@ def paired_comparison(
     baseline_tokens: list[float],
     enhanced_tokens: list[float],
 ) -> dict[str, float]:
-    """Ratios of enhanced to baseline. Below 1 means the enhanced side used less."""
+    """Compare matched samples; token inputs must be complete measurements.
+
+    Time and token sample counts may differ, but each metric needs equally
+    many baseline and enhanced samples. Below 1 means the enhanced side
+    used less. This helper does not establish a live acceptance result.
+    """
+    for metric, baseline, enhanced in (
+        ("seconds", baseline_seconds, enhanced_seconds),
+        ("tokens", baseline_tokens, enhanced_tokens),
+    ):
+        if not baseline or not enhanced:
+            raise ValueError(f"{metric} requires non-empty paired samples")
+        if len(baseline) != len(enhanced):
+            raise ValueError(f"{metric} requires equal baseline and enhanced sample counts")
+        if any(not math.isfinite(value) or value < 0 for value in (*baseline, *enhanced)):
+            raise ValueError(f"{metric} samples must be finite and non-negative")
     base_p95 = percentile(baseline_seconds, 95)
     new_p95 = percentile(enhanced_seconds, 95)
     base_tokens = sum(baseline_tokens) / len(baseline_tokens)
