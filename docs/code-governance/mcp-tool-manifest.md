@@ -5,7 +5,7 @@ This repository does not grant the coding agent a project MCP server of its own.
 | Tool class | Who may call it | Constraint |
 |---|---|---|
 | Read and search the repository | Coding agent, verification | Read the allow-list in `docs/architecture/permission-model.md` |
-| Edit source, tests, docs, and prompts | Coding agent, after `Prompt.md` approval for a new round | No edits to `.opencode/rules.md`. No credential files |
+| Edit source, tests, docs, and prompts | Coding agent, after `Prompt.md` approval for a new round | No credential files. ADR 003 removed `.opencode/` |
 | Shell for pytest, ruff, and the registry validator | Coding agent, verification | Do not print environment variables that hold keys |
 | Git commit and push of the working branch | Coding agent when the human asked for the change | Do not commit or push `main` |
 | GitHub pull-request update | Coding agent | Preserve a human edit of the title or the description |

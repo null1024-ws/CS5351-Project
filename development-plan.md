@@ -45,7 +45,7 @@ The first two candidates come from the current PRD and the course examples. The 
 Working rules:
 
 - **Plan, then code.** The coding agent first produces traceability, module interfaces, change scope, a test plan, and steps. The team approves that plan before code is generated.
-- **The course coding agent is OpenCode.** The introduction requires agent-generated code and forbids non-agentic edits to that code. People direct the agent, interrupt it, approve or reject its output, and record why. They do not quietly rewrite generated product code by hand. Governance files under `.opencode/` and `.agent/` are how that control is specified.
+- **The introduction names OpenCode. This team uses Cursor.** The introduction requires agent-generated code and forbids non-agentic edits to that code. People direct the agent, interrupt it, approve or reject its output, and record why. They do not quietly rewrite generated product code by hand. `AGENTS.md`, `docs/architecture/permission-model.md`, and `.agent/rules.md` specify that control. ADR 003 removed `.opencode/` because no session runs OpenCode.
 - **A human gate on every round.** Scope, architecture, safety-related changes, the test plan, and merge approval are reviewed by a team member, with a reason left in the record.
 - **Tests before implementation.** The verification cases for a code or prompt change are reviewed and approved before that round starts.
 - **Extend a fixed baseline.** Do not replace the TradingAgents pin. An upgrade or a further structural move needs an ADR and human approval. ADR 001 vendors the pin. ADR 002 places it at `src/TradingAgents/`.
@@ -181,16 +181,16 @@ The files named in this step are in the tree, with one blueprint at the reposito
 1. Create root `AGENTS.md`: target, code baseline, reading order, readable / modifiable / frozen paths, module layout, interface contracts, architecture references, and every verification requirement.
 2. Create `docs/code-governance/structural-constraints.md`: one module per architectural component; extend the pinned baseline rather than replacing it without a reason; dependency direction, interface boundaries, and who owns safety.
 3. Create `docs/code-governance/mcp-tool-manifest.md`: which tools each agent role may call. No unrelated external writes.
-4. Create `.opencode/permissions.jsonc` with a path allow-list. Create `.opencode/rules.md` and `.agent/rules.md`. `.opencode/rules.md` is a human-only file: the coding agent does not edit it. The rules cover abstraction limits, dependency rules, at least one negative test per feature, context updates, and the rule that safety-critical code changes need an ADR and human approval.
+4. Create `.agent/rules.md`. The rules cover abstraction limits, dependency rules, at least one negative test per feature, context updates, and the rule that safety-critical code changes need an ADR and human approval. The initial tree also created `.opencode/permissions.jsonc` and `.opencode/rules.md` for the agent named in the introduction. ADR 003 removed that directory. Do not add it back unless a later ADR says the team is running OpenCode.
 5. Create root `Prompt.md` as the only startup prompt. It tells the agent to emit an execution plan and a verification plan first, to stop and ask the team when requirements and architecture conflict, to wait for human approval before code, and to report evidence at the end of each round. The prompt launches the agent. It does not run the agent unattended to the end.
 6. Put runtime prompt versions in `prompts/`. Each prompt change records the version, the source requirement, the model, and the semantic evaluation cases.
 7. Two members separately review path permissions, forbidden actions, and the startup prompt. A check with no secrets confirms the agent cannot write outside the allow-list.
 
 **Outputs:** D3 governance files, static `Prompt.md`, and the versioning rule for runtime prompts.
 
-**Gate G5:** Human review has passed. An OpenCode session that has read `AGENTS.md` plans first and stops for approval before generating code.
+**Gate G5:** Human review has passed. The coding agent that has read `AGENTS.md` plans first and stops for approval before generating code. This team starts Cursor, not OpenCode.
 
-`AGENTS.md`, `Prompt.md`, `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml`, `.opencode/`, and `.agent/rules.md` exist. `.opencode/rules.md` is human-only after this initial copy. Gate G5 is not passed: no second member has signed the permissions, and these sessions were Cursor sessions, not OpenCode sessions.
+`AGENTS.md`, `Prompt.md`, `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml`, and `.agent/rules.md` exist. The initial tree also created `.opencode/`. ADR 003 removed that directory on 2026-11-19 because the team uses Cursor and does not run OpenCode. Gate G5 is not passed: no second member has signed the permissions, and these sessions were Cursor sessions.
 
 ### Step 6. D4 verification rules and approval of this round’s tests
 

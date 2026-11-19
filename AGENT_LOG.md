@@ -186,3 +186,13 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Created `transcripts/60216681-Shen-Wang.md`. The file is the supplied seventeen turns, with the wording left as it was given.
   - Did not push `main`. This entry is on `cursor/shen-wang-transcript-4f5f`.
   - Opened https://github.com/null1024-ws/CS5351-Project/pull/5 from `cursor/shen-wang-transcript-4f5f` into `main`.
+
+## 2026-11-19 21:21 CST
+
+- **Who:** The teammate handling the coding side. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** Delete the OpenCode folder. It was added so the tree matched the project introduction. The team uses Cursor and does not run OpenCode. Do not push main.
+- **Work:**
+  - Removed `.opencode/permissions.jsonc` and `.opencode/rules.md`. Wrote `docs/architecture/adr/003-remove-opencode.md` because `.opencode/rules.md` was frozen without an ADR and a human approval, and the course gate treats that allow-list as a safety path. The rating parser, the `BUDGET_EXHAUSTED` stop, the absence of a live broker, and the upstream pin are unchanged.
+  - Pointed the current docs at `docs/architecture/permission-model.md` and `.agent/rules.md`: `AGENTS.md`, `README.md`, `architecture-blueprint.md`, the permission model, the MCP manifest, the debt register, the change rule, `.agent/rules.md`, `development-plan.md`, and `.github/check_course_gates.py`. Historical entries in this log and the student transcript were left as they were.
+  - Product code, prompts, and `docs/ai-use-log.yaml` are unchanged. Did not push `main`. This entry is on `cursor/remove-opencode-4a84`.
