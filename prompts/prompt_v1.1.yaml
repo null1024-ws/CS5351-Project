@@ -1,0 +1,22 @@
+id: prompt_v1.1
+status: current
+requirement_ids: [FR-004, NFR-QUAL-001, NFR-COST-001]
+component: agents/researchers/debate_turn.py
+model_note: >
+  Same model rule as prompt_v1.0. Paired runs use one model pair on both sides.
+behavior: >
+  The speaker still begins with "Bull Analyst:" or "Bear Analyst:". The body
+  has Stance, Evidence, Counterargument, and Uncertainty. Evidence cites only
+  market, sentiment, news, fundamentals, or none. The research manager's
+  recommendation and rationale remain the synthesis. If structured output
+  fails, the speech is free text plus the line "Structured output: degraded"
+  and does not count as compliant. A history that only repeats the latest
+  opposing argument is omitted. A longer history is kept. Collected reports
+  are not dropped.
+evaluation:
+  - tests/test_added_requirements.py
+  - tests/test_debate_opening.py
+  - test/offline/test_discussion_and_budget.py
+not_yet_run:
+  - Ten paired AAPL 2024-03-28 live cases in docs/baseline/evaluation-protocol.md
+  - Human blind review for the 4.0/5 proposal

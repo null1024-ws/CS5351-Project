@@ -100,3 +100,40 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
 - **Agent:** Cursor agent, used by Shen Wang.
 - **Prompt:** Confirmed that N is 5 in this project, and that this is correct.
 - **Work:** Recorded the confirmation. No document change. The plan and registry already treat five as this team's N, with added requirements FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009.
+
+## 2026-11-18 13:32 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** "You can start implementing this based on the implementation plan. If you're unsure about anything, you can ask me, or refer to the files in the reference directory. Also, remember not to push directly to the main branch; make sure to create a new one."
+- **Work:**
+  - Read `development-plan.md` and `docs/req/requirements.yaml`. Gate G0 still says an unconfirmed direction does not enter coding, and the five additions are not marked approved. No product code was written for FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, or FR-009.
+  - On branch `cursor/step1-baseline-and-schema-810e`, in a separate worktree so the shared `main` checkout was not committed: added `docs/baseline/inventory.md` (pin, module map, Must-requirement rows, undecided D8 options), `docs/req/req-schema.json`, `docs/req/validate_registry.py`, and `docs/req/change-rule.md`. The local checker passed. The registry stays `draft`. `proposed_by_agent` is not treated as approval. Gates G1 and G2 are not passed.
+  - Left the evaluation set, the ten paired baseline runs, the D8 layout decision, role assignments, and any feature implementation. Those need the questions below.
+  - Did not commit or push `main`.
+
+## 2026-11-18 13:50 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang.
+- **Prompt:** The five added requirements are a project-team requirement and must be implemented in the existing TradingAgents repository. Decide roles, the evaluation set, and the D8 source layout using software-engineering practice and the original system. For the evaluation set, follow the original paper so the experimental data is solid. Do not commit or push `main`.
+- **Work:**
+  - Confirmed the five for implementation in the registry: FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009. Thresholds stay the registry proposals. No live 20%, 25%, 90%, or 4.0/5 result is claimed. Other members' names and roles stay unassigned. Shen Wang is the directing human; this Cursor agent is the coding agent.
+  - Wrote `docs/baseline/evaluation-protocol.md` from the paper: 1 January 2024 through 29 March 2024; Apple, Nvidia, Microsoft, Meta, Google, plus Amazon from Table 1; paired course runs are AAPL on 2024-03-28 (the last US session in the window). Paper models stay the published reference. This pin's `gpt-6-sol` and `gpt-6-luna` are the paired-run defaults and are not renamed into the 2024 models. The ten live pairs were not run.
+  - ADR 001 vendors upstream `9fa1196fffbcfd9de5146d2dd2869df84ab99838` into `TradingAgents/` as ordinary files, then the feature commit sits on top. The shared `/workspace` checkout was not modified.
+  - Implemented structured bull/bear turns, a per-run LLM and tool ceiling that returns `BUDGET_EXHAUSTED` rather than `REVIEW`, run metrics that mark missing tokens as unavailable, and a prompt change that drops a history copy which only repeats the latest opposing argument. Provisional ceilings are 96 LLM calls and 160 tool calls, above the paper's observed counts. The TradingAgents unit suite passed (1426 passed, 1 skipped).
+  - Committed on `cursor/step1-baseline-and-schema-810e` and pushed that branch only. `main` was not updated.
+
+## 2026-11-18 14:13 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent, used by Shen Wang. The course introduction names OpenCode as the coding agent. This session was Cursor. It is not recorded as an OpenCode session.
+- **Prompt:** Read the project introduction PDF in `reference/`. One page describes the project directory organization. Align this repository with that page. Update the README. Follow the standards in the reference folder.
+- **Work:**
+  - Read `reference/project-intro.pdf` page 5, "Project Directory Organization," and the same tree in `reference/CS5351-2026-2027-project.pdf` section 5, plus the README and blocking-gate rules in that sheet.
+  - Moved the vendored pin from `TradingAgents/` to `src/TradingAgents/` so the full source sits under `src/` and the pin's tests stay beside the package. ADR 002 records that choice. ADR 001 now points at it.
+  - Added the tree the introduction lists: `README.md`, `AGENTS.md`, `architecture-blueprint.md` (one blueprint, at the root), `Prompt.md`, `Report.md`, `docs/architecture/` (invariants, trace matrix, memory, permissions, runtime policy, evaluation table, and the three optional logs), `docs/code-governance/`, `docs/ai-use-log.yaml`, `docs/review-memo.md`, `docs/debt-register.md`, `docs/bug-diary.md`, `.opencode/permissions.jsonc`, `.opencode/rules.md`, `.agent/rules.md`, root `.github/workflows/ci.yml`, `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml`, `test/live/`, and `transcripts/README.md`.
+  - `Report.md` is a draft. It does not invent student names, student numbers, reflections, or contribution weights. `transcripts/` has no fake transcript files. The review memo is pending human review, not an approval. CI does not fail an unmeasured 90% or 4.0/5, and it does not enable branch protection.
+  - README now states the purpose, the architecture, the layout, the GitHub URL, how to run offline, live, and full tests, and what each blocking gate is for.
+  - After the move, from `src/TradingAgents`: 1426 passed, 1 skipped, 1 deselected, and `ruff check .` passed. From the repository root, `test/offline` passed 3 and `test/live` skipped 1. `docs/req/validate_registry.py` printed PASSED.
+  - Left unfilled: the five named transcripts, the graded 15-page report, the ten paired live runs, and repository branch protection. Gates G1, G7, and G9 are not passed.

@@ -11,21 +11,23 @@ prd:
     base_project: "https://github.com/TauricResearch/TradingAgents"
     pinned_base_commit: "9fa1196fffbcfd9de5146d2dd2869df84ab99838"
     repository_observation: >-
-      The course repository currently contains the project description, the activity log,
-      reference material, and the TradingAgents submodule. The team has not confirmed the
-      added scope. This PRD separates baseline capabilities from unconfirmed enhancements.
-      Four of those enhancements are drawn from the course examples. FR-009 is a fifth
-      requirement proposed by the Cursor agent at Shen Wang's request on 2026-11-18.
-      Performance percentages and any call-budget integers remain proposals, not
-      instructor-mandated numbers.
+      The course repository contains the project description, the activity log, reference
+      material, and the TradingAgents source vendored from submodule commit
+      9fa1196fffbcfd9de5146d2dd2869df84ab99838 (see docs/architecture/adr/001-source-layout.md).
+      Shen Wang confirmed on 2026-11-18 that the five added requirements are in scope for
+      the team and are to be implemented. Four came from the course examples. FR-009 was
+      first proposed by the Cursor agent at Shen Wang's request on 2026-11-18 and is now
+      in that confirmed set. The 20%, 25%, 90%, and 4.0/5 figures, and the provisional
+      call ceilings, remain registry proposals. They are not instructor-mandated numbers
+      and they are not yet live-verified.
 
   project_goal: >-
     Complete a course-level enhancement of the TradingAgents multi-agent stock-analysis
     framework: combine company fundamentals, market technical indicators, news, and social
     sentiment, and produce an explainable trading-research conclusion through bounded,
     evidence-based multi-role discussion, while controlling the runtime and model token use
-    of a single analysis. Unconfirmed proposal FR-009 would also bound how many LLM calls
-    and tool calls one analysis may make. The application is a research and teaching tool that can be
+    of a single analysis. FR-009 bounds how many LLM calls and tool calls one analysis
+    may make. The application is a research and teaching tool that can be
     reviewed. Development is carried out by an AI coding agent under auditable human supervision.
 
   core_functionality:
@@ -62,7 +64,7 @@ prd:
           Constrain free-text discussion into stages such as stance, evidence, counterargument,
           uncertainty, and synthesis. Keep the main bull and bear arguments, and reduce
           repeated speeches and conclusions that have no evidence. This direction comes from
-          an improvement example in the course material and still needs team confirmation.
+          an improvement example in the course material. Shen Wang confirmed it for implementation on 2026-11-18.
       - id: "CORE-07"
         name: "Efficiency and cost observability"
         description: >-
@@ -74,8 +76,9 @@ prd:
         description: >-
           Stop further LLM calls and tool calls when a configured per-run budget is
           reached, record that exhaustion, and return a deterministic degraded result.
-          Proposed by the Cursor agent at Shen Wang's request on 2026-11-18. Not a
-          confirmed team decision. The budget numbers are not instructor-mandated.
+          First proposed by the Cursor agent at Shen Wang's request on 2026-11-18, then
+          confirmed by Shen Wang for the team on the same day. The budget numbers are
+          not instructor-mandated.
 
   intended_users:
     - "CS5351 course-project team members: configure an analysis, inspect the report, and assess system improvements."
@@ -94,17 +97,17 @@ prd:
 
   assumptions_and_open_questions:
     - id: "AQ-01"
-      item: "The team has not yet confirmed the added business functions. Structured discussion and the efficiency improvement are candidate directions inferred from the course material. FR-009 is a separate unconfirmed proposal; see AQ-04."
-      resolution: "Before implementation, the team confirms or replaces the candidate directions and updates the requirements, architecture, and verification records."
+      item: "Which added requirements are in scope?"
+      resolution: "On 2026-11-18 Shen Wang confirmed for the team that FR-004, NFR-QUAL-001, NFR-PERF-001, NFR-COST-001, and FR-009 are to be implemented. Other members' role assignments are still unrecorded."
     - id: "AQ-02"
       item: "The runtime and token improvement targets are an initial proposal. There is no baseline measurement under the same configuration yet."
-      resolution: "First measure a baseline with fixed analysis cases, model, data snapshot, and cache conditions. The team then confirms the thresholds."
+      resolution: "The protocol is docs/baseline/evaluation-protocol.md, taken from the paper's January–March 2024 window. The ten paired AAPL 2024-03-28 runs have not been executed, so 20% and 25% are not measured results."
     - id: "AQ-03"
       item: "Model providers differ in how much token usage they expose."
       resolution: "Efficiency evaluation prefers models that can provide usage statistics. A run that cannot obtain tokens is marked separately and is not estimated as an exact value."
     - id: "AQ-04"
-      item: "FR-009 was added by the Cursor agent at Shen Wang's request on 2026-11-18 so the registry lists five added requirements. The team has not confirmed it. No call-budget number in FR-009 is an instructor-mandated target."
-      resolution: "Before implementation, the team accepts, changes, or defers FR-009, and sets any numeric budget only after measuring the baseline."
+      item: "FR-009 was added by the Cursor agent at Shen Wang's request on 2026-11-18 so the registry lists five added requirements. No call-budget number in FR-009 is an instructor-mandated target."
+      resolution: "Shen Wang confirmed FR-009 for implementation on 2026-11-18. The code ceiling is the provisional 96 LLM calls and 160 tool calls in docs/baseline/evaluation-protocol.md, above the paper's observed counts and not equal to them."
 
   sources:
     - id: "SRC-01"
@@ -166,7 +169,8 @@ prd:
       fit_criterion: "Every discussion record in the fixed evaluation set contains those five kinds of content. At least 90% of factual claims cite one collected analysis report or data source."
       priority: "Should"
       tradeoff: "A structured format improves readability and evaluability, but it may reduce the flexibility of free discussion. Keep a short natural-language explanation field."
-      status: "proposed_from_course_examples"
+      status: "approved"
+      proposal_note: "Shen Wang confirmed this for implementation on 2026-11-18. The 90% citation line in the fit criterion is the registry proposal, not an instructor-set number."
       source_refs: ["SRC-02", "SRC-04"]
 
     - id: "FR-005"
@@ -211,8 +215,8 @@ prd:
       fit_criterion: "A fixed run that is driven to the configured LLM-call budget or the configured tool-call budget makes no further LLM or tool call after that budget is hit. The saved report states which budget was exhausted. The final outcome is an explicitly marked non-directional degraded result, not an ordinary Buy, Hold, or Sell. If the degraded rating text is REVIEW, the report must still say that the cause is budget exhaustion, so this result is not confused with INV-002, which uses REVIEW for an invalid or unparseable rating. The numeric budgets are configuration values chosen after a baseline measurement. They are not instructor-mandated targets, and the paper's observed call counts are not the acceptance numbers."
       priority: "Should"
       tradeoff: "A hard stop can end debate or data collection early and reduce evidence coverage. Exhaustion must stay visible. It must not silently drop risk review or present an incomplete run as a normal rating."
-      status: "proposed_by_agent"
-      proposal_note: "Proposed by the Cursor agent at Shen Wang's request on 2026-11-18. Not a confirmed team decision."
+      status: "approved"
+      proposal_note: "Proposed by the Cursor agent at Shen Wang's request on 2026-11-18, then confirmed by Shen Wang for implementation the same day. The provisional ceilings are 96 LLM calls and 160 tool calls. They are not the paper's observed counts and not instructor targets."
       source_refs: ["SRC-02", "SRC-05"]
 
     - id: "NFR-PERF-001"
@@ -224,7 +228,8 @@ prd:
       fit_criterion: "End-to-end runtime p95 on the evaluation set is no higher than 80% of the baseline, and report coverage and the safety boundaries have not declined."
       priority: "Should"
       tradeoff: "Parallelism and caching may raise resource cost or the cost of data freshness. State the cache conditions in the measurement. Critical risk review must not be omitted."
-      status: "proposed_threshold"
+      status: "approved"
+      proposal_note: "Shen Wang confirmed this for implementation on 2026-11-18. The 20% threshold is the adopted proposal. The ten paired runs in docs/baseline/evaluation-protocol.md have not been executed."
       source_refs: ["SRC-02", "SRC-04"]
 
     - id: "NFR-COST-001"
@@ -236,7 +241,8 @@ prd:
       fit_criterion: "On the evaluation set where usage can be counted, mean total tokens are no higher than 75% of the baseline, and discussion quality meets NFR-QUAL-001."
       priority: "Should"
       tradeoff: "Cutting context or discussion rounds may lose evidence coverage. Any cost optimization must also pass discussion-quality and backtest checks."
-      status: "proposed_threshold"
+      status: "approved"
+      proposal_note: "Shen Wang confirmed this for implementation on 2026-11-18. The 25% threshold is the adopted proposal. No live token baseline has been measured."
       source_refs: ["SRC-02", "SRC-04"]
 
     - id: "NFR-QUAL-001"
@@ -248,7 +254,8 @@ prd:
       fit_criterion: "The structural compliance rate is at least 90%, and the mean human score reaches 4.0/5."
       priority: "Should"
       tradeoff: "Human assessment takes time. Use a small fixed sample and one scoring standard so the result can be reviewed."
-      status: "proposed"
+      status: "approved"
+      proposal_note: "Shen Wang confirmed this for implementation on 2026-11-18. Structural checks exist. The 90% rate and the 4.0/5 human score are not filled in from an offline fixture."
       source_refs: ["SRC-02", "SRC-04", "SRC-05"]
 
     - id: "NFR-REL-001"
