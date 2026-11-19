@@ -185,3 +185,4 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Read `transcripts/README.md` on main. The filename rule is `transcripts/<student-id>-<student-name>.md`.
   - Created `transcripts/60216681-Shen-Wang.md`. The file is the supplied seventeen turns, with the wording left as it was given.
   - Did not push `main`. This entry is on `cursor/shen-wang-transcript-4f5f`.
+  - Opened https://github.com/null1024-ws/CS5351-Project/pull/5 from `cursor/shen-wang-transcript-4f5f` into `main`.
