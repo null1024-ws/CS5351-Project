@@ -186,3 +186,14 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Created `transcripts/60216681-Shen-Wang.md`. The file is the supplied seventeen turns, with the wording left as it was given.
   - Did not push `main`. This entry is on `cursor/shen-wang-transcript-4f5f`.
   - Opened https://github.com/null1024-ws/CS5351-Project/pull/5 from `cursor/shen-wang-transcript-4f5f` into `main`.
+
+## 2026-11-19 21:17 CST
+
+- **Who:** The teammate handling the coding side, passing on a request from the person writing the report. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** The bug diary has one entry. Bring it to 3–5 entries. Each entry must include the symptom, the reproduction, the classification, the root cause, the fix, and the invariant gap it exposed. Do not invent a defect. Do not push main.
+- **Work:**
+  - Read `docs/bug-diary.md`, `docs/architecture/invariants.md`, `docs/ai-use-log.yaml`, and the course diffs in `2a69dfc`, `7a1e38c`, and `f9f4670` (pull request #2, merge `83804a3`). The single existing entry, BudgetedLLM not being a Runnable, was left as it was.
+  - Appended four entries for defects that were in the 2026-11-18 implementation and fixed on 2026-11-19: partial token usage labeled measured, nearest-rank p95 using `round`, `paired_comparison` accepting unmatched samples, and empty debate sections counting as structured. Reproductions were checked against the pre-fix function bodies. None of INV-001, INV-002, or INV-003 failed in these four. No live 20%, 25%, 90%, or 4.0/5 result is claimed. No new test was added. Product code, prompts, and `docs/ai-use-log.yaml` are unchanged.
+  - `Report.md` still says the build has one defect. That file was not in the requested edit, so it was left unchanged.
+  - Did not push `main`. This entry is on `cursor/bug-diary-entries-4a84`.
