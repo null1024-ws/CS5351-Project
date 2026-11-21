@@ -76,10 +76,6 @@ CS5351-Project/
 └── AGENT_LOG.md ← edit log
 ```
 
-The slide draws `.opencode/` next to `.agent/`. This repository does not contain that directory. The record is `docs/architecture/adr/003-remove-opencode.md`, and the covenant on disk is `.agent/rules.md`. The slide draws `src/` as the full source. The pin in this repository is `src/TradingAgents/`. The course workflow is `.github/workflows/ci.yml`. The copy at `src/TradingAgents/.github/workflows/ci.yml` is the upstream pin and does not run for this repository.
-
-Other paths on main that the slide does not draw: `development-plan.md`, `reference/` (`reference/README.md`, `reference/project-intro.pdf`, `reference/CS5351-2026-2027-project.pdf`, `reference/2412.20138v7.pdf`), `docs/baseline/evaluation-protocol.md`, `docs/baseline/inventory.md`, `docs/req/change-rule.md`, `docs/req/validate_registry.py`, `.github/check_course_gates.py`, and `run_evidence/`.
-
 The tree follows project-introduction page 5 and requirement-sheet section 5.
 
 | Path | What it is |

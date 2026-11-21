@@ -271,3 +271,12 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - On `cursor/readme-layout-tree-e8f1`, put `AGENT_LOG.md` at the end of the file tree and marked it as the edit log.
   - Restored the original repository-layout table under the tree, with the same rows as on `main` at `fa4ed37`, including the `AGENT_LOG.md` row. The run guide and the deleted confirmation paragraph were left as they were.
   - Did not push `main`. This update stays on https://github.com/null1024-ws/CS5351-Project/pull/17.
+
+## 2026-11-21 14:47 CST
+
+- **Who:** The person who reviewed the README. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** Delete the two notes under the file tree: the paragraph that says the slide draws `.opencode/` and `src/`, and the paragraph that lists other paths on main that the slide does not draw.
+- **Work:**
+  - Removed those two paragraphs from `README.md`. The file tree and the original layout table stay. The run guide is unchanged.
+  - Did not push `main`. This update stays on https://github.com/null1024-ws/CS5351-Project/pull/17.
