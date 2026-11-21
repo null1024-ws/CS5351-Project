@@ -47,7 +47,7 @@
 
 * To add: enable branch protection on `main` requiring CI to pass, and human review plus an ADR for safety-critical changes.
 
-1. **CODEOWNERS and pull-request template are missing (P0).**
+2. **CODEOWNERS and pull-request template are missing (P0).**
 
 * Status: no `.github/CODEOWNERS`, no PR template.
 
@@ -59,13 +59,13 @@
 
 * To add: a test-approval label or check that blocks merge until approval is present; at minimum, fix this step in the PR template.
 
-1. **Static analysis is Ruff only; no type check (P1).**
+3. **Static analysis is Ruff only; no type check (P1).**
 
 * Status: no mypy/pyright; no dependency, contract, API-surface, or permission safety-path check.
 
 * To add: a mypy or pyright job (strict on `src/TradingAgents/tradingagents/` is acceptable); a contract/permission diff check for safety-path PRs.
 
-1. **No fixed evaluation set behind the semantic gate (P1, large effort).**
+4. **No fixed evaluation set behind the semantic gate (P1, large effort).**
 
 * Status: the 90% compliance rate and 4.0/5 score are not CI failure conditions because no live evaluation set exists.
 
@@ -80,13 +80,13 @@
 
 * To add: ADR-003 (application-architecture choice), or assemble one explicit decision record from the blueprint, `evaluation-table.md`, and the layered context in ADR 002.
 
-1. **No end-to-end test for&#x20;**`build_run_metrics`**&#x20;(P2, future work).**
+2. **No end-to-end test for&#x20;**`build_run_metrics`**&#x20;(P2, future work).**
 
 * Status: only the helpers (`token_report`, `paired_comparison`, `UsageCallback`) are covered; the graph-level metrics test is missing. The report marks this N/A plus future work.
 
 * To add: one graph-level metrics end-to-end test.
 
-1. **OpenCode has only a read-only audit, not a coding session (P1).**
+3. **OpenCode has only a read-only audit, not a coding session (P1).**
 
 * Status: S3 is a read-only audit that produced no code; the course introduction names OpenCode as the coding agent, and an audit cannot show that it wrote code.
 
@@ -113,7 +113,7 @@
 
 * Draft entries are in `diary-log-draft.md`; they enter the repo only after verification, and the report and files then agree.
 
-1. **FR-004 live degraded investigation (P1, same item as 9-C).**
+2. **FR-004 live degraded investigation (P1, same item as 9-C).**
 
 * To verify: capture one degraded raw provider response to locate the parsing failure; fix it, or confirm it is a provider-side limitation.
 
