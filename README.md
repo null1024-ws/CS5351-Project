@@ -4,8 +4,6 @@ Secondary development of [TradingAgents](https://github.com/TauricResearch/Tradi
 
 The system researches one ticker as of a trade date and writes a simulated decision. It does not send a live order. A group of five adds five requirements beyond the pinned baseline: a structured bull/bear discussion (FR-004), a structural and human quality bar (NFR-QUAL-001), a wall-clock comparison (NFR-PERF-001), a token comparison (NFR-COST-001), and a per-run ceiling on LLM and tool calls (FR-009). The figures 20%, 25%, 90%, and 4.0/5 are proposals in `docs/req/requirements.yaml`. They are not instructor-set numbers, and this repository does not claim they have been measured.
 
-Shen Wang has confirmed that an analysis run of this tree succeeds on their machine. [How to run an analysis](#how-to-run-an-analysis) is the install, the provider key, the CLI, and what one run writes. The ten paired AAPL runs in `docs/baseline/evaluation-protocol.md` are still unexecuted in this repository.
-
 ## Architecture
 
 The pinned application is one graph. Analysts collect market, sentiment, news, and fundamentals reports. Bull and bear researchers debate for a configured number of rounds. A research manager writes the plan, a trader proposes Buy, Hold, or Sell, three risk perspectives review it, and a portfolio manager writes the decision. Memory stores settled lessons. Reports are Markdown and HTML.
@@ -20,30 +18,66 @@ Upstream pin `9fa1196fffbcfd9de5146d2dd2869df84ab99838` is vendored as ordinary 
 
 ## Repository layout
 
-The tree follows project-introduction page 5 and requirement-sheet section 5.
+The tree follows the project-directory figure on page 5 of `reference/project-intro.pdf`. The shape is that figure. Each name below is a path that exists in this repository.
 
-| Path | What it is |
-|---|---|
-| `README.md` | This file |
-| `AGENTS.md` | Coding-agent entry (D3) |
-| `architecture-blueprint.md` | Master architecture constraints (D2) |
-| `Prompt.md` | Static startup prompt (D9) |
-| `Report.md` | Process report. The graded 15-page report is not filled in yet |
-| `docs/req/requirements.yaml` | Requirement registry, with `req-schema.json` |
-| `docs/architecture/` | ADRs, invariants, trace matrix, memory, permissions, policies, evaluation table, and the three optional logs |
-| `docs/code-governance/` | Structural rules, verification rules, MCP tool manifest |
-| `docs/ai-use-log.yaml` | Course AI-use log |
-| `docs/review-memo.md`, `docs/debt-register.md`, `docs/bug-diary.md` | Quality records |
-| `.agent/rules.md` | Project covenant. ADR 003 removed the unused `.opencode/` directory |
-| `.github/workflows/ci.yml` | Course CI. The copy inside `src/TradingAgents/.github/` is the upstream pin and does not run for this repository |
-| `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml` | Debate prompt versions |
-| `src/TradingAgents/` | Full application source and the pin's own tests |
-| `test/offline/` | Course checks that do not call a model provider |
-| `test/live/` | Credentialed paired runs. Skipped unless a person opts in |
-| `transcripts/` | Placeholder only. Student transcripts are not invented here |
-| `reference/` | Course PDFs and the paper |
-| `development-plan.md` | Staged plan |
-| `AGENT_LOG.md` | Who directed which agent, when, the prompt, and the work |
+```text
+CS5351-Project/
+├── README.md ← project intro
+├── AGENTS.md ← coding-agent governance (D3)
+├── architecture-blueprint.md ← master constraint document (D2.1)
+├── Prompt.md ← static startup prompt (D9)
+├── Report.md ← process report + student reflections (D6)
+├── docs/
+│   ├── req/
+│   │   ├── requirements.yaml ← machine-readable PRD (D1)
+│   │   └── req-schema.json ← CI validation schema (D1)
+│   ├── architecture/ ← 11 artifact types (D2)
+│   │   ├── adr/
+│   │   │   ├── 001-source-layout.md
+│   │   │   ├── 002-source-under-src.md
+│   │   │   └── 003-remove-opencode.md
+│   │   ├── invariants.md
+│   │   ├── trace-matrix.md
+│   │   ├── memory-design.md
+│   │   ├── option-ledger.md
+│   │   ├── permission-model.md
+│   │   ├── evaluation-logbook.md
+│   │   ├── risk-list.md
+│   │   ├── evaluation-table.md
+│   │   └── runtime-policy-catalog.md
+│   ├── code-governance/ ← (D3, D4)
+│   │   ├── structural-constraints.md
+│   │   ├── verification-constraints.md
+│   │   └── mcp-tool-manifest.md
+│   ├── ai-use-log.yaml ← (D1)
+│   ├── review-memo.md ← review records (D4)
+│   ├── debt-register.md ← (D4)
+│   └── bug-diary.md ← (D4)
+├── .agent/
+│   └── rules.md ← project covenant (D3)
+├── .github/workflows/
+│   └── ci.yml ← blocking gates (D4/D7)
+├── prompts/
+│   ├── prompt_v1.0.yaml ← versioned runtime prompts
+│   └── prompt_v1.1.yaml
+├── src/ ← full source (D8)
+│   └── TradingAgents/
+├── test/
+│   ├── offline/ ← deterministic tests (D4/D8)
+│   │   └── test_discussion_and_budget.py
+│   └── live/ ← API-dependent tests
+│       └── test_paired_runs.py
+└── transcripts/
+    ├── 60216681-Shen-Wang.md
+    ├── 61151880-liuwei-fu.md
+    ├── opencode-60731980-Heqing-LIANG-20261120.md
+    ├── opencode-60731980-Heqing-LIANG-20261120-raw.json
+    └── README.md
+```
+
+The slide draws `.opencode/` next to `.agent/`. This repository does not contain that directory. The record is `docs/architecture/adr/003-remove-opencode.md`, and the covenant on disk is `.agent/rules.md`. The slide draws `src/` as the full source. The pin in this repository is `src/TradingAgents/`. The course workflow is `.github/workflows/ci.yml`. The copy at `src/TradingAgents/.github/workflows/ci.yml` is the upstream pin and does not run for this repository.
+
+Other paths on main that the slide does not draw: `AGENT_LOG.md`, `development-plan.md`, `reference/` (`reference/README.md`, `reference/project-intro.pdf`, `reference/CS5351-2026-2027-project.pdf`, `reference/2412.20138v7.pdf`), `docs/baseline/evaluation-protocol.md`, `docs/baseline/inventory.md`, `docs/req/change-rule.md`, `docs/req/validate_registry.py`, `.github/check_course_gates.py`, and `run_evidence/`.
 
 ## How to run an analysis
 

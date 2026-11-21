@@ -249,3 +249,14 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
 - **Work:**
   - Merged `origin/main` into `cursor/bug-diary-entries-4a84`. The only conflict was `AGENT_LOG.md`. Kept the 2026-11-19 21:17 diary entry and the 2026-11-19 21:21 deletion entry, plus the later entries already on main.
   - `docs/bug-diary.md` still has the original BudgetedLLM entry and the four added entries. Did not merge the pull request. Did not push `main`.
+
+## 2026-11-21 14:37 CST
+
+- **Who:** Shen Wang.
+- **Agent:** Cursor agent.
+- **Prompt:** Delete the Shen Wang confirmation paragraph from the README, and make the repository layout a file tree matching the teacher slides rather than a list. Delete that paragraph exactly and leave no stub. The layout must match the project-directory organization figure in `reference/project-intro.pdf`. Keep names that exist on main. Do not invent folders the slides do not show and the repo does not have. If the slide tree and the repo differ, follow the slide's tree shape and note only real paths that exist. Do not rewrite the run guide or other sections. Two README changes only, plus this log entry. Work on a new branch off `origin/main`. Do not push `main`. Open a pull request.
+- **Work:**
+  - Branched `cursor/readme-layout-tree-e8f1` from `origin/main` at `fa4ed37`. Did not push `main`.
+  - Deleted the opening paragraph that said Shen Wang had confirmed an analysis run on their machine, and that pointed at the run guide and the unexecuted ten paired AAPL runs. No stub was left. The run guide and the other sections were left as they were.
+  - Replaced the repository-layout table with a file tree in the shape of page 5 of `reference/project-intro.pdf`. Names in the tree are paths on main: the real ADR files, `src/TradingAgents/`, the offline and live test files, and the transcript files that are actually in `transcripts/`. `.opencode/` is not drawn, because it is not in the repository; the note points at `docs/architecture/adr/003-remove-opencode.md` and `.agent/rules.md`. Paths the slide does not draw, and that do exist, are listed under the tree: `AGENT_LOG.md`, `development-plan.md`, `reference/`, `docs/baseline/`, the extra `docs/req/` files, `.github/check_course_gates.py`, `run_evidence/`, and the upstream pin workflow at `src/TradingAgents/.github/workflows/ci.yml`.
+  - This session changes `README.md` and `AGENT_LOG.md` only. `src/`, `prompts/`, and `test/` are unchanged, so `docs/ai-use-log.yaml` is unchanged.
