@@ -22,7 +22,6 @@ SAFETY_PARTS = (
     "tradingagents/graph/invocation_budget.py",
     "tradingagents/graph/trading_graph.py",
     "docs/architecture/invariants.md",
-    ".opencode/permissions.jsonc",
 )
 SEMANTIC_PARTS = (
     "prompts/",

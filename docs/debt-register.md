@@ -10,5 +10,5 @@ Course categories, including the ones that are empty.
 | Hidden dependencies | The editable install must point at `src/TradingAgents`. An older install from `TradingAgents/` at the repository root will import the wrong tree. |
 | Agent-induced bloat | The governance files required by the tree are present. Do not add a second blueprint under `docs/architecture/`. |
 | Evaluation debt | The ten paired AAPL 2024-03-28 runs were not executed. NFR-PERF-001, NFR-COST-001, and the human half of NFR-QUAL-001 have no live result. |
-| Guardrail debt | GitHub branch protection is not enabled by the workflow file. The owner has to require the CI checks and a human review. `.opencode/rules.md` is not enforced by a running OpenCode process in these Cursor sessions. |
+| Guardrail debt | GitHub branch protection is not enabled by the workflow file. The owner has to require the CI checks and a human review. ADR 003 removed `.opencode/` because these sessions use Cursor and do not run OpenCode. |
 | Human / cognitive debt | Student names, student IDs, the five transcripts, and the reflections in `Report.md` are unfilled. The review memo is pending. |

@@ -199,6 +199,17 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Did not push `main`. This entry is on `cursor/bug-diary-entries-4a84`.
   - Opened https://github.com/null1024-ws/CS5351-Project/pull/7 from `cursor/bug-diary-entries-4a84` into `main`.
 
+## 2026-11-19 21:21 CST
+
+- **Who:** The teammate handling the coding side. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** Delete the OpenCode folder. It was added so the tree matched the project introduction. The team uses Cursor and does not run OpenCode. Do not push main.
+- **Work:**
+  - Removed `.opencode/permissions.jsonc` and `.opencode/rules.md`. Wrote `docs/architecture/adr/003-remove-opencode.md` because `.opencode/rules.md` was frozen without an ADR and a human approval, and the course gate treats that allow-list as a safety path. The rating parser, the `BUDGET_EXHAUSTED` stop, the absence of a live broker, and the upstream pin are unchanged.
+  - Pointed the current docs at `docs/architecture/permission-model.md` and `.agent/rules.md`: `AGENTS.md`, `README.md`, `architecture-blueprint.md`, the permission model, the MCP manifest, the debt register, the change rule, `.agent/rules.md`, `development-plan.md`, and `.github/check_course_gates.py`. Historical entries in this log and the student transcript were left as they were.
+  - Product code, prompts, and `docs/ai-use-log.yaml` are unchanged. Did not push `main`. This entry is on `cursor/remove-opencode-4a84`.
+  - Opened https://github.com/null1024-ws/CS5351-Project/pull/8 from `cursor/remove-opencode-4a84` into `main`.
+
 ## 2026-11-19 22:46 CST
 
 - **Who:** Current requesting user; submitted through GitHub account `cosyf`.
@@ -220,3 +231,21 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Recorded findings by severity: two blockers (P1 — the permission allow/deny list does not deny the three safety-critical paths that the permission model and rules require ADR plus human approval for; G1 — a pre-move "1426 passed" figure in the AI-use log was stale), one major (G2 — `approved` status wording needed to state the proposal is approved but thresholds are unmeasured), and minor wording, single-source-of-truth, and trace gaps.
   - Confirmed the safety behavior: an unreadable rating falls back to REVIEW rather than a fabricated Hold; budget exhaustion emits BUDGET_EXHAUSTED, stays out of the memory log, and is kept distinct from REVIEW; saved settings use an allow-list with no endpoint, key, or path; no broker or order placement path exists.
   - Filed the session transcript as `transcripts/opencode-60731980-Heqing-LIANG-20261120.md` (raw archive `opencode-60731980-Heqing-LIANG-20261120-raw.json`). No live paired runs were executed; paired-run and blind-review items remain pending.
+
+## 2026-11-21 14:21 CST
+
+- **Who:** The teammate handling the coding side. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** Pull request 8 is dirty against main `bd7ce868fda75ed6830c0647ae88a7de491f72ad`. The only overlapping file is `AGENT_LOG.md`. Merge `origin/main` into `cursor/remove-opencode-4a84`, keep both log histories, do not drop the OpenCode deletion or ADR 003, push that branch only, and do not merge the pull request.
+- **Work:**
+  - Merged `origin/main` into `cursor/remove-opencode-4a84`. The only conflict was `AGENT_LOG.md`. Kept the 2026-11-19 21:21 deletion entry and the later entries already on main.
+  - `.opencode/` stays deleted. `docs/architecture/adr/003-remove-opencode.md` stays. Did not merge the pull request. Did not push `main`.
+
+## 2026-11-21 14:23 CST
+
+- **Who:** The teammate handling the coding side. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** Pull request 7 is dirty because main moved when pull request 8 merged (`ca2a7e602a6cf0b968beeb72b883239fff183d5f`). Merge `origin/main` into `cursor/bug-diary-entries-4a84`, keep both `AGENT_LOG.md` histories and the bug-diary entries, push only that branch, and do not merge the pull request.
+- **Work:**
+  - Merged `origin/main` into `cursor/bug-diary-entries-4a84`. The only conflict was `AGENT_LOG.md`. Kept the 2026-11-19 21:17 diary entry and the 2026-11-19 21:21 deletion entry, plus the later entries already on main.
+  - `docs/bug-diary.md` still has the original BudgetedLLM entry and the four added entries. Did not merge the pull request. Did not push `main`.

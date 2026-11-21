@@ -60,6 +60,6 @@ Input check, then analysts. The memory step settles due lessons beside the analy
 
 ## Permissions, verification, observability, change policy
 
-Permissions are `docs/architecture/permission-model.md` and `.opencode/permissions.jsonc`. Verification is `docs/code-governance/verification-constraints.md`. A run records elapsed seconds, LLM calls, tool calls, and tokens in the report header and in `run_metrics.json`.
+Permissions are `docs/architecture/permission-model.md`. ADR 003 removed the OpenCode copy. Verification is `docs/code-governance/verification-constraints.md`. A run records elapsed seconds, LLM calls, tool calls, and tokens in the report header and in `run_metrics.json`.
 
 A change to an ID, a threshold, or the scope follows `docs/req/change-rule.md` in the same change. A change to INV-001, INV-002, INV-003, or the call-budget stop needs an ADR and a human approval before the code changes. The coding agent reads `AGENTS.md`, then this file, and stops at the gates in `Prompt.md`.
