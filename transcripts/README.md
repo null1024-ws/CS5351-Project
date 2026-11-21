@@ -4,7 +4,7 @@ D5 and the submission model ask for five annotated transcripts:
 
 `transcripts/<student-id>-<student-name>.md`
 
-This directory does not contain those files. Names and student numbers are not recorded in the repository, and this agent will not invent them. `AGENT_LOG.md` is the prompt log for the sessions so far. It is not a substitute for the five raw transcripts.
+Three copies have been filed, and two more are pending. Names and student numbers are not recorded in the repository, and this agent will not invent them. `AGENT_LOG.md` is the prompt log for the sessions so far. It is not a substitute for the five raw transcripts.
 
 When a member files a transcript, mark where a person intervened, interrupted, redirected, approved, or rejected, and why. Together the five should cover requirements classification, architecture candidate evaluation, plan approval before code, the build, verification, and an architecture revision based on evidence.
 
