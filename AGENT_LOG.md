@@ -198,3 +198,14 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - In the final dialogue-polishing pass, revised 24 of the 29 User entries. All 72 Assistant entries remained identical to the preceding English draft. Checked the entry count, ordering, and scope of this final pass locally.
   - Restored the approved file at `transcripts/CS5351-Codex-transcript-2026-11-19.md` on `main` in commit `204aa261cb1a5cd2cc95559b044f53e046556de5`. The file identifies itself as an edited English edition, rather than a verbatim raw export.
   - This session changes transcript documentation and this log only. No product code, runtime prompts, or tests were changed, and no product tests or live model experiments were run. No student name or student ID was assigned to the transcript.
+
+## 2026-11-20 20:31 CST
+
+- **Who:** Heqing LIANG (Student ID 60731980).
+- **Agent:** OpenCode 1.18.29, agent `build`, provider `custom-foundry`, model `CS5351/DeepSeek-V4-Flash`. Read-only audit session; no source file was edited and no product code or prompt was changed.
+- **Prompt:** Perform a read-only cross-document and safety-path audit of the CS5351 project. Read AGENTS.md, Prompt.md, architecture-blueprint.md, docs/req/requirements.yaml, docs/req/req-schema.json, docs/ai-use-log.yaml, docs/architecture/trace-matrix.md, and .opencode/permissions.jsonc, cross-checked against the permission model, rules, registry validator, schemas, and the live test file. Check spec alignment, requirement traceability, permission/model mismatch, and governance gaps. Do not edit any file. Do not claim measured 20%, 25%, 90%, or 4.0/5 results.
+- **Work:**
+  - Completed a read-only audit of the requirement registry, trace matrix, AI-use log, permission model, and the three safety paths (`agents/rating.py`, `graph/invocation_budget.py`, and the budget branch in `graph/trading_graph.py`). No files were committed or pushed in this session.
+  - Recorded findings by severity: two blockers (P1 — the permission allow/deny list does not deny the three safety-critical paths that the permission model and rules require ADR plus human approval for; G1 — a pre-move "1426 passed" figure in the AI-use log was stale), one major (G2 — `approved` status wording needed to state the proposal is approved but thresholds are unmeasured), and minor wording, single-source-of-truth, and trace gaps.
+  - Confirmed the safety behavior: an unreadable rating falls back to REVIEW rather than a fabricated Hold; budget exhaustion emits BUDGET_EXHAUSTED, stays out of the memory log, and is kept distinct from REVIEW; saved settings use an allow-list with no endpoint, key, or path; no broker or order placement path exists.
+  - Filed the session transcript as `transcripts/opencode-60731980-Heqing-LIANG-20261120.md` (raw archive `opencode-60731980-Heqing-LIANG-20261120-raw.json`). No live paired runs were executed; paired-run and blind-review items remain pending.
