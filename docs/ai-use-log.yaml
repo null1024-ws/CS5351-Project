@@ -52,7 +52,7 @@ entries:
       - Report.md
       - docs/ai-use-log.yaml
       - .github/workflows/ci.yml
-   reviewer: "LIANG heqing (Student ID: 60731980)"
+    reviewer: "LIANG heqing (Student ID: 60731980)"
     verdict: approved_after_non_coding_review
     reviewed_at: "2026-11-20"
     verification: >
