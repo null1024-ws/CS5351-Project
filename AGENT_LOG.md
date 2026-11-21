@@ -197,3 +197,34 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Pointed the current docs at `docs/architecture/permission-model.md` and `.agent/rules.md`: `AGENTS.md`, `README.md`, `architecture-blueprint.md`, the permission model, the MCP manifest, the debt register, the change rule, `.agent/rules.md`, `development-plan.md`, and `.github/check_course_gates.py`. Historical entries in this log and the student transcript were left as they were.
   - Product code, prompts, and `docs/ai-use-log.yaml` are unchanged. Did not push `main`. This entry is on `cursor/remove-opencode-4a84`.
   - Opened https://github.com/null1024-ws/CS5351-Project/pull/8 from `cursor/remove-opencode-4a84` into `main`.
+
+## 2026-11-19 22:46 CST
+
+- **Who:** Current requesting user; submitted through GitHub account `cosyf`.
+- **Agent:** Codex desktop, using the signed-in browser for repository access.
+- **Prompt:** Translate and polish `CS5351-Codex-transcript-2026-11-19.md` in the style of `60216681-Shen-Wang.md`; then refine the English User messages and provide a local draft for review before submitting. After receiving the draft, the user explicitly requested submission to `main/transcripts`.
+- **Work:**
+  - Read the reference transcript and recovered the target text from the commit before its deletion. Prepared an edited English edition with 101 chronological entries, their timestamps, and the historical qualifications and corrections.
+  - In the final dialogue-polishing pass, revised 24 of the 29 User entries. All 72 Assistant entries remained identical to the preceding English draft. Checked the entry count, ordering, and scope of this final pass locally.
+  - Restored the approved file at `transcripts/CS5351-Codex-transcript-2026-11-19.md` on `main` in commit `204aa261cb1a5cd2cc95559b044f53e046556de5`. The file identifies itself as an edited English edition, rather than a verbatim raw export.
+  - This session changes transcript documentation and this log only. No product code, runtime prompts, or tests were changed, and no product tests or live model experiments were run. No student name or student ID was assigned to the transcript.
+
+## 2026-11-20 20:31 CST
+
+- **Who:** Heqing LIANG (Student ID 60731980).
+- **Agent:** OpenCode 1.18.29, agent `build`, provider `custom-foundry`, model `CS5351/DeepSeek-V4-Flash`. Read-only audit session; no source file was edited and no product code or prompt was changed.
+- **Prompt:** Perform a read-only cross-document and safety-path audit of the CS5351 project. Read AGENTS.md, Prompt.md, architecture-blueprint.md, docs/req/requirements.yaml, docs/req/req-schema.json, docs/ai-use-log.yaml, docs/architecture/trace-matrix.md, and .opencode/permissions.jsonc, cross-checked against the permission model, rules, registry validator, schemas, and the live test file. Check spec alignment, requirement traceability, permission/model mismatch, and governance gaps. Do not edit any file. Do not claim measured 20%, 25%, 90%, or 4.0/5 results.
+- **Work:**
+  - Completed a read-only audit of the requirement registry, trace matrix, AI-use log, permission model, and the three safety paths (`agents/rating.py`, `graph/invocation_budget.py`, and the budget branch in `graph/trading_graph.py`). No files were committed or pushed in this session.
+  - Recorded findings by severity: two blockers (P1 — the permission allow/deny list does not deny the three safety-critical paths that the permission model and rules require ADR plus human approval for; G1 — a pre-move "1426 passed" figure in the AI-use log was stale), one major (G2 — `approved` status wording needed to state the proposal is approved but thresholds are unmeasured), and minor wording, single-source-of-truth, and trace gaps.
+  - Confirmed the safety behavior: an unreadable rating falls back to REVIEW rather than a fabricated Hold; budget exhaustion emits BUDGET_EXHAUSTED, stays out of the memory log, and is kept distinct from REVIEW; saved settings use an allow-list with no endpoint, key, or path; no broker or order placement path exists.
+  - Filed the session transcript as `transcripts/opencode-60731980-Heqing-LIANG-20261120.md` (raw archive `opencode-60731980-Heqing-LIANG-20261120-raw.json`). No live paired runs were executed; paired-run and blind-review items remain pending.
+
+## 2026-11-21 14:21 CST
+
+- **Who:** The teammate handling the coding side. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** Pull request 8 is dirty against main `bd7ce868fda75ed6830c0647ae88a7de491f72ad`. The only overlapping file is `AGENT_LOG.md`. Merge `origin/main` into `cursor/remove-opencode-4a84`, keep both log histories, do not drop the OpenCode deletion or ADR 003, push that branch only, and do not merge the pull request.
+- **Work:**
+  - Merged `origin/main` into `cursor/remove-opencode-4a84`. The only conflict was `AGENT_LOG.md`. Kept the 2026-11-19 21:21 deletion entry and the later entries already on main.
+  - `.opencode/` stays deleted. `docs/architecture/adr/003-remove-opencode.md` stays. Did not merge the pull request. Did not push `main`.

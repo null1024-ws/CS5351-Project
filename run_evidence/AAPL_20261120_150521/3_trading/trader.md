@@ -1,0 +1,9 @@
+**Action**: Sell
+
+**Reasoning**: The research plan's Underweight maps to a Sell, and the price structure supports trimming rather than holding. AAPL closed at 169.502 below a fully bearish moving-average stack (10-EMA 170.527 < 50-SMA 179.111 < 200-SMA 181.035), with the 50/200 death-cross configuration widening, VWMA at 170.815 above price (sellers in control on volume), and distribution-style tape (95.1M shares on the 03-05 decline, a 106.2M-share down day on 03-21) against lighter-volume rallies. The MACD cross is losing energy (histogram +0.839 on 03-20 down to +0.315 on 03-28) while MACD/signal remain deeply negative, and RSI at 42.5 is mid-zone — no oversold cushion. The bull case is a deferral, not an entry: confirmation requires a volume-backed reclaim of 170.5–176.3 and repair above 179.11, none of which has occurred. The bearish-continuation trigger (close below 165.141) is unconfirmed, which caps conviction — hence a partial reduction, not a full exit.
+
+**Entry Price**: 169.502 (current close; trim now rather than wait, since no confirmed reclaim level has been met)
+
+**Stop Loss**: 165.141 (Bollinger lower band — a decisive break confirms the bearish-continuation case and warrants cutting to residual half-weight; this is a review/cut trigger on the remaining position, roughly 4.36 points or ~2.6% below the current close, inside 1.5×ATR of 5.15)
+
+**Position Sizing**: Reduce AAPL to approximately two-thirds of normal weight at 169.502. Do not add on this bounce. On a decisive close below 165.141, cut to a residual half-weight. Restore full weight only on a high-volume reclaim of 170.5–176.3 that also repairs above the 50-SMA at 179.111; move to Overweight only on a clean break above the 200-SMA at 181.035. Since holdings, cash, sentiment, news, valuation, and macro inputs are all unavailable, size conservatively relative to your own book.

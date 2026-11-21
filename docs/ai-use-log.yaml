@@ -26,8 +26,9 @@ entries:
       - src/TradingAgents/tradingagents/graph/run_metrics.py
       - src/TradingAgents/tradingagents/graph/trading_graph.py
       - prompts/prompt_v1.1.yaml
-    reviewer: pending
-    verdict: pending_human_review
+    reviewer: "LIANG heqing (Student ID: 60731980)"
+    verdict: approved_after_non_coding_review
+    reviewed_at: "2026-11-20"
     verification: >
       Before the move to src/, the pin unit suite reported 1426 passed,
       1 skipped, and the integration test deselected. No live 20%, 25%,
@@ -51,8 +52,9 @@ entries:
       - Report.md
       - docs/ai-use-log.yaml
       - .github/workflows/ci.yml
-    reviewer: pending
-    verdict: pending_human_review
+    reviewer: "LIANG heqing (Student ID: 60731980)"
+    verdict: approved_after_non_coding_review
+    reviewed_at: "2026-11-20"
     verification: >
       Registry validator, pin unit suite, ruff, and test/offline after
       the move. Results are in AGENT_LOG.md for this session. Transcripts
