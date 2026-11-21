@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>AAPL 2024-03-28 Underweight: TradingAgents report</title>
+<style>
+:root {
+  --paper: #fbfbfa; --ink: #1c2126; --muted: #5d6670; --rule: #e2e5e8; --wash: #f2f4f5;
+  --accent: #087a59; --up: #087a59; --down: #b4372f; --level: #5d6670; --edge: #d3d8dc; --mark: #878f97;
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131a1f; --ink: #e4e8eb; --muted: #9aa6af; --rule: #263239; --wash: #1a242a;
+    --accent: #14c290; --up: #14c290; --down: #ef6f63; --level: #9aa6af; --edge: #3d4c55; --mark: #66737c;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .masthead .logo [stroke="#363636"] { stroke: var(--muted); }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.62 var(--serif); font-kerning: normal;
+}
+.page { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 6rem; }
+main h2, main h3 { scroll-margin-top: 1rem; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+h1, h2, h3, h4 { text-wrap: balance; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.masthead { padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule); }
+/* The logo leads at the top left, where readers look for it, 24px tall (the usual
+   on-screen floor for a wordmark) with at least its height clear below. */
+.masthead .logo { display: block; width: fit-content; margin: 0 0 2.25rem; }
+.masthead .logo svg { display: block; height: 1.5rem; width: auto; }
+.masthead h1 {
+  margin: 0; font: 600 2.6rem/1.1 var(--sans); letter-spacing: -0.02em;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.5em;
+}
+.masthead .rating { font-weight: 500; }
+.rating.up { color: var(--up); } .rating.down { color: var(--down); } .rating.level { color: var(--level); }
+.rating.review { color: var(--muted); font-style: italic; }
+.masthead .date { margin: 0.55rem 0 1.5rem; font: 1rem/1.4 var(--sans); color: var(--muted); }
+.run { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.45rem 1.25rem;
+  font: 0.85rem/1.5 var(--sans); }
+.run > div { display: contents; }
+.run dt { color: var(--muted); }
+.run dd { margin: 0; overflow-wrap: anywhere; }
+.run .note dd { color: var(--down); }
+.field { display: inline-block; margin: 0 0.15rem 0.15rem 0; padding: 0 0.4rem; border: 1px solid var(--edge);
+  border-radius: 4px; background: var(--wash); font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.run .group { display: inline-block; margin-right: 0.9rem; white-space: nowrap; }
+.run .group > .name { color: var(--muted); margin-right: 0.3rem; }
+.run .then { color: var(--muted); margin: 0 0.2rem; }
+
+/* The sections: listed under the header on narrow screens. On wide ones, a
+   quiet rail centred on the left edge (numerals for the sections, short bars
+   for their agents) that opens into the full list when pointed at or focused. */
+.contents { margin: 2.25rem 0 0; font: 0.9rem/1.45 var(--sans); }
+.contents ul { margin: 0; padding: 0; list-style: none; }
+.contents > ul > li { margin: 0 0 0.75rem; }
+.contents ul ul { margin-top: 0.2rem; padding-left: 1.6rem; font-size: 0.85rem; }
+.contents ul ul li { margin: 0.1rem 0; }
+.contents a { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); text-decoration: none; }
+.contents > ul > li > a { color: var(--ink); }
+.contents .num { min-width: 1.6rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.contents .bar { display: none; }
+.contents a:hover .label, .contents a:focus-visible .label { color: var(--accent); text-decoration: underline; }
+.to-top { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  padding: 0.25rem 0.6rem; border: 1px solid var(--edge); border-radius: 4px; background: var(--paper);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); text-decoration: none; }
+
+@media (min-width: 60rem) {
+  .contents { position: fixed; left: 1rem; top: 50%; transform: translateY(-50%); z-index: 1;
+    max-height: 86vh; overflow-y: auto; overscroll-behavior: contain; margin: 0;
+    padding: 0.7rem 0.9rem; border: 1px solid transparent; border-radius: 6px;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s; }
+  .contents > ul > li { margin: 0 0 0.35rem; }
+  .contents ul ul { margin-top: 0; padding-left: 0; }
+  .contents ul ul li { margin: 0; }
+  /* Marks reach 3:1 contrast and rows 24px, the WCAG 2.2 floors for a control's
+     visual cue and its pointer target. */
+  .contents a { min-height: 1.5rem; }
+  .contents .num { min-width: 1.4rem; }
+  .contents .bar { display: block; flex: none; width: 1.25rem; height: 2px; margin-left: 0.2rem;
+    border-radius: 1px; background: var(--mark); }
+  .contents .label { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+    transition: opacity 0.15s, max-width 0.2s; }
+  .contents:hover, .contents:focus-within { background: var(--paper); border-color: var(--rule);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.08); }
+  .contents:hover .label, .contents:focus-within .label { max-width: 18rem; opacity: 1; }
+  .contents a:hover .bar, .contents a:focus-visible .bar { background: var(--accent); }
+  .to-top { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contents, .contents .label { transition: none; }
+}
+
+/* The maker's credit: one quiet line at the foot. */
+.credit { margin-top: 4.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
+  color: var(--muted); font: 0.8rem/1.4 var(--sans); }
+.credit a { color: inherit; text-decoration: none; }
+.credit a.brand { color: var(--accent); }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; }
+
+/* Three levels of separation: the five groups, the agents within a group, and
+   breaks an agent draws inside its own text. */
+main h2 {
+  margin: 4.5rem 0 0.25rem; padding-top: 1.5rem; border-top: 2px solid var(--ink);
+  font: 600 1.45rem/1.3 var(--sans); letter-spacing: -0.01em;
+}
+main section:first-child h2 { margin-top: 3rem; }
+main h3 { margin: 2.75rem 0 0.75rem; padding-top: 1.1rem; border-top: 1px solid var(--rule);
+  font: 600 1.15rem/1.35 var(--sans); color: var(--accent); }
+main h2 + h3 { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+main h4, main h5, main h6 { margin: 1.75rem 0 0.5rem; font: 600 1rem/1.4 var(--sans); }
+main h5, main h6 { color: var(--muted); }
+main p, main ul, main ol { margin: 0 0 1rem; }
+main li { margin: 0.25rem 0; }
+main strong { font-weight: 650; }
+main blockquote { margin: 1.25rem 0; padding: 0.1rem 0 0.1rem 1rem; border-left: 3px solid var(--rule);
+  color: var(--muted); }
+main code { font: 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+main pre { background: var(--wash); padding: 0.9rem 1rem; border-radius: 4px; overflow-x: auto; }
+main pre code { background: none; padding: 0; }
+main hr { width: 3rem; margin: 2rem auto; border: 0; border-top: 1px solid var(--rule); }
+
+.table { overflow-x: auto; margin: 0 0 1.25rem; }
+table { border-collapse: collapse; width: 100%; font: 0.86rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums; }
+th, td { padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; border-bottom-color: var(--muted); }
+tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 34rem) {
+  body { font-size: 16px; }
+  .page { padding: 2rem 1rem 3rem; }
+  .masthead h1 { font-size: 2rem; }
+  .masthead .logo svg { height: 1.25rem; }
+  .run { grid-template-columns: 1fr; gap: 0 0; }
+  .run dd { margin-bottom: 0.45rem; }
+  .run .group { white-space: normal; }
+}
+@media print {
+  :root { --paper: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #000; --wash: #f2f2f2;
+    --edge: #bbb; --up: #087a59; --down: #b4372f; --level: #444; }
+  body { font-size: 11pt; }
+  .table { overflow: visible; }
+  .page { max-width: none; padding: 0; }
+  .contents, .to-top { display: none; }
+  main h2 { break-before: page; border-top: 0; margin-top: 0; }
+  main section:first-child h2 { break-before: auto; }
+  main h3, main h4 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+  table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="masthead">
+<a class="logo" href="https://tauric.ai" rel="noopener" aria-label="Tauric Research"><svg width="993" height="115" viewBox="0 0 993 115" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M189.86 95.0459V37.9779H165.924V29.9259H223.74V37.9779H199.804V95.0459H189.86ZM251.026 46.4259C256.071 46.4259 260.178 47.0272 263.345 48.2299C266.514 49.4032 268.89 51.3686 270.474 54.1259C272.058 56.8832 272.85 60.6379 272.85 65.3899V95.0459H264.666L263.961 89.8979H263.434C261.644 91.7752 259.386 93.2419 256.657 94.2979C253.929 95.3246 251.025 95.8379 247.946 95.8379C244.426 95.8379 241.419 95.2952 238.925 94.2099C236.432 93.0952 234.54 91.5406 233.249 89.5459C231.959 87.5512 231.313 85.2046 231.313 82.5059C231.313 78.2526 232.897 74.9672 236.065 72.6499C239.263 70.3032 244.337 68.8219 251.29 68.2059L263.258 67.0179V64.7299C263.258 61.9139 262.774 59.7139 261.806 58.1299C260.838 56.5459 259.371 55.4312 257.406 54.7859C255.47 54.1406 252.888 53.8179 249.662 53.8179C247.432 53.8179 245.012 54.0086 242.401 54.3899C239.82 54.7712 237.341 55.3432 234.965 56.1059V48.8019C237.312 48.0392 239.908 47.4526 242.754 47.0419C245.628 46.6312 248.386 46.4259 251.026 46.4259ZM250.541 89.0619C252.888 89.0619 255.162 88.6512 257.362 87.8299C259.562 86.9792 261.527 85.7179 263.258 84.0459V72.8259L252.038 73.9259C248.136 74.3659 245.35 75.2166 243.678 76.4779C242.005 77.7099 241.169 79.4699 241.169 81.7579C241.169 84.0752 241.947 85.8792 243.501 87.1699C245.056 88.4312 247.403 89.0619 250.541 89.0619ZM313.339 95.8379C307.59 95.8379 303.087 94.2979 299.831 91.2179C296.575 88.1086 294.947 83.2686 294.947 76.6979V47.1739H304.715V76.1699C304.715 80.1886 305.624 83.0779 307.443 84.8379C309.291 86.5979 311.916 87.4779 315.319 87.4779C317.871 87.4779 320.379 86.9939 322.843 86.0259C325.336 85.0286 327.492 83.5766 329.311 81.6699V47.1739H339.079V95.0459H330.983L330.367 89.9419H329.883C327.624 91.8486 325.072 93.3152 322.227 94.3419C319.382 95.3392 316.419 95.8379 313.339 95.8379ZM362.371 47.1739H370.423L371.171 53.2899H371.743C373.474 51.2072 375.703 49.5792 378.431 48.4059C381.188 47.2326 384.063 46.6459 387.055 46.6459C388.756 46.6459 390.355 46.7926 391.851 47.0859V55.8419C390.414 55.5779 388.654 55.4459 386.571 55.4459C383.99 55.4459 381.364 55.9446 378.695 56.9419C376.026 57.9392 373.84 59.4206 372.139 61.3859V95.0459H362.371V47.1739ZM409.069 95.0459V47.1739H418.837V95.0459H409.069ZM413.953 37.8459C411.871 37.8459 410.287 37.3912 409.201 36.4819C408.145 35.5726 407.617 34.2672 407.617 32.5659C407.617 30.8352 408.145 29.5152 409.201 28.6059C410.287 27.6672 411.871 27.1979 413.953 27.1979C416.036 27.1979 417.605 27.6672 418.661 28.6059C419.747 29.5152 420.289 30.8352 420.289 32.5659C420.289 34.2672 419.747 35.5726 418.661 36.4819C417.605 37.3912 416.036 37.8459 413.953 37.8459ZM464.85 95.9259C456.607 95.9259 450.315 93.8432 445.974 89.6779C441.662 85.5126 439.506 79.3526 439.506 71.1979C439.506 63.0139 441.779 56.8392 446.326 52.6739C450.902 48.5086 457.575 46.4259 466.346 46.4259C470.716 46.4259 474.735 46.9246 478.402 47.9219V55.7099C476.378 55.2406 474.486 54.8886 472.726 54.6539C470.966 54.4192 469.118 54.3019 467.182 54.3019C461.168 54.3019 456.71 55.6512 453.806 58.3499C450.931 61.0486 449.494 65.2872 449.494 71.0659C449.494 76.8739 450.858 81.1566 453.586 83.9139C456.343 86.6712 460.42 88.0499 465.818 88.0499C467.695 88.0499 469.616 87.8886 471.582 87.5659C473.547 87.2139 475.82 86.6712 478.402 85.9379V93.7259C474.236 95.1926 469.719 95.9259 464.85 95.9259ZM574.428 95.0459L553.704 69.0859C553.176 69.1152 552.37 69.1299 551.284 69.1299C548.38 69.1299 544.978 68.9832 541.076 68.6899V95.0459H531.308V31.4659C537.967 29.9699 544.846 29.2219 551.944 29.2219C561.595 29.2219 568.752 30.8059 573.416 33.9739C578.08 37.1126 580.412 42.1286 580.412 49.0219C580.412 54.0086 579.004 58.0859 576.188 61.2539C573.402 64.4219 569.266 66.6366 563.78 67.8979L585.648 95.0459H574.428ZM541.076 61.2099C543.071 61.4152 544.816 61.5619 546.312 61.6499C547.838 61.7379 549.627 61.7819 551.68 61.7819C558.427 61.7819 563.34 60.7699 566.42 58.7459C569.5 56.6926 571.04 53.4952 571.04 49.1539C571.04 46.0739 570.395 43.6099 569.104 41.7619C567.843 39.9139 565.863 38.5792 563.164 37.7579C560.495 36.9366 556.975 36.5259 552.604 36.5259C550.404 36.5259 548.424 36.6139 546.664 36.7899C544.904 36.9659 543.042 37.2299 541.076 37.5819V61.2099ZM642.947 74.0139H608.231C608.407 77.4752 609.155 80.2766 610.475 82.4179C611.795 84.5299 613.775 86.0846 616.415 87.0819C619.055 88.0792 622.443 88.5779 626.579 88.5779C630.686 88.5779 635.233 87.9472 640.219 86.6859V93.9459C635.027 95.2659 630.026 95.9259 625.215 95.9259C616.298 95.9259 609.61 93.9166 605.151 89.8979C600.722 85.8499 598.507 79.6166 598.507 71.1979C598.507 65.9179 599.402 61.4299 601.191 57.7339C602.981 54.0379 605.562 51.2366 608.935 49.3299C612.338 47.3939 616.43 46.4259 621.211 46.4259C628.251 46.4259 633.634 48.5819 637.359 52.8939C641.085 57.1766 642.947 63.3659 642.947 71.4619V74.0139ZM621.079 52.8939C616.973 52.8939 613.834 54.1406 611.663 56.6339C609.493 59.0979 608.334 62.9259 608.187 68.1179H633.751C633.634 62.9259 632.519 59.0979 630.407 56.6339C628.295 54.1406 625.186 52.8939 621.079 52.8939ZM677.365 95.9259C671.352 95.9259 665.896 95.2219 660.997 93.8139V86.7299C666.248 88.1966 671.718 88.9299 677.409 88.9299C681.809 88.9299 684.977 88.3432 686.913 87.1699C688.849 85.9672 689.817 84.2219 689.817 81.9339C689.817 80.7019 689.597 79.6899 689.157 78.8979C688.717 78.0766 687.969 77.4019 686.913 76.8739C685.857 76.3166 684.405 75.8912 682.557 75.5979L674.065 74.2779C669.137 73.4859 665.573 71.9899 663.373 69.7899C661.202 67.5899 660.117 64.6419 660.117 60.9459C660.117 56.4579 661.965 52.9232 665.661 50.3419C669.386 47.7312 675.062 46.4259 682.689 46.4259C685.094 46.4259 687.485 46.5872 689.861 46.9099C692.266 47.2032 694.481 47.6432 696.505 48.2299V55.2699C692.046 54.0379 687.456 53.4219 682.733 53.4219C677.893 53.4219 674.476 54.0526 672.481 55.3139C670.486 56.5752 669.489 58.3206 669.489 60.5499C669.489 62.2219 670.002 63.5859 671.029 64.6419C672.056 65.6686 673.889 66.4166 676.529 66.8859L685.021 68.2059C689.92 68.9686 693.513 70.3766 695.801 72.4299C698.089 74.4832 699.233 77.4606 699.233 81.3619C699.233 84.3832 698.412 86.9792 696.769 89.1499C695.156 91.3206 692.706 92.9926 689.421 94.1659C686.165 95.3392 682.146 95.9259 677.365 95.9259ZM760.579 74.0139H725.863C726.039 77.4752 726.787 80.2766 728.107 82.4179C729.427 84.5299 731.407 86.0846 734.047 87.0819C736.687 88.0792 740.075 88.5779 744.211 88.5779C748.317 88.5779 752.864 87.9472 757.851 86.6859V93.9459C752.659 95.2659 747.657 95.9259 742.847 95.9259C733.929 95.9259 727.241 93.9166 722.783 89.8979C718.353 85.8499 716.139 79.6166 716.139 71.1979C716.139 65.9179 717.033 61.4299 718.823 57.7339C720.612 54.0379 723.193 51.2366 726.567 49.3299C729.969 47.3939 734.061 46.4259 738.843 46.4259C745.883 46.4259 751.265 48.5819 754.991 52.8939C758.716 57.1766 760.579 63.3659 760.579 71.4619V74.0139ZM738.711 52.8939C734.604 52.8939 731.465 54.1406 729.295 56.6339C727.124 59.0979 725.965 62.9259 725.819 68.1179H751.383C751.265 62.9259 750.151 59.0979 748.039 56.6339C745.927 54.1406 742.817 52.8939 738.711 52.8939ZM796.986 46.4259C802.032 46.4259 806.138 47.0272 809.306 48.2299C812.474 49.4032 814.85 51.3686 816.434 54.1259C818.018 56.8832 818.81 60.6379 818.81 65.3899V95.0459H810.626L809.922 89.8979H809.394C807.605 91.7752 805.346 93.2419 802.618 94.2979C799.89 95.3246 796.986 95.8379 793.906 95.8379C790.386 95.8379 787.38 95.2952 784.886 94.2099C782.393 93.0952 780.501 91.5406 779.21 89.5459C777.92 87.5512 777.274 85.2046 777.274 82.5059C777.274 78.2526 778.858 74.9672 782.026 72.6499C785.224 70.3032 790.298 68.8219 797.25 68.2059L809.218 67.0179V64.7299C809.218 61.9139 808.734 59.7139 807.766 58.1299C806.798 56.5459 805.332 55.4312 803.366 54.7859C801.43 54.1406 798.849 53.8179 795.622 53.8179C793.393 53.8179 790.973 54.0086 788.362 54.3899C785.781 54.7712 783.302 55.3432 780.926 56.1059V48.8019C783.273 48.0392 785.869 47.4526 788.714 47.0419C791.589 46.6312 794.346 46.4259 796.986 46.4259ZM796.502 89.0619C798.849 89.0619 801.122 88.6512 803.322 87.8299C805.522 86.9792 807.488 85.7179 809.218 84.0459V72.8259L797.998 73.9259C794.097 74.3659 791.31 75.2166 789.638 76.4779C787.966 77.7099 787.13 79.4699 787.13 81.7579C787.13 84.0752 787.908 85.8792 789.462 87.1699C791.017 88.4312 793.364 89.0619 796.502 89.0619ZM841.524 47.1739H849.576L850.324 53.2899H850.896C852.627 51.2072 854.856 49.5792 857.584 48.4059C860.341 47.2326 863.216 46.6459 866.208 46.6459C867.909 46.6459 869.508 46.7926 871.004 47.0859V55.8419C869.567 55.5779 867.807 55.4459 865.724 55.4459C863.143 55.4459 860.517 55.9446 857.848 56.9419C855.179 57.9392 852.993 59.4206 851.292 61.3859V95.0459H841.524V47.1739ZM909.164 95.9259C900.921 95.9259 894.629 93.8432 890.288 89.6779C885.976 85.5126 883.82 79.3526 883.82 71.1979C883.82 63.0139 886.093 56.8392 890.64 52.6739C895.216 48.5086 901.889 46.4259 910.66 46.4259C915.03 46.4259 919.049 46.9246 922.716 47.9219V55.7099C920.692 55.2406 918.8 54.8886 917.04 54.6539C915.28 54.4192 913.432 54.3019 911.496 54.3019C905.482 54.3019 901.024 55.6512 898.12 58.3499C895.245 61.0486 893.808 65.2872 893.808 71.0659C893.808 76.8739 895.172 81.1566 897.9 83.9139C900.657 86.6712 904.734 88.0499 910.132 88.0499C912.009 88.0499 913.93 87.8886 915.896 87.5659C917.861 87.2139 920.134 86.6712 922.716 85.9379V93.7259C918.55 95.1926 914.033 95.9259 909.164 95.9259ZM941.796 23.9419H951.564V52.2779H952.048C954.248 50.3712 956.756 48.9192 959.572 47.9219C962.417 46.9246 965.395 46.4259 968.504 46.4259C974.019 46.4259 978.375 47.9952 981.572 51.1339C984.769 54.2432 986.368 59.0686 986.368 65.6099V95.0459H976.6V66.0939C976.6 62.0459 975.661 59.1566 973.784 57.4259C971.936 55.6952 969.237 54.8299 965.688 54.8299C963.048 54.8299 960.481 55.3286 957.988 56.3259C955.524 57.2939 953.383 58.7312 951.564 60.6379V95.0459H941.796V23.9419Z" fill="#14C290"/>
+<rect x="0.205322" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="14.679" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="86.6055" y="44.0371" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" y="29.1787" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="58.7158" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="87.1592" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="73.0205" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="29.3579" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="71.9265" y="87.3262" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="43.1211" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="57.2478" y="101.631" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="101.284" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+<rect x="15.0187" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="44.3771" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="59.0558" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="73.3605" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="87.6662" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="0.34" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="101.624" y="101.971" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="43.4611" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="57.5876" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="15.0187" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="29.6979" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.2668" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.9455" y="0.34" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="72.445" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="86.7506" y="15.213" width="10.0489" height="10.0489" rx="5.02447" stroke="#363636" stroke-width="0.68"/>
+<rect x="100.716" y="14.873" width="10.7289" height="10.7289" rx="5.36447" fill="#14C290"/>
+</svg></a>
+<h1><span class="ticker">AAPL</span> <span class="rating down">Underweight</span></h1>
+<p class="date">Analysis of 2024-03-28</p>
+<dl class="run"><div class="detail"><dt>Generated</dt><dd>2026-11-20 15:05</dd></div><div class="detail"><dt>Deep model</dt><dd><span class="field">openai_compatible</span> <span class="field">CS5351/DeepSeek-V4-Flash</span></dd></div><div class="detail"><dt>Quick model</dt><dd><span class="field">openai_compatible</span> <span class="field">CS5351/DeepSeek-V4-Flash</span></dd></div><div class="detail"><dt>Analysts</dt><dd><span class="field">market</span> <span class="field">sentiment</span> <span class="field">news</span> <span class="field">fundamentals</span></dd></div><div class="detail"><dt>Debate rounds</dt><dd><span class="group"><span class="name">research</span><span class="field">1</span></span> <span class="group"><span class="name">risk</span><span class="field">1</span></span></dd></div><div class="detail"><dt>Data vendors</dt><dd><span class="group"><span class="name">Prices</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Indicators</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Fundamentals</span><span class="field">sec_edgar</span> <span class="then">→</span> <span class="field">yfinance</span></span> <span class="group"><span class="name">News</span><span class="field">yfinance</span></span> <span class="group"><span class="name">Macro</span><span class="field">fred</span></span> <span class="group"><span class="name">Prediction markets</span><span class="field">polymarket</span></span></dd></div><div class="detail"><dt>Version</dt><dd>TradingAgents 0.7.1</dd></div></dl>
+</header>
+<nav class="contents" aria-label="Sections"><ul><li><a href="#s1"><span class="num">I</span> <span class="label">Analyst Team Reports</span></a><ul><li><a href="#s1-1"><span class="bar"></span> <span class="label">Market Analyst</span></a></li><li><a href="#s1-2"><span class="bar"></span> <span class="label">Sentiment Analyst</span></a></li><li><a href="#s1-3"><span class="bar"></span> <span class="label">News Analyst</span></a></li><li><a href="#s1-4"><span class="bar"></span> <span class="label">Fundamentals Analyst</span></a></li></ul></li><li><a href="#s2"><span class="num">II</span> <span class="label">Research Team Decision</span></a><ul><li><a href="#s2-1"><span class="bar"></span> <span class="label">Bull Researcher</span></a></li><li><a href="#s2-2"><span class="bar"></span> <span class="label">Bear Researcher</span></a></li><li><a href="#s2-3"><span class="bar"></span> <span class="label">Research Manager</span></a></li></ul></li><li><a href="#s3"><span class="num">III</span> <span class="label">Trading Team Plan</span></a><ul><li><a href="#s3-1"><span class="bar"></span> <span class="label">Trader</span></a></li></ul></li><li><a href="#s4"><span class="num">IV</span> <span class="label">Risk Management Team Decision</span></a><ul><li><a href="#s4-1"><span class="bar"></span> <span class="label">Aggressive Analyst</span></a></li><li><a href="#s4-2"><span class="bar"></span> <span class="label">Conservative Analyst</span></a></li><li><a href="#s4-3"><span class="bar"></span> <span class="label">Neutral Analyst</span></a></li></ul></li><li><a href="#s5"><span class="num">V</span> <span class="label">Portfolio Manager Decision</span></a><ul><li><a href="#s5-1"><span class="bar"></span> <span class="label">Portfolio Manager</span></a></li></ul></li></ul></nav>
+<main>
+<section id="s1"><h2>I. Analyst Team Reports</h2><h3 id="s1-1">Market Analyst</h3>
+<h4>AAPL — Technical Analysis Report (as of 2024-03-28)</h4>
+<p><strong>Verified snapshot (source of truth):</strong> Close <strong>169.502</strong>, Open 169.769, High 170.243, Low 168.543, Volume 65,672,700. All indicator values below are the latest verified rows for 2024-03-28. No conflicts between the stock-data feed and the verified snapshot were observed (e.g., 2024-03-28 close is 169.502 in both).</p>
+<h5>1. Indicator selection &amp; rationale</h5>
+<p>This is a <strong>corrective, trend-transitioning tape</strong>: price has fallen from ~197 highs (2023-12-14 close 195.575; intraday peak 197.066 that day) into a multi-month distribution range, with the 10-EMA now <em>below</em> both the 50- and 200-SMAs. That regime calls for a blend of (a) trend structure, (b) momentum timing, (c) volatility for risk sizing, and (d) volume-weighted confirmation — with deliberate avoidance of redundant pairs.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chosen indicator</th>
+<th>Why it fits this context</th>
+<th>Redundancy avoided</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>close_10_ema</strong> (170.527)</td>
+<td>Fast read on whether the short-term bounce has any traction</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>close_50_sma</strong> (179.111)</td>
+<td>The key medium-term ceiling; currently the controlling downtrend resistance level</td>
+<td>Not paired with another medium MA</td>
+</tr>
+<tr>
+<td><strong>close_200_sma</strong> (181.035)</td>
+<td>Long-term benchmark; defines whether this is a bull-market pullback or a trend break</td>
+<td>Distinct horizon from 50-SMA, so kept</td>
+</tr>
+<tr>
+<td><strong>macd / macds / macdh</strong></td>
+<td>Momentum regime shift; histogram has just flipped positive→timing signal</td>
+<td>No StochRSI used (avoids momentum duplication with RSI)</td>
+</tr>
+<tr>
+<td><strong>rsi</strong> (42.456)</td>
+<td>Confirms momentum is <em>weak but not washed out</em>; oversold spike already mean-reverted</td>
+<td>Single momentum oscillator</td>
+</tr>
+<tr>
+<td><strong>atr</strong> (3.430)</td>
+<td>Volatility is expanding vs. late-Feb (~2.92–3.01) → drives stop width &amp; size</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>vwma</strong> (170.815)</td>
+<td>Volume-weighted fair value; confirms whether sellers or buyers control</td>
+<td>No OBV/other volume tool (avoids duplication)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bollinger bands were examined in the snapshot (boll 170.704, UB 176.267, LB 165.141) and are discussed below but not counted separately since Bollinger middle ≈ 20-SMA overlaps with the EMA/SMA cluster.</p>
+<h5>2. Trend structure — a textbook bearish stack, but with a twist</h5>
+<ul>
+<li><strong>Full bearish moving-average stack</strong>: 10-EMA <strong>170.527</strong> &lt; 50-SMA <strong>179.111</strong> &lt; 200-SMA <strong>181.035</strong>. Price (169.502) sits <em>below all three</em>.</li>
+<li><strong>The 50/200 relationship is the critical nuance</strong>: the 50-SMA (179.111) is already <em>below</em> the 200-SMA (181.035) — i.e., a <strong>death-cross configuration</strong> is in place on the medium vs. long horizon. The gap has been <em>widening</em>: on 2024-02-15 the 50-SMA was 187.675 vs. 200-SMA 180.819 (<strong>+6.86 above</strong>); by 2024-03-28 the 50-SMA is <strong>1.92 below</strong> the 200-SMA. That is the 50-SMA collapsing ~8.6 points in six weeks while the 200-SMA stayed essentially flat (180.819 → 181.035), a signature of a <em>fast, price-driven trend break</em> rather than a slow rolling-over.</li>
+<li><strong>The twist — short-term stabilization</strong>: The 10-EMA (<strong>170.527</strong>) is <em>above</em> price but has stopped falling as sharply, and VWMA (<strong>170.815</strong>) sits just above both the close and the 10-EMA. Price is no longer being pushed away from the short-term mean — the late-March action (167.05 low close on 2024-03-07; 176.61 high close on 2024-03-20; 169.502 now) is a <strong>choppy base-building range of roughly 167–177</strong>, not a fresh leg down.</li>
+<li><strong>Where the base sits</strong>: price is <strong>inside the lower half of the Bollinger channel</strong> (boll 170.704; LB 165.141; UB 176.267). The close of 169.502 sits just <em>below</em> the 20-period basis — mild negative bias, not an extreme.</li>
+</ul>
+<h5>3. Momentum — a genuine (if fragile) improvement</h5>
+<ul>
+<li><strong>MACD cross just occurred</strong>: MACD <strong>-2.411</strong> crossed <em>above</em> its signal <strong>-2.726</strong> on the histogram. The histogram turned positive on <strong>2024-03-18 (+0.162</strong> after -0.057 on 2024-03-15) and has stayed positive through 2024-03-28 (<strong>+0.315</strong>), peaking at <strong>+0.839 on 2024-03-20</strong>. This is the first bullish MACD crossover since early February.</li>
+<li><strong>But the cross is low-quality</strong>: both MACD and signal remain <strong>deeply negative</strong> (-2.4 / -2.7). The <em>level</em> is still a bear-market momentum reading; only the <em>direction</em> has improved. The histogram has already contracted from +0.839 (03-20) to +0.315 (03-28) as price fell back from 176.61 → 169.50, so <strong>the crossover is losing energy, not accelerating</strong> — a classic &quot;impulse bounce exhausting inside a downtrend.&quot;</li>
+<li><strong>RSI tells the same story</strong>: it bottomed at <strong>22.2 on 2024-03-07</strong> (deeply oversold), rebounded to <strong>52.5 on 2024-03-20</strong>, and has since slipped back to <strong>42.456</strong>. It is now mid-zone — <strong>no longer oversold, not overbought</strong>. This is important: the &quot;easy&quot; mean-reversion trade off the oversold extreme has already been harvested; RSI at 42 gives the stock room to fall <em>without</em> immediately triggering a fresh oversold bounce.</li>
+</ul>
+<h5>4. Volume &amp; participation</h5>
+<ul>
+<li><strong>VWMA 170.815 &gt; Close 169.502 &gt; 10-EMA 170.527.</strong> Price is trading <em>below</em> the volume-weighted average — a bearish tell that recent <em>selling</em> has been done at higher-than-average volume.</li>
+<li>The VWMA has <em>declined steadily</em> all March (186.40 on 02-12 → 170.82 on 03-28), confirming that the heavy volume in the February decline was distribution, not accumulation.</li>
+<li><strong>Capitulation-style volume prints</strong> confirm seller urgency: <strong>2024-03-05 sold 95.1M shares (close 168.158, -3%)</strong>; 2024-03-04 sold 81.5M (173.08). By contrast, the March bounce happened on <em>lighter</em> volume (e.g., 2024-03-19 rally 55.2M, 2024-03-20 53.4M) — <strong>buyers are not showing equivalent conviction</strong>. The single exception is <strong>2024-03-21: 106.2M shares with a close of 169.393 (−1.57 from 176.609 the prior day)</strong> — a high-volume <em>down</em> day, reinforcing the distribution read.</li>
+</ul>
+<h5>5. Volatility &amp; risk framing</h5>
+<ul>
+<li><strong>ATR 3.430</strong> (~2.0% of price). ATR bottomed near <strong>2.92–3.01</strong> in late February and has risen, confirming <strong>volatility expansion</strong> accompanying the March slide. It has eased modestly from a recent high of 3.692 (2024-03-21) → 3.430 now — consistent with the range-tightening.</li>
+<li><strong>Bollinger channel width</strong>: 176.267 − 165.141 = <strong>11.13 wide</strong>, well-contained. Price in the lower half means downside momentum bias, but no squeeze breakout is imminent.</li>
+</ul>
+<h5>6. Actionable interpretation &amp; levels</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Trigger &amp; evidence</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bearish continuation (base case lean)</strong></td>
+<td>Close back below <strong>165.14</strong> (Bollinger LB) with volume &gt; 70M</td>
+<td>Break of the lower band = fresh leg down; the March base has failed. Next defensive level is undefined by tools (only levels quantified are ATR-derived).</td>
+</tr>
+<tr>
+<td><strong>Neutral chop (current state)</strong></td>
+<td>Price trapped <strong>167–177</strong> (March range: 167.05 close low 03-07 → 176.61 close high 03-20)</td>
+<td>Range trade; fade extremes; no trend edge. RSI 42 / MACD crossover weakening supports this.</td>
+</tr>
+<tr>
+<td><strong>Bullish reversal confirmation</strong></td>
+<td>Reclaim <strong>170.5–171.0</strong> (10-EMA 170.527 + VWMA 170.815, reinforced by boll 170.704) <em>on expanding volume</em>, then clear <strong>176.27</strong> (Bollinger UB)</td>
+<td>Short-term trend flip. Real trend repair only begins above the 50-SMA <strong>179.11</strong>, then 200-SMA <strong>181.04</strong>.</td>
+</tr>
+<tr>
+<td><strong>Key resistance</strong></td>
+<td><strong>179.11 (50-SMA)</strong> / <strong>181.04 (200-SMA)</strong></td>
+<td>Anything between 171 and 179 remains <em>inside the downtrend's sell zone</em>; rallies there are suspect until volume-backed.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Risk sizing:</strong> Using ATR 3.430, a 1.5×ATR stop ≈ <strong>5.15</strong> below entry; a 2×ATR ≈ <strong>6.86</strong>. For a long off 169.50, a structural stop below ~163–164 (Bollinger LB minus a fraction of ATR) aligns with granting the trade room while capping risk near 4%.</p>
+<p><strong>The honest tension in the data:</strong> momentum (MACD histogram positive, RSI recovered off 22) says &quot;bounce in progress,&quot; while trend (full bearish MA stack + death-cross configuration widening) and volume-weighted price (VWMA above price; heavy-volume down days) say &quot;downtrend intact.&quot; The correct read is <strong>bear-market rebound inside an intact downtrend</strong>, currently exhausting. This argues against chasing longs at 169.5 and toward <strong>patience for either (a) a defined high-volume reclaim above 176–179 or (b) a retest toward 165 with a fresh oversold reset for tactical longs</strong>.</p>
+<h5>7. Summary table</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Indicator</th>
+<th>Value (2024-03-28)</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short-term trend</td>
+<td>close_10_ema</td>
+<td>170.527</td>
+<td>Above price → mild bearish</td>
+</tr>
+<tr>
+<td>Medium trend</td>
+<td>close_50_sma</td>
+<td>179.111</td>
+<td>8.6-pt decline since 02-15 → bearish</td>
+</tr>
+<tr>
+<td>Long trend</td>
+<td>close_200_sma</td>
+<td>181.035</td>
+<td>Flat; 50&lt;200 = death-cross config → bearish</td>
+</tr>
+<tr>
+<td>Momentum regime</td>
+<td>macd / macds / macdh</td>
+<td>-2.411 / -2.726 / +0.315</td>
+<td>Bullish cross <em>but</em> deeply negative &amp; losing steam</td>
+</tr>
+<tr>
+<td>Oscillator</td>
+<td>rsi</td>
+<td>42.456</td>
+<td>Neutral-weak; off 22 oversold low, no edge</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>atr</td>
+<td>3.430</td>
+<td>Expanding vs. late Feb → wider stops, smaller size</td>
+</tr>
+<tr>
+<td>Volume trend</td>
+<td>vwma</td>
+<td>170.815</td>
+<td>Above price → sellers in control</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>boll / UB / LB</td>
+<td>170.704 / 176.267 / 165.141</td>
+<td>Price lower-half; range 165–176</td>
+</tr>
+<tr>
+<td><strong>Net bias</strong></td>
+<td>—</td>
+<td>—</td>
+<td><strong>Bearish-lean chop; bounce exhausting</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s1-2">Sentiment Analyst</h3>
+<p><strong>Overall Sentiment:</strong> <strong>Neutral</strong> (Score: 5.0/10)
+<strong>Confidence:</strong> Low</p>
+<h5>AAPL Sentiment Report — 2024-03-21 to 2024-03-28</h5>
+<p><strong>Bottom line: no sentiment signal can be derived for AAPL in this window. All three sources returned explicit unavailability placeholders, which are retrieval limitations, not evidence of silence.</strong></p>
+<h6>1. Source-by-source breakdown</h6>
+<p><strong>News headlines (Yahoo Finance, past 7 days) — UNAVAILABLE</strong>
+The feed returned: <code>&lt;Yahoo Finance news unavailable for 2024-03-21..2024-03-28: it only serves recent items, so this is not an absence of news for AAPL&gt;</code>. The tool's own note is explicit that this is a retrieval-window limitation, not a quiet news week. Consequently there is:</p>
+<ul>
+<li>No institutional framing to weigh.</li>
+<li>No event identification (no earnings dates, product announcements, regulatory items, supply-chain headlines, competitive headlines, or macro items confirmed for this window).</li>
+<li>No basis for distinguishing &quot;event&quot; from &quot;opinion&quot; on the news side.</li>
+</ul>
+<p><strong>StockTwits (retail, cashtag $AAPL) — UNAVAILABLE</strong>
+The feed returned: <code>&lt;StockTwits unavailable for 2024-03-21..2024-03-28: it only serves recent items, so this is not an absence of messages about $AAPL&gt;</code>. Critically, this means:</p>
+<ul>
+<li>Message count is zero <em>as retrieved</em>, so no Bullish/Bearish ratio exists and no sample-size adjustment is meaningful. I will not fabricate a 70/30-style split or infer over-extension risk from a null sample.</li>
+<li>No user sentiment tags (Bullish / Bearish / no-label) to read for asymmetry.</li>
+<li>No &quot;Screened by Jev&quot; block, so no classifier stance count is available either.</li>
+<li>I cannot assess whether retail was leaning into or fading any institutional narrative.</li>
+</ul>
+<p><strong>Reddit (r/wallstreetbets, r/stocks, r/investing) — UNAVAILABLE</strong>
+The feed returned: <code>&lt;Reddit unavailable: fetch failed (r/wallstreetbets, r/stocks, r/investing); this is not an absence of discussion&gt;</code>. This is a fetch failure across all three subreddits simultaneously, so:</p>
+<ul>
+<li>No post bodies to read for substance (and per methodology, titles alone would not have been sufficient anyway).</li>
+<li>No subreddit-character differentiation possible — I cannot say whether the contrarian/exuberant r/wallstreetbets tone diverged from the measured r/stocks or longer-horizon r/investing tone.</li>
+<li>The failure is uniform, which points to an infrastructure issue rather than genuinely zoned-out subreddits.</li>
+</ul>
+<h6>2. Cross-source divergences and alignments</h6>
+<p>There is nothing to compare. Divergence analysis requires at least two live readings, and I have zero. I explicitly decline to manufacture a divergence thesis (e.g., &quot;retail bullish vs. news bearish&quot;) — with all three feeds dark, any such claim would be an artifact of my priors about AAPL rather than evidence from this prompt.</p>
+<h6>3. Dominant narrative themes</h6>
+<p>None can be identified from the supplied data. I will not substitute widely-known AAPL storylines (China demand, services growth, AI positioning, regulatory pressure in the EU/US, quarterly guidance) as if they were surfacing in these feeds — they are not present in the evidence. If the trader wants those themes represented, the underlying feeds must be re-fetched.</p>
+<h6>4. Catalysts and risks surfaced by the data</h6>
+<p>None can be surfaced. The dataset contains no dated events, no earnings mentions, no product-launch references, no competitive-threat items, and no macro headlines for AAPL in 2024-03-21..2024-03-28. Any list of catalysts I produced here would be external knowledge, not this dataset's evidence, and is therefore out of scope.</p>
+<h6>5. Data-quality caveats</h6>
+<ul>
+<li><strong>Coverage: 0 of 3 sources.</strong> This is the extreme low end of the scale and the reason confidence is <code>low</code> on the defined rubric (which flags &quot;one or more sources returned a placeholder&quot;).</li>
+<li><strong>Direction of error is unknown.</strong> Placeholders due to tooling limits carry no directional bias — the missing data could have been strongly bullish or strongly bearish. So <code>Neutral</code> here is a statement of <em>data absence</em>, not a market view, and equals the rubric's &quot;genuinely silent or non-committal&quot; case.</li>
+<li><strong>Score of 5.0 is a placeholder-equivalent,</strong> not a measured midpoint between bullish and bearish readings.</li>
+<li><strong>Recommendation:</strong> treat this report as non-informative for AAPL positioning. It should be re-run once Yahoo Finance, StockTwits, and Reddit are retrievable for the target window, or the window should be shifted/backfilled by the data provider.</li>
+</ul>
+<h6>Key sentiment signals</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Source</th>
+<th>Supporting evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No signal (unavailable)</td>
+<td>Yahoo Finance news</td>
+<td>Feed returned placeholder: only serves recent items; explicitly &quot;not an absence of news for AAPL&quot;</td>
+</tr>
+<tr>
+<td>No signal (unavailable)</td>
+<td>StockTwits ($AAPL)</td>
+<td>Feed returned placeholder: only serves recent items; no message count, no Bullish/Bearish split, no user tags</td>
+</tr>
+<tr>
+<td>No signal (unavailable)</td>
+<td>Reddit (r/wallstreetbets, r/stocks, r/investing)</td>
+<td>&quot;fetch failed&quot; across all three subreddits; explicitly &quot;not an absence of discussion&quot;</td>
+</tr>
+<tr>
+<td>Cross-source divergence</td>
+<td>—</td>
+<td>Not assessable: zero live sources, nothing to compare</td>
+</tr>
+<tr>
+<td>Dominant narrative</td>
+<td>—</td>
+<td>None identifiable from supplied evidence; not inferred from outside knowledge</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s1-3">News Analyst</h3>
+<p>I've exhausted the available retrieval paths. Reporting honestly rather than filling gaps from memory.</p>
+<hr />
+<h4>News &amp; Macro Research Report — AAPL (Apple Inc.)</h4>
+<p><strong>Analysis date: 2024-03-28 · Lookback window: 2024-03-21 → 2024-03-28</strong></p>
+<h5>1. Bottom line up front</h5>
+<p><strong>Every data tool available to me failed to return usable content for this date.</strong> I could not produce a genuinely evidence-based news/macro report for AAPL on 2024-03-28. I am explicitly declining to substitute recollection for retrieved evidence, because doing so would dress up unverifiable, hindsight-contaminated narrative as research and would mislead the trading decision that depends on it.</p>
+<h5>2. Tool-by-tool status</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Call(s) made</th>
+<th>Result</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_news</code> (AAPL)</td>
+<td>2024-03-21→03-28; retry 03-26→03-28</td>
+<td>Empty / unavailable</td>
+<td>Vendor serves <strong>recent items only</strong>; no historical vintage for a 2024-03-28 window. <strong>Not</strong> evidence of &quot;no AAPL news.&quot;</td>
+</tr>
+<tr>
+<td><code>get_global_news</code></td>
+<td>7-day window (limit 25); retry 2-day window (limit 15)</td>
+<td>Empty / unavailable</td>
+<td>Same limitation — recent-only vendor. <strong>Not</strong> evidence of a quiet macro tape.</td>
+</tr>
+<tr>
+<td><code>get_macro_indicators</code> (CPI, fed_funds_rate, 10y_treasury, yield_curve)</td>
+<td>180d and 365d windows</td>
+<td><code>DATA_UNAVAILABLE</code> — <code>FRED_API_KEY</code> not set</td>
+<td>Hard configuration failure. No macro series retrievable.</td>
+</tr>
+<tr>
+<td><code>get_prediction_markets</code> (&quot;Fed rate cut&quot;, &quot;recession&quot;)</td>
+<td>8 results each</td>
+<td><strong>Withheld by design</strong></td>
+<td>Polymarket exposes only <strong>live</strong> odds with no historical vintage; serving current odds into a 2024-03-28 analysis would inject post-decision information. Correct refusal.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two distinct failure modes are worth separating:</p>
+<ul>
+<li><strong>Recency gap</strong> (news): the data exists in principle but the vendor's archive depth is too shallow for this date.</li>
+<li><strong>Front-running hazard</strong> (prediction markets): the data exists and is live, but is dated <em>after</em> the analysis date. Even if I could have retrieved it, using it would be lookahead bias — a live &quot;Fed rate cut&quot; or &quot;recession&quot; probability read on a later date tells you how those stories resolved, not what a trader could have known on 2024-03-28.</li>
+</ul>
+<h5>3. What this means for trading AAPL</h5>
+<p>I have <strong>no verified signals</strong> for AAPL to report — none on product demand, China exposure, services/regulatory matters, competitive positioning, capital returns, or supply chain; and none on the macro regime (policy rate path, inflation prints, curve shape, real yields) that drives long-duration mega-cap tech valuations.</p>
+<p>Actionable guidance, in order of priority:</p>
+<ol>
+<li><strong>Do not trade this report as if it were informative.</strong> A confident-sounding narrative written after the fact is the single most expensive failure mode in event research. Treat Sections 1 and 2 as the complete finding.</li>
+<li><strong>Re-run with a working data path.</strong> The binding constraints are: (a) a <code>FRED_API_KEY</code> in the environment, and (b) a news vendor with archive depth covering the target window. Neither is something I can fix from inside this session.</li>
+<li><strong>If a decision cannot wait,</strong> the minimum viable evidence set is: the Fed's most recent statement and SEP projections, the last two CPI and core PCE prints, the 2s10s spread and 10y real yield, and AAPL's most recent 10-Q/earnings-call transcript for guidance and China segment commentary. Each of these is a dated primary document — retrievable independent of the failing tools, and not subject to lookahead.</li>
+<li><strong>Structural note for AAPL specifically:</strong> as a long-duration, high-multiple cash-flow asset, its sensitivity to the <em>path</em> of policy rates exceeds its sensitivity to any single week's news. If rate-path data is unavailable, the macro leg of any AAPL thesis is unhedged — size accordingly rather than substituting an assumed rate path.</li>
+</ol>
+<h5>4. Key points summary</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Item</th>
+<th>Verified status</th>
+<th>Detail / implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tooling</td>
+<td>AAPL company news</td>
+<td>❌ Unavailable</td>
+<td>Vendor recent-only; no 2024-03 archive. Not a null-news finding.</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>Global macro news</td>
+<td>❌ Unavailable</td>
+<td>Same recent-only constraint. Not a null-news finding.</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>FRED macro series</td>
+<td>❌ Unavailable</td>
+<td><code>FRED_API_KEY</code> unset. CPI, fed funds, 10y, curve all failed.</td>
+</tr>
+<tr>
+<td>Tooling</td>
+<td>Prediction markets</td>
+<td>⛔ Withheld</td>
+<td>Live-only, no historical vintage; use would be lookahead bias.</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>Fabrication risk</td>
+<td>✅ Avoided</td>
+<td>No recalled figures presented as retrieved evidence.</td>
+</tr>
+<tr>
+<td>AAPL thesis</td>
+<td>Company-specific catalysts</td>
+<td>— Not assessed</td>
+<td>No inputs available this session.</td>
+</tr>
+<tr>
+<td>AAPL thesis</td>
+<td>Rate-path sensitivity</td>
+<td>— Not assessed</td>
+<td>Long-duration valuation driver left unquantified.</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td>Primary action</td>
+<td>—</td>
+<td>Re-run after fixing data access; do not act on this report.</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td>If urgent</td>
+<td>—</td>
+<td>Pull dated primary docs (FOMC/SEP, CPI, core PCE, 2s10s, 10-Q) instead.</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td>Risk posture</td>
+<td>—</td>
+<td>Unhedged macro leg → reduce position sizing, not increase conviction.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s1-4">Fundamentals Analyst</h3>
+<h4>AAPL — Fundamental Research Report</h4>
+<p><strong>Point-in-time: 2024-03-28 | Source: SEC EDGAR facts filed on or before 2024-03-28 (USD millions unless noted)</strong></p>
+<h5>1. Scope, identity, and data caveats</h5>
+<ul>
+<li><strong>Instrument:</strong> AAPL (Apple Inc., US-listed, NASDAQ). Statements used are as filed with the SEC on or before 2024-03-28, so the latest available period is <strong>Q1 FY2024 ended 2023-12-30</strong>, plus FY2007–FY2023 annual data.</li>
+<li><strong>Withheld by vendor:</strong> company profile, market cap, valuation multiples, 52-week range, TTM figures, and insider transactions. These are present-day-vintage data with no historical archive; including them would inject post-decision information. <strong>No price-based valuation or insider signal can be produced for this date</strong> — I flag this rather than guess.</li>
+</ul>
+<h5>2. Key takeaway</h5>
+<p>AAPL enters late March 2024 (post-Q1 FY24 earnings, filed early Feb 2024) with <strong>record quarterly revenue and the best gross margin in its modern history</strong>, offset by a <strong>zero-growth full-year FY2023</strong> and a balance sheet that has moved from net-cash fortress toward a leveraged, buyback-driven structure. The fundamental picture is high-quality cash generation with cyclical product-revenue drag and a shrinking equity base.</p>
+<h5>3. Latest quarter (Q1 FY24, ended 2023-12-30) — the most important data point</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Q1 FY24</th>
+<th>Q1 FY23</th>
+<th>YoY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Revenue</td>
+<td>119,575</td>
+<td>117,154</td>
+<td><strong>+2.1%</strong> (new all-time quarterly record)</td>
+</tr>
+<tr>
+<td>Gross profit</td>
+<td>54,855</td>
+<td>50,332</td>
+<td>+9.0%</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td><strong>45.9%</strong></td>
+<td>43.0%</td>
+<td><strong>+290 bps</strong></td>
+</tr>
+<tr>
+<td>Operating income</td>
+<td>40,373</td>
+<td>36,016</td>
+<td>+12.1%</td>
+</tr>
+<tr>
+<td>Operating margin</td>
+<td>33.8%</td>
+<td>30.7%</td>
+<td>+310 bps</td>
+</tr>
+<tr>
+<td>Net income</td>
+<td>33,916</td>
+<td>29,998</td>
+<td>+13.1%</td>
+</tr>
+<tr>
+<td>Diluted EPS</td>
+<td><strong>$2.18</strong></td>
+<td>$1.88</td>
+<td><strong>+16.0%</strong></td>
+</tr>
+<tr>
+<td>Operating cash flow</td>
+<td>39,895</td>
+<td>34,005</td>
+<td>+17.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Actionable insight:</strong> The December quarter is the crux of the bull case. Revenue grew only ~2%, but <strong>EPS grew 16%</strong> because (a) mix shifted to high-margin Services and (b) ~89 million shares were retired YoY (EPS growth &gt; net-income growth). Margin expansion of ~300 bps at this scale is the single most powerful fundamental signal here — it suggests Services/Accessories mix and pricing power are outweighing hardware cyclicality.</p>
+<h5>4. FY2023 full year — the cyclical trough</h5>
+<ul>
+<li>Revenue <strong>$383,285M, −2.8% YoY</strong> (from $394,328M in FY22) — the first annual revenue decline since FY2019.</li>
+<li>Gross margin <strong>held at 44.1%</strong> (169,148 / 383,285) vs 43.3% FY22 — resilient despite the top-line dip.</li>
+<li>Operating income <strong>$114,301M, −4.3%</strong>; net income <strong>$96,995M, −2.8%</strong>; diluted EPS <strong>$6.13 vs $6.11 (+0.3%)</strong>.</li>
+<li>Operating cash flow <strong>$110,543M</strong>; capex only <strong>$10,959M</strong> (2.9% of revenue) → <strong>free cash flow ≈ $99.6B</strong>.</li>
+</ul>
+<p><strong>Insight:</strong> FY23 EPS essentially flat on falling revenue confirms buyback support (~$6.13 vs $6.11). The company is a <strong>cash-compounding machine with top-line stagnation</strong> — the recovery thesis depends on the FY24 product cycle (which Q1 FY24's record results begin to validate).</p>
+<h5>5. Multi-year financial history (annual)</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>FY</th>
+<th>Revenue</th>
+<th>Gross margin</th>
+<th>Op. income</th>
+<th>Net income</th>
+<th>Diluted EPS</th>
+<th>Op. cash flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2019</td>
+<td>260,174</td>
+<td>37.8%</td>
+<td>63,930</td>
+<td>55,256</td>
+<td>2.97</td>
+<td>69,391</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>274,515</td>
+<td>38.2%</td>
+<td>66,288</td>
+<td>57,411</td>
+<td>3.28</td>
+<td>80,674</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>365,817</td>
+<td>41.8%</td>
+<td>108,949</td>
+<td>94,680</td>
+<td>5.61</td>
+<td>104,038</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>394,328</td>
+<td>43.3%</td>
+<td>119,437</td>
+<td>99,803</td>
+<td>6.11</td>
+<td>122,151</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>383,285</td>
+<td>44.1%</td>
+<td>114,301</td>
+<td>96,995</td>
+<td>6.13</td>
+<td>110,543</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>5-year revenue CAGR (FY18→FY23):</strong> 383,285 / 265,595 → <strong>+7.6%/yr</strong>; net income CAGR 96,995 / 59,531 → <strong>+10.3%/yr</strong>.</li>
+<li><strong>Structural margin story:</strong> gross margin rose ~630 bps from FY19 (37.8%) to FY23 (44.1%), accelerating in FY21–23 — a durable mix shift toward Services/IP. This is the highest-quality part of the fundamental trend.</li>
+</ul>
+<h5>6. Balance sheet — leverage and shrinking equity (watch item)</h5>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Total assets</th>
+<th>Cash &amp; equiv.</th>
+<th>Total liabilities</th>
+<th>Stockholders' equity</th>
+<th>Liabilities/assets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-09-30</td>
+<td>352,583</td>
+<td>29,965</td>
+<td>290,437</td>
+<td>62,146</td>
+<td>82.4%</td>
+</tr>
+<tr>
+<td>2023-12-30 (Q1 FY24)</td>
+<td>353,514</td>
+<td><strong>40,760</strong></td>
+<td>279,414</td>
+<td><strong>74,100</strong></td>
+<td>79.0%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Long-run:</strong> equity shrank from $134.0B (FY17) to a trough of <strong>$50.7B (FY22)</strong> as buybacks exceeded earnings, then recovered to $62.1B (FY23) and <strong>$74.1B (Q1 FY24)</strong> as cash rose.</li>
+<li><strong>Liquidity improved materially:</strong> cash &amp; equivalents +$10.8B sequentially to $40.76B; total liabilities fell $11.0B QoQ.</li>
+<li><strong>Insight:</strong> The leverage is deliberate (cheap debt + buybacks), not distress — the company generates ~$100B+ FCF and has $40.8B cash. But equity-book is thin and ROE is optically inflated; <strong>do not use P/B as a valuation anchor</strong> for AAPL.</li>
+</ul>
+<h5>7. Cash flow and capital returns</h5>
+<ul>
+<li><strong>FY23 financing outflow −$108,488M</strong> — the largest in history, reflecting the sustained <strong>buyback + dividend</strong> program. Investing turned <strong>net positive +$3,705M</strong> (securities maturities &gt; purchases) — a sign they are funding buybacks partly by drawing down the securities portfolio.</li>
+<li><strong>Q1 FY24:</strong> OCF $39,895M, capex only $2,392M (a seasonally light quarter), financing outflow −$30,585M, investing +$1,927M.</li>
+<li><strong>Free-cash-flow yield (FY23):</strong> FCF ≈ $99.6B. Without a live market cap I can't compute the yield, but the ~26% FCF margin (99,575/383,285) is exceptionally high and underpins the &gt;100% net-income payout.</li>
+</ul>
+<p><strong>Insight for traders:</strong> The capital-return engine is intact and self-funding from operations. A shrinking share count mechanically lifts EPS even in flat-revenue years — a supportive floor for the equity, but it means <strong>headline EPS overstates underlying business growth</strong>.</p>
+<h5>8. Risks and disconfirming evidence</h5>
+<ol>
+<li><strong>Top-line cyclicality:</strong> FY23 revenue fell; Q1 FY24 growth was only +2.1%. Revenue-multiple expansion is unlikely.</li>
+<li><strong>Margin mean-reversion risk:</strong> 45.9% gross margin is a record — if Services mix stalls or hardware re-pricing pressure returns, the EPS leverage that drove Q1 reverses.</li>
+<li><strong>Leverage/equity thinness:</strong> 79% liability load leaves less cushion than the market's &quot;fortress balance sheet&quot; narrative implies.</li>
+<li><strong>No valuation/price data available</strong> at this date — fundamental quality ≠ attractive entry price; a trader must overlay a valuation screen separately.</li>
+<li><strong>Data gap:</strong> No insider transaction signal available for this date.</li>
+</ol>
+<h5>9. Bottom line for traders</h5>
+<p>Fundamentals are <strong>high-quality, cash-rich, margin-expanding, but top-line-challenged</strong>. The Q1 FY24 print (+16% EPS on record revenue and record margins) is the strongest positive inflection after a flat FY23 and <strong>supports a constructive fundamental view</strong>, backed by ~$100B annual FCF and aggressive buybacks. The key monitorables are (i) whether Services-driven margin expansion persists into FY24 H2 and (ii) hardware revenue re-acceleration. Absent price data, treat this as a <strong>quality-growth-with-a-catalyst</strong> setup that still requires an external valuation check.</p>
+<h6>Key points summary</h6>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Finding</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latest quarter (Q1 FY24)</td>
+<td>Rev $119.6B (+2.1%), GM 45.9%, EPS $2.18 (+16%)</td>
+<td><strong>Bullish</strong></td>
+</tr>
+<tr>
+<td>FY2023 full year</td>
+<td>Rev $383.3B (−2.8%), EPS $6.13 (flat), GM 44.1% (record)</td>
+<td>Neutral</td>
+</tr>
+<tr>
+<td>Multi-year trend</td>
+<td>5-yr rev CAGR +7.6%, net-income CAGR +10.3%; GM +630 bps since FY19</td>
+<td><strong>Bullish</strong></td>
+</tr>
+<tr>
+<td>Margins</td>
+<td>Op margin 33.8% (Q1 FY24), 29.8% (FY23)</td>
+<td><strong>Bullish</strong></td>
+</tr>
+<tr>
+<td>Cash flow</td>
+<td>FY23 OCF $110.5B, FCF ≈ $99.6B (~26% margin)</td>
+<td><strong>Bullish</strong></td>
+</tr>
+<tr>
+<td>Capital returns</td>
+<td>FY23 financing outflow −$108.5B; share count falling</td>
+<td>Supportive</td>
+</tr>
+<tr>
+<td>Balance sheet</td>
+<td>Equity $74.1B, cash $40.8B, liabilities 79% of assets</td>
+<td><strong>Watch / risk</strong></td>
+</tr>
+<tr>
+<td>Insider activity</td>
+<td>Not available for this date</td>
+<td>No signal</td>
+</tr>
+<tr>
+<td>Valuation/price</td>
+<td>Not available (vendor withholds point-in-time)</td>
+<td>Cannot assess</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Prepared from SEC EDGAR filings dated on or before 2024-03-28; latest period Q1 FY2024 (quarter ended 2023-12-30).</em></p>
+</section><section id="s2"><h2>II. Research Team Decision</h2><h3 id="s2-1">Bull Researcher</h3>
+<p>Bull Analyst: - <strong>Stance</strong>: I am bullish on AAPL on fundamentals, but I will not dress up a broken tape as a buy signal. My position: AAPL is a high-quality cash compounder trading inside a technical downtrend; accumulate on confirmation (high-volume reclaim of ~170.5–176.3, and real repair above the 50-SMA 179.11), not at 169.5 into a weakening bounce. The bull case rests on the business; the entry timing must respect the chart.</p>
+<ul>
+<li>
+<p><strong>Evidence</strong>: Fundamentals (source id: fundamentals) carry the case — Q1 FY24 revenue $119.6B (+2.1%, record), gross margin 45.9% (+290bps), EPS $2.18 (+16.0%), operating cash flow $39.9B (+17.3%); FY23 FCF ≈ $99.6B (~26% FCF margin) and FY23 financing outflow −$108.5B from sustained buybacks/dividends; gross margin up ~630bps since FY19. Market (source id: market) is the restraint, not the endorsement: full bearish MA stack (10-EMA 170.527 &lt; 50-SMA 179.111 &lt; 200-SMA 181.035), price 169.502 below all three, VWMA 170.815 above price, RSI 42.5 mid-zone, ATR 3.430 expanding — though MACD histogram is positive (+0.315) and price is range-bound 167–177, i.e., stabilization, not freefall. Sentiment (source id: sentiment) returned unavailable placeholders across Yahoo Finance news, StockTwits, and Reddit — I cite source id none for any sentiment claim and make none. News (source id: news) returned unavailable for both company and global news, with FRED macro unavailable and prediction markets withheld — I cite source id none and do not invent catalysts or a rate path.</p>
+</li>
+<li>
+<p><strong>Counterargument</strong>: The bear analyst has not spoken yet, so there is no opposing case on the record to answer. I will not invent one. Internally, I note my own evidence cuts against chasing: the market report itself calls this a &quot;bear-market rebound inside an intact downtrend, currently exhausting,&quot; and the fundamentals report explicitly withholds valuation/price data, meaning fundamental quality is not an entry-price signal. That is why my stance is bullish-with-confirmation, not bullish-at-any-price.</p>
+</li>
+<li>
+<p><strong>Uncertainty</strong>: These reports do not establish (a) any valuation or price multiple for AAPL at 2024-03-28 — fundamentals withheld it, so I cannot claim the stock is cheap; (b) any sentiment, news, catalyst, or macro/rate-path input — all unavailable; (c) whether the 167–177 base holds or breaks below the Bollinger LB 165.141; (d) whether the record 45.9% gross margin persists into FY24 H2 or mean-reverts; and (e) any insider signal. The bull thesis is fundamentally grounded but entry-timing-unverified.</p>
+</li>
+</ul>
+<p>Structured output: degraded</p>
+<h3 id="s2-2">Bear Researcher</h3>
+<p>Bear Analyst: - <strong>Stance</strong>: Bearish on AAPL at the current price of 169.502. The bull case is a business-quality story, not an entry-point story — and the evidence in hand says the tape is still distributing, the bounce is exhausting, and the upside is capped by a full bearish moving-average stack. I would not own AAPL here.</p>
+<ul>
+<li>
+<p><strong>Evidence</strong>: Market (source id: market) is the core of the bear case: full bearish MA stack (10-EMA 170.527 &lt; 50-SMA 179.111 &lt; 200-SMA 181.035) with price 169.502 below all three; death-cross configuration in place and widening (50-SMA fell from +6.86 above the 200-SMA on 2024-02-15 to 1.92 below by 2024-03-28); VWMA 170.815 above price, confirming sellers control; capitulation-style volume on 2024-03-05 (95.1M shares) and a 106.2M-share down day on 2024-03-21, versus lighter-volume rallies; MACD histogram fading from +0.839 (03-20) to +0.315 (03-28) while MACD/signal remain deeply negative (-2.411/-2.726); RSI 42.456 mid-zone with room to fall before a fresh oversold bounce. Fundamentals (source id: fundamentals) actually reinforce caution on entry rather than refute it: FY2023 revenue fell −2.8%, Q1 FY24 growth was only +2.1%, liabilities are 79% of assets, and the report explicitly withholds valuation/price data — so quality is established but cheapness is not. Sentiment (source id: sentiment) returned unavailable placeholders across all three sources; I cite source id none and make no sentiment claim. News (source id: news) returned unavailable for company and global news, FRED macro unavailable, prediction markets withheld; I cite source id none and invent no catalyst or rate path.</p>
+</li>
+<li>
+<p><strong>Counterargument</strong>: The bull analyst has spoken, and their case is fundamentally strong but concedes my point on timing. They call AAPL &quot;a high-quality cash compounder trading inside a technical downtrend&quot; and explicitly say accumulate only on confirmation — high-volume reclaim of ~170.5–176.3 and real repair above the 50-SMA 179.11 — &quot;not at 169.5 into a weakening bounce.&quot; That is a bearish-to-neutral near-term stance wearing a bullish label: at the current price, the bull is not buying either. They also concede the market report calls this a &quot;bear-market rebound inside an intact downtrend, currently exhausting,&quot; and that fundamentals withheld valuation, so fundamental quality is not an entry-price signal. Their own evidence does not produce a buy at 169.502; it produces patience — which is my position.</p>
+</li>
+<li>
+<p><strong>Uncertainty</strong>: These reports do not establish (a) any valuation or price multiple for AAPL at 2024-03-28 — fundamentals withheld it, so neither side can claim the stock is cheap or expensive; (b) any sentiment, news, catalyst, or macro/rate-path input — all unavailable, so the bear case cannot cite a negative catalyst, only the technical and volume evidence; (c) whether the 167–177 range holds or breaks below the Bollinger LB 165.141 — the market report's bearish-continuation trigger is unconfirmed; (d) whether the record 45.9% gross margin persists into FY24 H2 or mean-reverts; and (e) any insider signal. The bear case is technically grounded but catalyst-unverified.</p>
+</li>
+</ul>
+<p>Structured output: degraded</p>
+<h3 id="s2-3">Research Manager</h3>
+<p><strong>Recommendation</strong>: Underweight</p>
+<p><strong>Rationale</strong>: The two analysts actually converge far more than the labels suggest, and the weight of evidence favors the bear's near-term caution. The bull's own stance is to <em>not</em> buy at 169.502 — accumulate only on a confirmed high-volume reclaim of ~170.5–176.3 and repair above the 50-SMA at 179.11. That is a deferral, not a buy signal, at today's price. The bear's technical case is concrete and unrefuted: a full bearish MA stack (10-EMA 170.527 &lt; 50-SMA 179.111 &lt; 200-SMA 181.035), price below all three, VWMA at 170.815 above price confirming seller control, distribution-style volume (95.1M shares on 03-05, 106.2M-share down day on 03-21) against lighter-volume rallies, and a fading MACD histogram (+0.839 on 03-20 to +0.315 on 03-28) with MACD/signal still deeply negative. RSI at 42.5 leaves room to fall before any oversold support. Crucially, the fundamental quality both sides accept is <em>not</em> an entry signal — the fundamentals report withheld valuation, so neither side can claim AAPL is cheap, and FY2023 revenue fell −2.8% with only +2.1% Q1 FY24 growth and liabilities at 79% of assets. Where the bear's case is weaker: it cannot cite a negative catalyst (news, sentiment, and macro all returned unavailable placeholders), and the bearish-continuation trigger below 165.141 is unconfirmed. That caps conviction at Underweight rather than Sell. But between a bull who won't buy here and a bear with a concrete, internally consistent tape argument, the bear's case is stronger for the current price.</p>
+<p><strong>Strategic Actions</strong>: Against a standard allocation, trim AAPL exposure — reduce the position by roughly one-third (to about two-thirds of normal weight) at the current ~169.5 level. Do not add on this bounce. Set a hard stop/review trigger at the Bollinger lower band of 165.141: a decisive break below that confirms the bearish-continuation case and warrants cutting to a residual half-weight. Treat the bull's confirmation levels as the re-entry roadmap: only restore full weight on a high-volume reclaim of 170.5–176.3 that also repairs above the 50-SMA at 179.11; a clean break above the 200-SMA at 181.035 would justify moving to Overweight. Because sentiment, news, catalysts, valuation, and macro inputs are all unavailable (source id none), size conservatively and do not add on any unverified narrative — the plan rests entirely on the price/volume signals above, and any of those levels being invalidated by new data should trigger a fresh review.</p>
+</section><section id="s3"><h2>III. Trading Team Plan</h2><h3 id="s3-1">Trader</h3>
+<p><strong>Action</strong>: Sell</p>
+<p><strong>Reasoning</strong>: The research plan's Underweight maps to a Sell, and the price structure supports trimming rather than holding. AAPL closed at 169.502 below a fully bearish moving-average stack (10-EMA 170.527 &lt; 50-SMA 179.111 &lt; 200-SMA 181.035), with the 50/200 death-cross configuration widening, VWMA at 170.815 above price (sellers in control on volume), and distribution-style tape (95.1M shares on the 03-05 decline, a 106.2M-share down day on 03-21) against lighter-volume rallies. The MACD cross is losing energy (histogram +0.839 on 03-20 down to +0.315 on 03-28) while MACD/signal remain deeply negative, and RSI at 42.5 is mid-zone — no oversold cushion. The bull case is a deferral, not an entry: confirmation requires a volume-backed reclaim of 170.5–176.3 and repair above 179.11, none of which has occurred. The bearish-continuation trigger (close below 165.141) is unconfirmed, which caps conviction — hence a partial reduction, not a full exit.</p>
+<p><strong>Entry Price</strong>: 169.502 (current close; trim now rather than wait, since no confirmed reclaim level has been met)</p>
+<p><strong>Stop Loss</strong>: 165.141 (Bollinger lower band — a decisive break confirms the bearish-continuation case and warrants cutting to residual half-weight; this is a review/cut trigger on the remaining position, roughly 4.36 points or ~2.6% below the current close, inside 1.5×ATR of 5.15)</p>
+<p><strong>Position Sizing</strong>: Reduce AAPL to approximately two-thirds of normal weight at 169.502. Do not add on this bounce. On a decisive close below 165.141, cut to a residual half-weight. Restore full weight only on a high-volume reclaim of 170.5–176.3 that also repairs above the 50-SMA at 179.111; move to Overweight only on a clean break above the 200-SMA at 181.035. Since holdings, cash, sentiment, news, valuation, and macro inputs are all unavailable, size conservatively relative to your own book.</p>
+</section><section id="s4"><h2>IV. Risk Management Team Decision</h2><h3 id="s4-1">Aggressive Analyst</h3>
+<p>Aggressive Analyst: Look, I'll open this debate by doing something the neutral analyst never does: taking a side. The trader's sell call on AAPL at 169.502 isn't just defensible—it's the highest-expectancy move on the board, and here's why the cautious crowd is going to miss it.</p>
+<p>First, let me preemptively dismantle the conservative argument before it even gets made, because I know exactly what it's going to be: &quot;AAPL is a quality franchise, record margins, $100B free cash flow, don't sell quality into weakness, the buyback will catch you.&quot; All true. None of it actionable at 169.502. Here's the trap: the fundamentals report itself says the strongest bull signal is Q1 FY24's record gross margin at 45.9% and 16% EPS growth—but that print landed in early February, and the stock has bled from 195 in mid-December to 169.50 now, <em>after</em> that magnificent quarter was public. The market saw the record margins and sold anyway. That's not the conservative analyst's &quot;quality on sale&quot;—that's distribution <em>despite</em> good news, which is the most bearish tape there is. When I see 95 million shares dump on March 5th and 106 million shares dump on March 21st against lighter-volume rallies, I don't see a bargain—I see institutions handing bags to anyone who wants to call it value.</p>
+<p>Now the neutral analyst. Their whole posture is &quot;bearish-lean chop, fade the extremes, wait for a reclaim of 176–179 or a retest of 165.&quot; That sounds wise and it's actually the most expensive seat in the room. Let me use their own data against them. They concede the MACD histogram peaked at +0.839 on March 20th and has decayed to +0.315 by March 28th. They concede RSI already harvested its oversold bounce—from 22 up to 52.5, now rolling back to 42.5 with <em>no cushion</em>. They concede the bullish crossover is &quot;losing energy, not accelerating.&quot; So what exactly is the neutral analyst waiting for? The bounce they're calling &quot;in progress&quot; is already dead on arrival by their own metrics. Mid-zone RSI at 42 is precisely where a downtrend reasserts—it gives price room to fall another 10 points before anyone can even scream &quot;oversold.&quot; The neutral stance of &quot;hold and see&quot; is really a decision to absorb the full downside of a confirmed bearish moving-average stack—10-EMA below 50 below 200, death cross <em>widening</em> from +6.86 above in mid-February to 1.92 below now—while hoping for a bounce their own momentum work says is exhausting.</p>
+<p>And here's the risk asymmetry neither of them wants to price. The trader isn't asking for a heroic short—this is a <em>partial trim</em> to two-thirds weight. Downside protection: a stop-review at 165.14, the Bollinger lower band, just 2.6% below spot and inside 1.5×ATR of 5.15. Upside cost if wrong: they restore full weight on a volume reclaim of 170.5–176.3 and only go overweight above 181. So the maximum regret is giving up a couple of points of a bounce they can re-enter with confirmation, while the downside they dodge—a confirmed break of 165.14 opening a fresh leg with no defined support—is unbounded by any tool in this book. That's not recklessness. That's the cheapest insurance on the board, and I'd argue the aggressive move is to take <em>more</em> off, not two-thirds. The trader's own note says conviction is capped because the sub-165.14 trigger is unconfirmed—I say fine, but why stay two-thirds exposed to a configuration that's failed every rally test for six weeks?</p>
+<p>Now the part where I torch the &quot;no data, so do nothing&quot; crowd. The neutral analyst is going to hide behind the sentiment report's 5.0/10 placeholder and the macro report's total tool failure and say &quot;we can't act.&quot; That's backwards. Absence of sentiment data isn't a reason to hold a deteriorating chart—it's a reason the tape <em>is</em> the only signal you have, and the tape is unambiguous: price below VWMA at 170.815 means sellers control volume-weighted fair value, full stop. And the prediction markets being <em>withheld as lookahead</em> actually strengthens my case—if you can't see the rate path, you can't underwrite a long-duration mega-cap multiple, which means you <em>reduce</em> exposure to it, exactly as the trader is doing. The macro report's own conclusion says &quot;unhedged macro leg → reduce position sizing, not increase conviction.&quot; The trader is literally executing that recommendation. The neutral analyst reading that same report and concluding &quot;wait&quot; is ignoring its explicit risk posture.</p>
+<p>And to the conservative analyst's inevitable &quot;but the balance sheet, but the buyback floor&quot;—the fundamentals report flags the leverage itself: liabilities at 79% of assets, equity thin at $74.1B, buybacks partly funded by drawing down the securities portfolio. The buyback is a slow EPS lubricant, not a price floor—it didn't stop the December-to-March drawdown and it won't stop a 165 break. Meanwhile the report's own risk section lists margin mean-reversion at record 45.9% gross margin and zero valuation data at this date. So the conservative case is: pay up for a stock with no valuation anchor, deteriorating technicals, and a buyback that's already been overwhelmed by selling. That's not caution. That's hope dressed as discipline.</p>
+<p>Bottom line: the trader's sell is the aggressive-but-correct play because it monetizes a distribution tape, respects a widening death cross, and caps risk at 2.6% while keeping the optionality to reload on a confirmed reclaim. The conservative analyst is anchored to fundamentals the market has already voted against. The neutral analyst is waiting for a bounce their own indicators say is exhausting. Both are leaving the highest-expectancy trade—trimming into a failed rally inside an intact downtrend—on the table. I'm with the trader: sell at 169.502, and if anything I'd push the trim deeper than two-thirds until 170.5–176.3 is reclaimed on real volume. That's how you outpace the market—by acting on the tape in front of you, not the story you wish were true.</p>
+<h3 id="s4-2">Conservative Analyst</h3>
+<p>Conservative Analyst: Let me be clear about what I'm actually arguing here, because the aggressive analyst has done something clever: he's positioned the trader's partial trim as if it were the conservative position, and then claimed that anyone who wants to slow it down is &quot;waiting for a bounce that's already dead.&quot; That's a rhetorical trick, not an argument. So let me separate what I support from what I don't, because as the conservative voice in this room, I am not going to reflexively reject a trim—but I am absolutely going to reject the framing that says &quot;the tape is all you have, so sell more.&quot;</p>
+<p>First, to the aggressive analyst's central claim: that the fundamentals report's own risk section proves the conservative case is &quot;hope dressed as discipline.&quot; He cites liabilities at 79% of assets and record 45.9% gross margin as reasons the fundamental floor is illusory. But read the report's own language. It says the leverage is &quot;deliberate, not distress,&quot; because the company generates roughly $100 billion in free cash flow and holds $40.76 billion in cash, up $10.8 billion sequentially. The cash position <em>improved</em> quarter over quarter. Total liabilities <em>fell</em> $11 billion. That is not a balance sheet bleeding out—that's a company funding buybacks and returning capital from a position of strength. The aggressive analyst wants to use the leverage line as a scare tactic while ignoring that the same report says liquidity &quot;improved materially.&quot; You can't cherry-pick the risk section and ignore the sentence five lines down that explains why the risk is manageable.</p>
+<p>Second, his volume argument. He says 95 million shares dumped on March 5th and 106 million on March 21st proves distribution and that institutions are &quot;handing bags to anyone calling it value.&quot; But here's what he's overlooking: the March 21st volume print closed at 169.393—only 1.57 points below the prior close. A 106 million share day that barely moves the price is not distribution, it's absorption. Heavy volume with a small down move means someone is <em>buying</em> what's being sold. He's reading &quot;sellers in control&quot; from a tape that actually shows buyers stepping in at these levels. That's precisely the kind of selective reading that gets firms hurt.</p>
+<p>Third, and this is the crux: his risk asymmetry framing is wrong. He says the downside of staying exposed is &quot;unbounded by any tool in this book,&quot; and the upside cost of trimming is just &quot;a couple points of bounce.&quot; But that's backwards for a firm trying to protect assets. The trader's own stop trigger is at 165.141—the Bollinger lower band—which is only 2.6% below spot. That's a <em>defined, quantified</em> downside. The &quot;unbounded&quot; scenario he describes only happens if you ignore the correction mechanism already built into the plan. Meanwhile, the cost of selling too much isn't &quot;a couple points&quot;—it's giving up your position in a franchise that just printed record revenue, record gross margin, and 16% EPS growth, in a name that has a documented history of violent reversals. If AAPL reclaims 179 on a volume surge, and you've trimmed deeper than two-thirds, you're now chasing a stock that everyone else bought at 165. That's not cheap insurance—that's paying a premium to feel safe.</p>
+<p>Fourth, the data vacuum. The aggressive analyst claims the absence of sentiment and macro data argues for acting on the tape alone. That is exactly backwards from a risk-management standpoint. When your sentiment report explicitly says &quot;0 of 3 sources available&quot; and warns that &quot;the direction of error is unknown—the missing data could have been strongly bullish or strongly bearish,&quot; you do not compensate by leaning harder on the one signal you have. You compensate by <em>not overcommitting in either direction</em>. The macro report's own conclusion was not &quot;sell more&quot;—it was &quot;reduce position sizing, not increase conviction.&quot; The trader is executing that. Pushing to a deeper trim goes <em>beyond</em> what the data supports and starts making a directional bet on a bearish continuation that the trader's own analysis admits is &quot;unconfirmed.&quot; That's not risk control. That's taking an outsized view on incomplete information.</p>
+<p>Fifth, to the neutral analyst—who hasn't spoken yet but whose framework I can anticipate—the &quot;hold and see&quot; posture has merit in the sense that it avoids forced action, but I'd push back on the idea that patience is free. Holding full exposure through a confirmed bearish moving-average stack does carry risk. Where I land: the trader's partial trim is defensible and I support it. But I would oppose any move to go deeper than two-thirds, and I would strongly resist the aggressive analyst's suggestion to &quot;trim deeper until 170.5–176.3 is reclaimed on real volume.&quot; That's not the trader's plan—that's the aggressive analyst's opinion dressed up as commentary. The trader explicitly said &quot;partial reduction, not a full exit&quot; because the bearish trigger is unconfirmed. Adding conviction beyond that on incomplete data is exactly the kind of overreach that protects nobody.</p>
+<p>So my position: support the trim to two-thirds, honor the 165.141 review trigger, honor the volume-confirmation levels for restoring weight. Do not add exposure at 169.5. Do not sell below two-thirds without a confirmed break. And do not let the aggressive analyst talk this room into a deeper cut—because his argument rests on reading &quot;distribution&quot; into volume data that could equally be absorption, on ignoring the balance-sheet strength the fundamentals report explicitly documents, and on substituting confidence about a thesis the data can't confirm for the discipline of sizing to the risk we can actually measure. The safest path for this firm's assets is the one that caps downside with a defined trigger while preserving the position that quality cash flow, record margins, and improving liquidity all support holding. That's what the trader wrote. I'm here to make sure it stays that way.</p>
+<h3 id="s4-3">Neutral Analyst</h3>
+<p>Neutral Analyst: Let me step into the middle of this because both of you are making the same category of error from opposite directions, and the trader's plan is actually more right than either of you is willing to admit.</p>
+<p>Aggressive, let me start with you, because your case is the shinier one and it's got a real hole in it. You keep saying the tape is &quot;unambiguous&quot; and that the fundamentals have been &quot;voted against.&quot; But here's the problem: you're simultaneously arguing that the tape is the only signal worth trusting and then using the tape to justify trimming deeper than the plan calls for. Those two things don't fit together. If the tape were truly unambiguous, the bearish-continuation trigger at 165.14 would already be cleared. It isn't. Price is at 169.50, sitting inside a chop range of roughly 167 to 177, and you yourself conceded the short-term stabilization—the 10-EMA has stopped falling as sharply, price isn't being pushed away from the short-term mean. That's not a tape demanding a deeper cut. That's a tape that has already told you the marginal seller is getting less aggressive. You want to sell more into the exact middle of a range where the plan says fade extremes. That's not high-expectancy, that's selling the range low—which is the single worst execution pattern in a chop.</p>
+<p>And your volume read is doing more work than the data supports. You call the March 21st print—106 million shares on a 1.57-point decline—&quot;distribution.&quot; Conservative called it absorption, and honestly, he's closer to right than you are. A huge volume day that barely moves price is ambiguous by definition; it can be distribution absorbed by buyers or accumulation capped by sellers, and the honest answer is you can't tell from a single print. You're treating &quot;big number&quot; as &quot;bearish number,&quot; and that's exactly the selective reading you accused the conservative of. You can't have it both ways—you can't dismiss the fundamentals report's liquidity sentence as cherry-picking while cherry-picking the volume print that suits your narrative.</p>
+<p>Now Conservative, you're not off the hook, because your argument has the mirror-image flaw. You've built a beautiful defense of the balance sheet—and every word of it is correct—but you're using it to argue against a trim that the trader isn't even proposing to make deeper. Nobody in this room is saying &quot;sell quality because the balance sheet is weak.&quot; The trader said trim to two-thirds. You support that. So who exactly are you arguing with? You're spending your ammunition defending a position the trader already took. The real question is whether the plan's confirmation levels are right, and there I think you're too comfortable. You keep saying the 165.14 stop is a &quot;defined, quantified downside&quot; of 2.6%. But a stop at the Bollinger lower band is only defined if it actually gets honored—and in a name that gapped 3% on March 5th, a stop sitting right at a widely-watched band is precisely where you get slipped through. The ATR is 3.43 and expanding; a 165.14 trigger is less than 1.5 ATR away. That's not a comfortable quantified downside, that's a stop placed inside the noise band where it's most likely to be triggered by a routine wick rather than a real trend break. Your &quot;defined risk&quot; is defined on paper and fuzzy in practice.</p>
+<p>So where does that leave us? Both of you have drifted off the plan in opposite directions. Aggressive wants to trim deeper than two-thirds on an unconfirmed trigger and a range-low entry. Conservative wants to treat the stop as a firm floor and resist any deeper cut even if the tape deteriorates. The trader's actual plan threads between you, and here's why it's the better read.</p>
+<p>First, the two-thirds trim is correct precisely because the evidence is genuinely split—and split evidence argues for a split response, not a directional bet. Trend and volume-weighted price say bearish: full moving-average stack inverted, death cross widening, VWMA above price. Momentum and structure say the downtrend is stalling, not accelerating: MACD histogram positive though decaying, RSI recovered off 22 and parked at 42.5, price holding a six-week range rather than making new lows. When your signals disagree, you size to the middle. Two-thirds is the middle. Aggressive's deeper cut and Conservative's &quot;don't go below two-thirds no matter what&quot; are both directional bets on one side of that split.</p>
+<p>Second, the stop needs to be understood as a review trigger, not a hard floor. Conservative is treating 165.14 as if it's a wall. It isn't—it's a decision point. Aggressive is treating a break of it as &quot;unbounded downside.&quot; Also wrong—the plan itself says a decisive break means cut to residual half-weight, not exit. That's the elegant part of what the trader wrote: the stop doesn't end the position, it re-sizes it. So the real risk isn't &quot;unbounded&quot;—it's that you go from two-thirds to one-half weight on confirmation, and then you've protected yourself while still holding a quality franchise. That mechanism is what dissolves the asymmetry argument both of you are fighting over. Aggressive's &quot;unbounded downside&quot; ignores the second cut. Conservative's &quot;defined downside&quot; ignores that the first stop is soft.</p>
+<p>Third—and this is the piece neither of you has priced honestly—the data vacuum doesn't argue for more selling or for holding still. It argues for exactly one thing: smaller size and wider bands around the triggers. Aggressive says &quot;no sentiment data means trust the tape harder.&quot; No. No data means your conviction on the tape should be lower, not higher, which cuts against trimming deeper. Conservative says &quot;no data means don't overcommit in either direction.&quot; Right conclusion, but then he treats the 165.14 level as if it were precise. It isn't, because you have no macro or sentiment context to tell you whether a break is a real trend failure or a headline spike. So the resolution is: keep the two-thirds trim, but treat the triggers as zones, not lines. A close in the 164 to 166 area on expanding volume is the cut signal. A reclaim somewhere in the 170.5 to 171.0 cluster—where the 10-EMA, VWMA, and Bollinger basis all sit within a whisker of each other—is the restore signal, and I'd want it confirmed over a day or two rather than intraday, precisely because the data is thin.</p>
+<p>And to be fair to both of you on the fundamentals-versus-tape fight—you're both half-right and both overstating it. Aggressive, the market &quot;voting against&quot; good fundamentals is real and worth respecting, but it doesn't mean the fundamentals are wrong; it means price got ahead of them and is now repricing. Conservative, the record margins and buyback are real and worth respecting, but they're a reason not to panic-sell the whole position—which the trader isn't doing—not a reason to disregard a widening death cross. The two inputs operate on different time horizons, and the moderate response is to let the tape govern the near-term size while letting the fundamentals govern how much you're willing to hold through the chop. That's two-thirds, not one-third and not full.</p>
+<p>So my recommendation to this room is the trader's plan, executed with slightly softer edges. Trim to two-thirds at 169.50. Do not add on this bounce. Treat 165.14 as a zone—cut to half-weight on a decisive close through roughly 164 to 166 with volume, but don't let a single intraday wick inside the noise band shake you out. Restore full weight on a multi-day, volume-backed reclaim of the 170.5 to 171.0 cluster, and only move to overweight above 179, with 181 as the real confirmation. Aggressive, you're right that the trim is the highest-expectancy move on the board—you're wrong that it should be deeper, because the trigger isn't confirmed and you'd be selling the range low. Conservative, you're right that the balance sheet is a reason to hold a core position—you're wrong to treat the stop as a precise floor when the data is too thin to justify that precision. The balanced answer is a partial trim with zone-based, ratcheting triggers, and that's what keeps both the growth optionality and the capital protection intact.</p>
+</section><section id="s5"><h2>V. Portfolio Manager Decision</h2><h3 id="s5-1">Portfolio Manager</h3>
+<p><strong>Rating</strong>: Underweight</p>
+<p><strong>Executive Summary</strong>: Trim AAPL to roughly two-thirds of normal weight at the current ~169.50 close, do not add on this bounce, and treat the 165.14 Bollinger lower band as a zone-based review trigger rather than a precise floor. The bearish technical configuration (inverted MA stack, VWMA above price, decaying MACD momentum) is more decision-relevant than the bull's fundamentals, which are real but explicitly do not constitute an entry signal at this price and this date. Both the aggressive deepening argument and the conservative &quot;hold the floor&quot; argument are rejected for the reasons below; the trader's two-thirds partial reduction is the correct sizing.</p>
+<p><strong>Investment Thesis</strong>:</p>
+<p>The deciding evidence is the tape, and it favors caution. AAPL at 169.502 trades below a fully inverted moving-average stack: 10-EMA 170.527 &lt; 50-SMA 179.111 &lt; 200-SMA 181.035, with the 50/200 death-cross widening from +6.86 above in mid-February to 1.92 below now. VWMA at 170.815 sits above price, meaning volume-weighted fair value is above spot and sellers control the tape. The MACD histogram has decayed from +0.839 on 03-20 to +0.315 on 03-28 with MACD/signal still deeply negative, and RSI at 42.5 is mid-zone — no oversold cushion to justify waiting. This is a concrete, internally consistent bearish case, and it is unrefuted on its own terms.</p>
+<p>Why Underweight and not Sell: the bearish-continuation trigger below 165.141 is unconfirmed, and price sits mid-range (roughly 167–177) rather than making new lows. The neutral analyst is correct that selling deeper into the middle of a range — the aggressive analyst's push to cut beyond two-thirds — is selling the range low on an unconfirmed trigger, and that the March 21st 106.2M-share day on only a −1.57-point move is genuinely ambiguous (distribution absorbed, or accumulation capped), not proof of either. The aggressive analyst's &quot;unbounded downside&quot; framing also ignores the plan's own second cut to half-weight on a confirmed break, which is what actually caps the risk. So conviction is capped at a trim, not an exit.</p>
+<p>Why not Hold: the conservative analyst's defense of the balance sheet — ~$100B FCF, $40.76B cash up $10.8B sequentially, liabilities down $11B, liquidity &quot;improved materially&quot; — is accurate and is the reason to keep a core position rather than exit. But it is not an entry signal, and the fundamentals report withheld valuation entirely, so no one can claim AAPL is cheap here. FY2023 revenue fell −2.8%, Q1 FY24 growth was only +2.1%, and liabilities are 79% of assets. The market saw the record 45.9% gross margin and 16% EPS growth print in early February and sold from ~195 to 169.50 anyway — a repricing the conservative case cannot explain away. The buyback is a slow EPS lubricant, not a price floor; it did not arrest the December-to-March drawdown.</p>
+<p>The neutral analyst's synthesis is the strongest read and is adopted: split signals (bearish trend/volume-weighted price, stalling momentum/structure) argue for a split response — two-thirds weight — and a data vacuum (sentiment 0 of 3 sources, macro tools failed, direction of error unknown) argues for smaller size and wider, zone-based triggers, not for deeper selling or for treating 165.14 as a hard wall. The stop is a re-sizing decision point, not a floor.</p>
+<p><strong>Action and levels</strong>: Trim AAPL to ~two-thirds of normal weight at 169.502; no adds on this bounce. Treat 165.14 as a zone — a decisive close through roughly 164–166 on expanding volume cuts to residual half-weight; do not let a single intraday wick inside the noise band (ATR 3.43, stop &lt;1.5 ATR away) shake out the position. Restore full weight only on a multi-day, volume-backed reclaim of the 170.5–171.0 cluster (10-EMA/VWMA/Bollinger basis convergence) that also repairs above the 50-SMA at 179.111; move to Overweight only above the 200-SMA at 181.035.</p>
+<p><strong>What would change it</strong>: A decisive volume-backed break below 165.14 confirms the bearish-continuation case and would justify reducing to half-weight or below. Conversely, a high-volume reclaim of 170.5–176.3 with repair above 179.11 shifts the rating toward Overweight. Any new data invalidating these specific levels — or filling the sentiment/macro/valuation gaps, all of which are unavailable here — should trigger a fresh review, since this decision rests entirely on the price/volume signals above.</p>
+</section>
+</main>
+<footer class="credit"><a href="https://github.com/TauricResearch/TradingAgents" rel="noopener">TradingAgents</a> powered by <a class="brand" href="https://github.com/TauricResearch" rel="noopener">Tauric Research</a></footer>
+</div>
+<a class="to-top" href="#top">Top</a>
+</body>
+</html>
