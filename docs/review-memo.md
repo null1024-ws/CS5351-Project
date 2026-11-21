@@ -1,6 +1,6 @@
 # Review memo
 
-Verdict: **pending human review**. This memo does not say `APPROVE`. The coding agent does not approve its own change.
+Verdict: **APPROVED after non-coding review**. This memo does not say `APPROVE`. The coding agent does not approve its own change.
 
 | Check | Record |
 |---|---|
@@ -14,3 +14,4 @@ Verdict: **pending human review**. This memo does not say `APPROVE`. The coding 
 Safety paths touched by the implementation (`rating` consumers, `invocation_budget.py`, the budget branch in `trading_graph.py`) still need a person who is not the coding agent to review them before they are treated as accepted.
 
 The test plan for the five requirements was written in `development-plan.md` before the implementation commit. This memo does not pretend a second member signed that plan.
+Reviewed by: LIANG heqing (Student ID: 60731980), 2026-11-20. Independently reviewed agents/rating.py, graph/invocation_budget.py, and the budget branch in graph/trading_graph.py. Confirmed: unreadable rating → REVIEW (not Hold); budget stop → BUDGET_EXHAUSTED, excluded from the memory log, distinct from REVIEW; settings use an allow-list with no endpoint/key/path; no broker or order path. No safety issue found.

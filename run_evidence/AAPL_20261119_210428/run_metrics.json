@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 783.257464,
+  "llm_calls": 33,
+  "tool_calls": 27,
+  "tokens": {
+    "status": "measured",
+    "input": 380041,
+    "output": 102283,
+    "total": 482324
+  },
+  "budget_exhausted": null
+}
