@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Single entry point for the coding agent. The course agent named in the project introduction is OpenCode. Read this file first on every session.
+Single entry point for the coding agent. The project introduction names OpenCode. This repository uses Cursor, and ADR 003 removed `.opencode/`. Read this file first on every session.
 
 ## Build target
 
@@ -12,7 +12,7 @@ A course enhancement of TradingAgents, pin `9fa1196fffbcfd9de5146d2dd2869df84ab9
 2. `architecture-blueprint.md` — the master constraints.
 3. `docs/req/requirements.yaml` — the registry. Do not add a sixth added requirement.
 4. `docs/architecture/invariants.md` — INV-001, INV-002, INV-003.
-5. `docs/architecture/adr/002-source-under-src.md` and ADR 001.
+5. `docs/architecture/adr/002-source-under-src.md`, ADR 001, and ADR 003.
 6. `docs/code-governance/structural-constraints.md` and `verification-constraints.md`.
 7. `docs/architecture/permission-model.md`.
 
@@ -22,7 +22,7 @@ Readable: the whole repository except credential files.
 
 Modifiable, after the approval in `Prompt.md`: `src/TradingAgents/tradingagents/`, `src/TradingAgents/cli/`, `src/TradingAgents/tests/`, `test/`, `docs/`, `prompts/`, `AGENT_LOG.md`, and this file when the human asks.
 
-Frozen without an ADR and a human approval: the rating parser's `REVIEW` rule, the `BUDGET_EXHAUSTED` stop, the absence of a live broker, `.opencode/rules.md`, and the upstream pin identity.
+Frozen without an ADR and a human approval: the rating parser's `REVIEW` rule, the `BUDGET_EXHAUSTED` stop, the absence of a live broker, and the upstream pin identity. ADR 003 is the record that removed `.opencode/rules.md`.
 
 ## Modules and contracts
 

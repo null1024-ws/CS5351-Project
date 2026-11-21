@@ -34,8 +34,7 @@ The tree follows project-introduction page 5 and requirement-sheet section 5.
 | `docs/code-governance/` | Structural rules, verification rules, MCP tool manifest |
 | `docs/ai-use-log.yaml` | Course AI-use log |
 | `docs/review-memo.md`, `docs/debt-register.md`, `docs/bug-diary.md` | Quality records |
-| `.opencode/permissions.jsonc`, `.opencode/rules.md` | Path allow-list. `rules.md` is human-only after this initial copy |
-| `.agent/rules.md` | Project covenant |
+| `.agent/rules.md` | Project covenant. ADR 003 removed the unused `.opencode/` directory |
 | `.github/workflows/ci.yml` | Course CI. The copy inside `src/TradingAgents/.github/` is the upstream pin and does not run for this repository |
 | `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml` | Debate prompt versions |
 | `src/TradingAgents/` | Full application source and the pin's own tests |
@@ -260,6 +259,6 @@ These are the checks a pull request is expected to pass. `.github/workflows/ci.y
 | Semantic evaluation | A prompt or schema change still produces a structured discussion | `prompts/`, `debate_turn.py`, or `schemas.py` | The offline structural tests run. CI does not fail an unmeasured 90% or 4.0/5 |
 | Regression | Earlier behavior still passes | Every pull request | Pin unit suite on Python 3.12, plus `test/offline` |
 | AI-use log | A code or prompt change has a course log entry | `src/`, `prompts/`, or `test/` | The workflow fails if `docs/ai-use-log.yaml` is not in the same diff |
-| Safety path | Rating parse, call ceiling, and invariants stay reviewed | `rating.py`, `invocation_budget.py`, the budget branch, `invariants.md`, `.opencode/permissions.jsonc` | The diff must also touch `docs/architecture/adr/`. A person still has to review it |
+| Safety path | Rating parse, call ceiling, and invariants stay reviewed | `rating.py`, `invocation_budget.py`, the budget branch, `invariants.md` | The diff must also touch `docs/architecture/adr/`. A person still has to review it |
 
 `BUDGET_EXHAUSTED` and `REVIEW` stay distinct. A live 20% or 25% claim is out of CI until `docs/baseline/evaluation-protocol.md` has the ten paired samples.
