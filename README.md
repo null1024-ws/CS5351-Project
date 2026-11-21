@@ -67,17 +67,43 @@ CS5351-Project/
 │   │   └── test_discussion_and_budget.py
 │   └── live/ ← API-dependent tests
 │       └── test_paired_runs.py
-└── transcripts/
-    ├── 60216681-Shen-Wang.md
-    ├── 61151880-liuwei-fu.md
-    ├── opencode-60731980-Heqing-LIANG-20261120.md
-    ├── opencode-60731980-Heqing-LIANG-20261120-raw.json
-    └── README.md
+├── transcripts/
+│   ├── 60216681-Shen-Wang.md
+│   ├── 61151880-liuwei-fu.md
+│   ├── opencode-60731980-Heqing-LIANG-20261120.md
+│   ├── opencode-60731980-Heqing-LIANG-20261120-raw.json
+│   └── README.md
+└── AGENT_LOG.md ← edit log
 ```
 
 The slide draws `.opencode/` next to `.agent/`. This repository does not contain that directory. The record is `docs/architecture/adr/003-remove-opencode.md`, and the covenant on disk is `.agent/rules.md`. The slide draws `src/` as the full source. The pin in this repository is `src/TradingAgents/`. The course workflow is `.github/workflows/ci.yml`. The copy at `src/TradingAgents/.github/workflows/ci.yml` is the upstream pin and does not run for this repository.
 
-Other paths on main that the slide does not draw: `AGENT_LOG.md`, `development-plan.md`, `reference/` (`reference/README.md`, `reference/project-intro.pdf`, `reference/CS5351-2026-2027-project.pdf`, `reference/2412.20138v7.pdf`), `docs/baseline/evaluation-protocol.md`, `docs/baseline/inventory.md`, `docs/req/change-rule.md`, `docs/req/validate_registry.py`, `.github/check_course_gates.py`, and `run_evidence/`.
+Other paths on main that the slide does not draw: `development-plan.md`, `reference/` (`reference/README.md`, `reference/project-intro.pdf`, `reference/CS5351-2026-2027-project.pdf`, `reference/2412.20138v7.pdf`), `docs/baseline/evaluation-protocol.md`, `docs/baseline/inventory.md`, `docs/req/change-rule.md`, `docs/req/validate_registry.py`, `.github/check_course_gates.py`, and `run_evidence/`.
+
+The tree follows project-introduction page 5 and requirement-sheet section 5.
+
+| Path | What it is |
+|---|---|
+| `README.md` | This file |
+| `AGENTS.md` | Coding-agent entry (D3) |
+| `architecture-blueprint.md` | Master architecture constraints (D2) |
+| `Prompt.md` | Static startup prompt (D9) |
+| `Report.md` | Process report. The graded 15-page report is not filled in yet |
+| `docs/req/requirements.yaml` | Requirement registry, with `req-schema.json` |
+| `docs/architecture/` | ADRs, invariants, trace matrix, memory, permissions, policies, evaluation table, and the three optional logs |
+| `docs/code-governance/` | Structural rules, verification rules, MCP tool manifest |
+| `docs/ai-use-log.yaml` | Course AI-use log |
+| `docs/review-memo.md`, `docs/debt-register.md`, `docs/bug-diary.md` | Quality records |
+| `.agent/rules.md` | Project covenant. ADR 003 removed the unused `.opencode/` directory |
+| `.github/workflows/ci.yml` | Course CI. The copy inside `src/TradingAgents/.github/` is the upstream pin and does not run for this repository |
+| `prompts/prompt_v1.0.yaml`, `prompts/prompt_v1.1.yaml` | Debate prompt versions |
+| `src/TradingAgents/` | Full application source and the pin's own tests |
+| `test/offline/` | Course checks that do not call a model provider |
+| `test/live/` | Credentialed paired runs. Skipped unless a person opts in |
+| `transcripts/` | Placeholder only. Student transcripts are not invented here |
+| `reference/` | Course PDFs and the paper |
+| `development-plan.md` | Staged plan |
+| `AGENT_LOG.md` | Who directed which agent, when, the prompt, and the work |
 
 ## How to run an analysis
 

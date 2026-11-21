@@ -261,3 +261,13 @@ Append a new entry at the bottom. Do this in the same session as the work, not a
   - Replaced the repository-layout table with a file tree in the shape of page 5 of `reference/project-intro.pdf`. Names in the tree are paths on main: the real ADR files, `src/TradingAgents/`, the offline and live test files, and the transcript files that are actually in `transcripts/`. `.opencode/` is not drawn, because it is not in the repository; the note points at `docs/architecture/adr/003-remove-opencode.md` and `.agent/rules.md`. Paths the slide does not draw, and that do exist, are listed under the tree: `AGENT_LOG.md`, `development-plan.md`, `reference/`, `docs/baseline/`, the extra `docs/req/` files, `.github/check_course_gates.py`, `run_evidence/`, and the upstream pin workflow at `src/TradingAgents/.github/workflows/ci.yml`.
   - This session changes `README.md` and `AGENT_LOG.md` only. `src/`, `prompts/`, and `test/` are unchanged, so `docs/ai-use-log.yaml` is unchanged.
   - Opened https://github.com/null1024-ws/CS5351-Project/pull/17 from `cursor/readme-layout-tree-e8f1` into `main`.
+
+## 2026-11-21 14:44 CST
+
+- **Who:** The person who reviewed the README. This prompt did not state a legal name.
+- **Agent:** Cursor agent.
+- **Prompt:** The file list added to the README is missing the edit log. Do not delete the original layout table. Add the file tree on top of that table.
+- **Work:**
+  - On `cursor/readme-layout-tree-e8f1`, put `AGENT_LOG.md` at the end of the file tree and marked it as the edit log.
+  - Restored the original repository-layout table under the tree, with the same rows as on `main` at `fa4ed37`, including the `AGENT_LOG.md` row. The run guide and the deleted confirmation paragraph were left as they were.
+  - Did not push `main`. This update stays on https://github.com/null1024-ws/CS5351-Project/pull/17.
