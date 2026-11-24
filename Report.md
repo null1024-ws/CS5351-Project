@@ -1,7 +1,5 @@
-[Report.md](https://github.com/user-attachments/files/35205959/Report.md)
-Remaining hard gaps (member-supplied materials only)
-Team roster and contribution: the three members' names, student IDs, roles, and actual hours/story points. Contribution factors are set to a uniform 1.00 (equal share).
-Self-reflections: five 300–500 word reflections, each written by the member themselves (not drafted on their behalf), in the Bio + Self-Reflection format.
-Transcripts: the two remaining annotated agent-session transcripts, filed as <student-id>-<student-name>.md under transcripts/ (three are already on file).
+This report documents our team's enhancement of the pinned TradingAgents multi-agent stock research system under auditable human supervision. It covers the five added requirements (structured bull/bear debate, discussion-quality checks, wall-clock and token observability, and a per-run invocation budget), the architecture and ADR decisions, governance and verification constraints, CI gates, and the human–agent interaction records for all five members across sessions S1–S5. Offline checks, two demonstration runs, and pending live measurements are reported with honest status; unmeasured targets are stated as proposals rather than achieved results.
+
+[Report.md](https://github.com/user-attachments/files/35356900/Report.md)
 
 
